@@ -315,7 +315,7 @@ export const Scene04Salon: React.FC<{t: number; empty?: boolean}> = ({t, empty})
       </Layer>
       <Layer depth={1}>
         {/* dance floor with reflections of the garlands */}
-        <WoodFloor y0={1300} y1={2100} vx={540} vy={900} color={empty ? '#2a2018' : '#4a2f1f'} line="#170d07" planks={22} />
+        <WoodFloor y0={1300} y1={2700} vx={540} vy={900} color={empty ? '#2a2018' : '#4a2f1f'} line="#170d07" planks={22} />
         <g opacity={empty ? 0.12 : 0.22}>
           {Array.from({length: 8}, (_, i) => (
             <ellipse key={i} cx={-100 + i * 150} cy={1600 + (i % 3) * 120} rx={60} ry={10} fill={C.gold} filter="url(#b-blur)" />

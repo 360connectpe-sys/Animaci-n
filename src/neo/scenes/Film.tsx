@@ -154,14 +154,17 @@ const S3: React.FC<{t: number; lt: number}> = ({t, lt}) => {
   const approach = ease(prog(lt, 0.2, 1.4));
   const hugged = ease(prog(lt, 1.0, 1.6)) * (1 - ease(prog(lt, 2.8, 3.3)));
   const away = ease(prog(lt, 3.0, 5.0));
-  const heX = 360 + 40 * approach;
-  const sheX = lerp(lerp(720, 540, approach), 1260, away);
-  const armH = lerp(12, 58, hugged);
-  const he = stand({armF: [armH, lerp(8, 52, hugged)], armB: [-8, 8], lean: 2 + 3 * hugged, headTurn: 0.2, headTilt: lerp(2, 8, hugged)});
+  const heX = 400;
+  const gap = lerp(420, 168, approach);
+  const sheX = lerp(heX + gap, 1260, away);
+  // profile hug: both lean in and wrap their arms around the other's back
+  const armH = lerp(12, 70, hugged);
+  const armHB = lerp(8, 40, hugged);
+  const he = stand({armF: [armH, armHB], armB: [armH * 0.8, armHB], lean: 1 + 6 * hugged, headTurn: 0, headTilt: lerp(2, 9, hugged) + 0.8 * Math.sin(t * 1.3), breath: Math.sin(t * 1.5)});
   const walking = away > 0.001 && away < 0.999;
   const she = walking
     ? stand({...walk(lt * 2 * Math.PI * 1.0, 1), headTilt: 2})
-    : stand({armF: [armH, lerp(8, 52, hugged)], armB: [-8, 8], lean: 2 + 3 * hugged, headTurn: 0.2, headTilt: lerp(2, 8, hugged)});
+    : stand({armF: [armH, armHB], armB: [armH * 0.8, armHB], lean: 1 + 6 * hugged, headTurn: 0, headTilt: lerp(2, 9, hugged) + 0.8 * Math.sin(t * 1.3 + 1), breath: Math.sin(t * 1.5 + 1)});
   const eh = eye(mixExpr(EXPR.tender, EXPR.sad, prog(lt, 2.6, 4.2)), t, 0.5);
   const es = eye(mixExpr(EXPR.tender, EXPR.sad, prog(lt, 2.2, 3.4)), t, 1.1);
   const handsMid = {x: (heX + sheX) / 2 + 8, y: 1300};
@@ -173,9 +176,9 @@ const S3: React.FC<{t: number; lt: number}> = ({t, lt}) => {
     <Frame cam={cam}>
       <StationV t={t} warm={warm} />
       <Layer depth={1}>
-        <Character uid="n3h" look={him} x={heX} y={1680} headScale={HS} pose={he} e={eh} light={{side: -1, key: warm > 0.5 ? '#ffd9a0' : '#9fb4ff', keyAmt: 0.25, shade: '#0b0d18', shadeAmt: 0.45}} />
+        <Character uid="n3h" look={him} view="profile" x={heX} y={1680} headScale={HS} pose={he} e={eh} light={{side: -1, key: warm > 0.5 ? '#ffd9a0' : '#9fb4ff', keyAmt: 0.25, shade: '#0b0d18', shadeAmt: 0.45}} />
         <g opacity={1 - ease(prog(lt, 4.2, 5.0))}>
-          <Character uid="n3w" look={her} x={sheX} y={1680} headScale={HS} facing={walking || away >= 0.999 ? 1 : -1} view={walking || away >= 0.999 ? 'profile' : 'front'} pose={she} e={es} light={{side: -1, key: warm > 0.5 ? '#ffd9a0' : '#9fb4ff', keyAmt: 0.25, shade: '#0b0d18', shadeAmt: 0.45}} />
+          <Character uid="n3w" look={her} x={sheX} y={1680} headScale={HS} facing={lt > 2.9 ? 1 : -1} view="profile" pose={she} e={es} light={{side: -1, key: warm > 0.5 ? '#ffd9a0' : '#9fb4ff', keyAmt: 0.25, shade: '#0b0d18', shadeAmt: 0.45}} />
         </g>
         <g filter="url(#n-blurS)" opacity={0.85}>
           {cross.map((c, i) => (c.x > -200 && c.x < 1400 ? (

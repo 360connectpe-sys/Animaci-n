@@ -201,8 +201,8 @@ export const HeadProfile: React.FC<{look: Look; e: Expression; uid: string}> = (
       {/* skull and face silhouette */}
       <path d="M -104 -96 Q -12 -150 80 -94 Q 116 -66 116 -22 L 128 4 Q 120 14 116 22 Q 120 34 110 40 Q 114 50 102 56 Q 100 66 84 72 Q 80 100 60 112 Q 20 128 -40 112 Q -92 92 -112 40 Q -126 -22 -104 -96 Z" fill={`url(#${uid}-pskin)`} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
       {/* ear */}
-      <ellipse cx={-6} cy={6} rx={15} ry={24} fill={look.skin[1]} stroke={OL} strokeWidth={6} />
-      <path d="M 2 -8 Q -8 6 2 22" stroke={look.skin[0]} strokeWidth={3} fill="none" />
+      <ellipse cx={-38} cy={10} rx={10} ry={17} fill={look.skin[1]} stroke={OL} strokeWidth={3.5} />
+      <path d="M -34 2 Q -42 10 -34 20" stroke={OL} strokeWidth={2} fill="none" opacity={0.5} strokeLinecap="round" />
       {/* blush and jaw shade */}
       <ellipse cx={46} cy={26} rx={20} ry={11} fill="#f29b92" opacity={0.15 + 0.35 * e.blush} />
       <path d="M -40 112 Q 20 128 60 112" stroke={look.skin[1]} strokeWidth={10} fill="none" opacity={0.35} />

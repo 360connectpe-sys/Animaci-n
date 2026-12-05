@@ -18,7 +18,7 @@ export const TestFrame: React.FC<{shot: number}> = ({shot}) => {
           <EnvDefs />
           <NightRoom t={t} />
           <Layer depth={1}>
-            <Character uid="m1" look={HIM} x={470} y={1490} pose={{...POSE_SIT, armF: [40, 95], armB: [25, 70], headTilt: 6, headTurn: 0.35}} e={mixExpr(EXPR.nostalgic, EXPR.neutral, 0.2)} prop="phone" headphones />
+            <Character uid="m1" look={HIM} x={440} y={1490} pose={{...POSE_SIT, armF: [36, 100], armB: [25, 70], headTilt: 6, headTurn: 0.35}} e={mixExpr(EXPR.nostalgic, EXPR.neutral, 0.2)} prop="phone" headphones />
           </Layer>
           {/* side light from the window (cold) and lamp (warm) */}
           <rect x={-400} y={-200} width={1900} height={2400} fill="#3b6dbf" opacity={0.1} style={{mixBlendMode: 'screen'}} />
@@ -43,10 +43,10 @@ export const TestFrame: React.FC<{shot: number}> = ({shot}) => {
           <EnvDefs />
           <HumbleRoom t={t} />
           <Layer depth={1}>
-            <rect x={370} y={1368} width={190} height={20} rx={6} fill="#6b4c33" />
-            <rect x={382} y={1388} width={12} height={100} fill="#4b3424" />
-            <rect x={536} y={1388} width={12} height={100} fill="#4b3424" />
-            <Character uid="m2" look={HIM} x={470} y={1490} pose={{...POSE_SIT, armF: [78, 18], armB: [40, 55], lean: 12, headTilt: 10, headTurn: 0.4}} e={EXPR.worried} prop="coin" />
+            <rect x={380} y={1346} width={190} height={20} rx={6} fill="#6b4c33" />
+            <rect x={392} y={1366} width={12} height={122} fill="#4b3424" />
+            <rect x={546} y={1366} width={12} height={122} fill="#4b3424" />
+            <Character uid="m2" look={{...HIM, beanie: true}} x={470} y={1490} pose={{...POSE_SIT, armF: [78, 18], armB: [40, 55], lean: 12, headTilt: 10, headTurn: 0.4}} e={EXPR.worried} prop="coin" />
           </Layer>
           <HumbleFront />
           <rect x={-400} y={-200} width={1900} height={2400} fill="#3b2a18" opacity={0.18} style={{mixBlendMode: 'multiply'}} />
@@ -64,7 +64,7 @@ export const TestFrame: React.FC<{shot: number}> = ({shot}) => {
           <EnvDefs />
           <LuxuryApartment t={t} warmth={0} />
           <Layer depth={1}>
-            <Character uid="m3" look={{...HIM, outfit: 'elegant'}} x={540} y={1392} pose={{...POSE_SIT, armF: [12, 8], armB: [10, 6], lean: 14, headTilt: 14, headTurn: 0}} e={EXPR.empty} scale={0.8} />
+            <Character uid="m3" look={{...HIM, outfit: 'elegant'}} x={470} y={1400} pose={{...POSE_SIT, armF: [14, 10], armB: [10, 8], lean: 14, headTilt: 14, headTurn: 0}} e={EXPR.empty} scale={0.8} />
           </Layer>
           <rect x={-400} y={-200} width={1900} height={2400} fill="url(#vignette)" />
         </Camera>
@@ -80,8 +80,8 @@ export const TestFrame: React.FC<{shot: number}> = ({shot}) => {
           <EnvDefs />
           <SunsetPark t={t} />
           <Layer depth={1}>
-            <Character uid="m4" look={HIM} x={370} y={1440} pose={{...POSE_SIT, armF: [30, 60], headTurn: 0.5, headTilt: -3}} e={mixExpr(EXPR.inLove, EXPR.neutral, 0.3)} />
-            <Character uid="f4" look={HER} x={710} y={1440} facing={-1} pose={{...POSE_SIT, armF: [28, 64], headTurn: 0.5, headTilt: -4}} e={EXPR.happy} />
+            <Character uid="m4" look={HIM} x={330} y={1480} pose={{...POSE_SIT, armF: [30, 60], headTurn: 0.5, headTilt: -3}} e={mixExpr(EXPR.inLove, EXPR.neutral, 0.3)} />
+            <Character uid="f4" look={HER} x={740} y={1480} facing={-1} pose={{...POSE_SIT, armF: [28, 64], headTurn: 0.5, headTilt: -4}} e={EXPR.happy} />
           </Layer>
           {/* backlight rim and warm wash */}
           <rect x={-400} y={-200} width={1900} height={2400} fill={PAL.amber} opacity={0.14} style={{mixBlendMode: 'screen'}} />

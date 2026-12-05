@@ -63,9 +63,9 @@ export const NightRoom: React.FC<{t: number}> = ({t}) => {
         <circle cx={885} cy={1140} r={220} fill="url(#lampGlow)" style={{mixBlendMode: 'screen'}} />
         <rect x={700} y={1238} width={70} height={14} rx={4} fill="#11131a" />
         {/* chair */}
-        <rect x={370} y={1368} width={210} height={22} rx={8} fill="#2c2f38" />
-        <rect x={385} y={1388} width={14} height={100} fill="#20232b" />
-        <rect x={552} y={1388} width={14} height={100} fill="#20232b" />
+        <rect x={330} y={1346} width={230} height={22} rx={8} fill="#2c2f38" />
+        <rect x={345} y={1366} width={14} height={122} fill="#20232b" />
+        <rect x={532} y={1366} width={14} height={122} fill="#20232b" />
       </Layer>
     </>
   );

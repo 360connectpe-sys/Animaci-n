@@ -34,6 +34,9 @@ export const EXPR: Record<string, Expression> = {
   holdingTears: {open: 0.65, happy: 0, brow: 0, browTilt: 1, smile: -0.5, grin: 0, mouthO: 0, tear: 1, lookX: 0, lookY: 0.2, blush: 0.3},
 };
 
+EXPR.tender = {open: 0.75, happy: 0.35, brow: 0.15, browTilt: 0.35, smile: 0.55, grin: 0, mouthO: 0, tear: 0, lookX: 0.3, lookY: 0.2, blush: 0.6};
+EXPR.accept = {open: 0.8, happy: 0.1, brow: 0.05, browTilt: 0.2, smile: 0.2, grin: 0, mouthO: 0, tear: 0, lookX: 0.1, lookY: 0.1, blush: 0.15};
+
 export const mixExpr = (a: Expression, b: Expression, t: number): Expression => {
   const out = {} as Expression;
   (Object.keys(a) as (keyof Expression)[]).forEach((k) => (out[k] = a[k] + (b[k] - a[k]) * t));
@@ -329,6 +332,13 @@ export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, 
       </g>
       {leg(-30, pose.legB)}
       {leg(30, pose.legF)}
+      {look.top && look.outfit === 'blouse' && look.sex === 'f' && (
+        <g transform={`translate(0 ${hipY})`}>
+          <path d="M -70 -26 Q -92 60 -104 120 Q 0 146 104 120 Q 92 60 70 -26 Q 0 -10 -70 -26 Z" fill={look.top} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
+          <path d="M -40 -4 Q -50 60 -64 110 M 40 -4 Q 50 60 64 110" stroke="#000" strokeWidth={3} fill="none" opacity={0.25} />
+          <path d="M -104 120 Q 0 146 104 120" stroke="#7d3f2c" strokeWidth={6} fill="none" />
+        </g>
+      )}
       <g transform={`rotate(${pose.lean} 0 ${hipY})`}>
         <g transform={`translate(0 ${hipY}) scale(1 ${1 + pose.breath * 0.012})`}>
           {light && (

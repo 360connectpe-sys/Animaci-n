@@ -50,15 +50,15 @@ for s, e in spans:
 # smooth the switch (about 0.3 s ramps, no audible jumps)
 k = int(0.3 * SR)
 speech = np.convolve(speech, np.ones(k) / k, mode="same")
-G_TALK, G_PAUSE = 0.12, 0.25
-G_TALK_END = 0.15  # final reflection: a bit more presence (from 37 s)
+G_TALK, G_PAUSE = 0.15, 0.31
+G_TALK_END = 0.19  # final reflection: a bit more presence (from 37 s)
 talk = np.where(t >= 37.0, G_TALK_END, G_TALK)
 gain = talk * speech + G_PAUSE * (1 - speech)
 last = words[-1]["end"]
 gain = np.where(t > last + 0.1, np.minimum(0.35, G_PAUSE + (t - last - 0.1) * 0.5), gain)  # closing: music rises
 gain *= np.minimum(1, t / 0.8)  # fade in over the first 0.8 s
 gain *= np.clip((DUR - t) / 0.35, 0, 1)  # soft fade out at the very end
-mix = music * gain[:, None] * 2.2 + voice[:, None]  # 2.2: music normalised level vs voice
+mix = music * gain[:, None] * 2.2 + voice[:, None] * 0.89  # 2.2: music normalised level vs voice
 pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
 with wave.open(str(tmp / "pre.wav"), "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
@@ -74,7 +74,7 @@ ff("-i", str(tmp / "pre.wav"), "-af",
 def band(x, lo, hi):
     X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); X[(f < lo) | (f > hi)] = 0
     return np.fft.irfft(X, len(x))
-m_d = (music * gain[:, None] * 2.2).mean(1)
+m_d = (music * gain[:, None] * 2.2).mean(1) / 0.89
 sp = speech > 0.9
 for name, (lo, hi) in {"banda completa": (20, 20000), "altavoz de celular": (300, 3400)}.items():
     v = band(voice, lo, hi)[sp]; mm = band(m_d, lo, hi)[sp]

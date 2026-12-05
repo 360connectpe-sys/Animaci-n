@@ -7,6 +7,7 @@ import {EnvDefs} from '../../por-esos-ojos/environments/Environments';
 import {PAL} from '../../por-esos-ojos/core/theme';
 import {BaileDefs, Scene01Room, Scene02Street, Scene03Apartment, Scene04Salon, Scene05Balcony, Scene06Empty, Scene07Garden} from '../env/scenes';
 import {BEAT, CHUNKS, DURATION, FPS, KEYWORDS, SCENES} from '../core/timeline';
+import {dancerLegs} from '../core/footwork';
 
 const R = Math.PI / 180;
 const present = {...HIM, outfit: 'blouse' as const, top: '#6f8593'};
@@ -53,13 +54,21 @@ const dance = (t: number) => {
   const orbit = spinning ? 70 * Math.sin(2 * Math.PI * u) : 0;
   const bounce = Math.sin(2 * Math.PI * p * 2);
   const skirtSway = spinning ? 26 * Math.sin(2 * Math.PI * u) : 5 * w;
+  const lf = dancerLegs(n, 'lead');
+  const ff = dancerLegs(n, 'follow');
+  // views instead of squashing: front (facing 1), true profile near the middle of the turn, back past it
+  const sheView: 'front' | 'profile' = spinning && Math.abs(turn) < 0.45 ? 'profile' : 'front';
+  const sheBack = spinning && turn < -0.45;
+  const sheFacing = spinning && Math.abs(turn) < 0.45 ? (turn >= 0 ? 1 : -1) : 1;
   return {
     heX: 380 + 22 * w,
     sheX: 690 - 22 * w + orbit,
-    sheFacing: turn,
+    sheFacing,
+    sheView,
+    sheBack,
     skirtSway,
-    he: stand({legF: [14 + 16 * w, 0], legB: [-14 - 16 * w, 0], armF: [-34 + 14 * w, 58], armB: [28 - 6 * w, 40], lean: 3 * w, headTurn: 0.4 + 0.1 * bounce, headTilt: 3 + 2 * bounce}),
-    she: stand({legF: [-14 - 16 * w, 0], legB: [14 + 16 * w, 0], armF: [-54 - 36 * Math.sin(Math.PI * u), 70], armB: [-22, 46], lean: -3 * w, headTurn: 0.5 + 0.3 * Math.sin(Math.PI * u), headTilt: -3 + bounce}),
+    he: stand({legF: lf.legF, legB: lf.legB, armF: [-34 + 14 * w, 58], armB: [28 - 6 * w, 40], lean: 3 * w, headTurn: 0.4 + 0.1 * bounce, headTilt: 3 + 2 * bounce}),
+    she: stand({legF: ff.legF, legB: ff.legB, armF: [-54 - 36 * Math.sin(Math.PI * u), 70], armB: [-22, 46], lean: -3 * w, headTurn: 0.5 + 0.3 * Math.sin(Math.PI * u), headTilt: -3 + bounce}),
   };
 };
 
@@ -186,7 +195,7 @@ const S4: React.FC<{t: number; lt: number}> = ({t, lt}) => {
       <Scene04Salon t={t} />
       <Layer depth={1}>
         <Character uid="g-h4" look={present} x={d.heX} y={1700} pose={d.he} e={e1} />
-        <Character uid="g-w4" look={woman} x={d.sheX} y={1700} facing={d.sheFacing} pose={d.she} e={e2} skirtSway={d.skirtSway} />
+        <Character uid="g-w4" look={woman} x={d.sheX} y={1700} facing={d.sheFacing} view={d.sheView} back={d.sheBack} pose={d.she} e={e2} skirtSway={d.skirtSway} />
       </Layer>
     </Frame>
   );
@@ -227,7 +236,7 @@ const S6: React.FC<{t: number; lt: number}> = ({t, lt}) => {
       </g>
       <Layer depth={1}>
         <g opacity={her}>
-          <Character uid="g-w6" look={woman} x={d.sheX} y={1700} facing={d.sheFacing} pose={d.she} e={eye(mixExpr(EXPR.inLove, EXPR.tender, 0.5), t, 1.1)} skirtSway={d.skirtSway} />
+          <Character uid="g-w6" look={woman} x={d.sheX} y={1700} facing={d.sheFacing} view={d.sheView} back={d.sheBack} pose={d.she} e={eye(mixExpr(EXPR.inLove, EXPR.tender, 0.5), t, 1.1)} skirtSway={d.skirtSway} />
         </g>
         <Character uid="g-h6" look={present} x={hx} y={1700} pose={mixPose(d.he, last, alone)} e={eye(mixExpr(EXPR.happy, EXPR.sad, prog(lt, 5.6, 7)), t, 0.4)} />
       </Layer>

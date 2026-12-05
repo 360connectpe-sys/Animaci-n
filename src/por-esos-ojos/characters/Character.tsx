@@ -183,6 +183,58 @@ export const Head: React.FC<{look: Look; e: Expression; turn?: number; uid: stri
   );
 };
 
+/** True profile head (facing +x): own silhouette, nose, lips, chin and jaw; not a squashed frontal head. */
+export const HeadProfile: React.FC<{look: Look; e: Expression; uid: string}> = ({look, e, uid}) => {
+  const f = look.sex === 'f';
+  const eyeY = -10 - (e.lookY * 4);
+  const open = Math.max(0.12, Math.min(1, e.open));
+  const smile = e.smile;
+  return (
+    <g>
+      <defs>
+        <radialGradient id={`${uid}-pskin`} cx="0.45" cy="0.35" r="0.8">
+          <stop offset="0" stopColor={look.skin[0]} />
+          <stop offset="1" stopColor={look.skin[1]} />
+        </radialGradient>
+      </defs>
+      {f && <path d="M -118 -18 C -150 70 -144 200 -110 252 Q -40 268 0 250 Q -10 180 -30 110 Z" fill={look.hair} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />}
+      {/* skull and face silhouette */}
+      <path d="M -104 -96 Q -12 -150 80 -94 Q 116 -66 116 -22 L 128 4 Q 120 14 116 22 Q 120 34 110 40 Q 114 50 102 56 Q 100 66 84 72 Q 80 100 60 112 Q 20 128 -40 112 Q -92 92 -112 40 Q -126 -22 -104 -96 Z" fill={`url(#${uid}-pskin)`} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
+      {/* ear */}
+      <ellipse cx={-6} cy={6} rx={15} ry={24} fill={look.skin[1]} stroke={OL} strokeWidth={6} />
+      <path d="M 2 -8 Q -8 6 2 22" stroke={look.skin[0]} strokeWidth={3} fill="none" />
+      {/* blush and jaw shade */}
+      <ellipse cx={46} cy={26} rx={20} ry={11} fill="#f29b92" opacity={0.15 + 0.35 * e.blush} />
+      <path d="M -40 112 Q 20 128 60 112" stroke={look.skin[1]} strokeWidth={10} fill="none" opacity={0.35} />
+      {/* brow, eye with lid and lash, nostril */}
+      <path d={`M 40 ${-44 - e.brow * 6 + e.browTilt * 6} Q 64 ${-54 - e.brow * 8} 90 ${-40 - e.brow * 4 + e.browTilt * 4}`} stroke={look.hair} strokeWidth={f ? 6 : 9} fill="none" strokeLinecap="round" />
+      {e.happy > 0.6 ? (
+        <path d={`M 52 ${eyeY + 4} Q 62 ${eyeY - 10} 74 ${eyeY + 4}`} stroke={OL} strokeWidth={7} fill="none" strokeLinecap="round" />
+      ) : (
+        <g>
+          <ellipse cx={62} cy={eyeY} rx={10} ry={11 * open} fill={OL} />
+          <circle cx={65} cy={eyeY - 4 * open} r={3} fill="#fff" />
+          {open < 0.92 && <path d={`M 50 ${eyeY - 4} Q 62 ${eyeY - 14} 74 ${eyeY - 4}`} fill={look.skin[0]} stroke={OL} strokeWidth={5} />}
+        </g>
+      )}
+      <path d="M 116 -20 Q 110 -8 112 0" stroke={look.skin[1]} strokeWidth={4} fill="none" opacity={0.7} />
+      {/* lips: closed line with smile, or open shape */}
+      {e.mouthO > 0.3 ? (
+        <ellipse cx={104} cy={50} rx={6} ry={8 * e.mouthO} fill="#5b2226" stroke={OL} strokeWidth={3} />
+      ) : (
+        <path d={`M 98 50 Q 106 ${52 + smile * 3} 110 ${48 - smile * 2}`} stroke={OL} strokeWidth={4} fill="none" strokeLinecap="round" />
+      )}
+      {/* hair cap: short, or long fringe for her */}
+      {f ? (
+        <path d="M -116 -4 Q -120 -120 -10 -140 Q 70 -146 104 -84 Q 80 -100 50 -92 Q 20 -76 -20 -88 Q -80 -76 -116 -4 Z" fill={look.hair} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
+      ) : (
+        <path d="M -118 -6 Q -128 -112 -30 -132 Q 60 -140 98 -88 Q 80 -102 56 -96 Q 26 -80 -10 -96 Q -62 -86 -118 -6 Z" fill={look.hair} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
+      )}
+      <path d="M -60 -104 Q -10 -126 50 -110" stroke={look.hairHi} strokeWidth={6} fill="none" opacity={0.55} strokeLinecap="round" />
+    </g>
+  );
+};
+
 const Torso: React.FC<{look: Look; uid: string}> = ({look, uid}) => {
   // torso box from y = -240 (top) to y = 0 (hips); width 200
   if (look.outfit === 'blouse') {
@@ -261,6 +313,7 @@ export type CharProps = {
   light?: {side: number; key: string; keyAmt: number; shade: string; shadeAmt: number};
   detail?: boolean; // detailed eyes for close-ups
   skirtSway?: number; // degrees, dress inertia
+  view?: 'front' | 'profile'; // profile = true side head and narrower torso
 };
 
 const THIGH = 128;
@@ -268,7 +321,7 @@ const SHIN = 124;
 const UPPER = 92;
 const FORE = 86;
 
-export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, facing = 1, uid, prop = 'none', headphones, back, hpOffset = 0, light, detail, skirtSway = 0}) => {
+export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, facing = 1, uid, prop = 'none', headphones, back, hpOffset = 0, light, detail, skirtSway = 0, view = 'front'}) => {
   const seated = !!pose.seated;
   const hipY = seated ? -142 : -(THIGH + SHIN + 12);
   const topY = hipY - 246;
@@ -341,7 +394,7 @@ export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, 
         </g>
       )}
       <g transform={`rotate(${pose.lean} 0 ${hipY})`}>
-        <g transform={`translate(0 ${hipY}) scale(1 ${1 + pose.breath * 0.012})`}>
+        <g transform={`translate(0 ${hipY}) scale(${view === 'profile' ? 0.7 : 1} ${1 + pose.breath * 0.012})`}>
           {light && (
             <g>
               <clipPath id={`${uid}-tc`}>
@@ -369,7 +422,7 @@ export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, 
               <path d="M -50 40 Q 0 70 50 40" stroke={look.hairHi} strokeWidth={5} fill="none" opacity={0.4} />
             </g>
           ) : (
-            <Head look={look} e={e} turn={pose.headTurn} uid={uid} noBackHair detail={detail} />
+            view === 'profile' ? <HeadProfile look={look} e={e} uid={uid} /> : <Head look={look} e={e} turn={pose.headTurn} uid={uid} noBackHair detail={detail} />
           )}
           {light && (
             <g clipPath={`url(#${uid}-hc)`}>

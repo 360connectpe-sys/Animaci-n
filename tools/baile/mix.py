@@ -1,0 +1,65 @@
+"""Mix for Baile Inolvidable: narration (unchanged WAV) + authorised music with word-synced ducking.
+Output: public/baile/mezcla.wav at -14 LUFS / -1.5 dBTP. Needs ffmpeg + numpy.
+Usage: python3 tools/baile/mix.py
+"""
+import json, re, subprocess, tempfile, wave
+from pathlib import Path
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2] / "public" / "baile"
+SR, DUR = 48000, 54.96
+tmp = Path(tempfile.mkdtemp())
+ff = lambda *a: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a], check=True)
+
+def read(p):
+    with wave.open(str(p)) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768
+        return x.reshape(-1, w.getnchannels())
+
+ff("-i", str(ROOT / "narracion-original.wav"), "-ar", str(SR), "-ac", "1", str(tmp / "voz.wav"))
+ff("-i", str(ROOT / "musica-autorizada.mp3"), "-t", str(DUR), "-af", "volume=-4.4dB,equalizer=f=2600:t=h:w=2400:g=-4,alimiter=limit=0.9:level=false",
+   "-ar", str(SR), "-ac", "2", str(tmp / "musica.wav"))
+voice = read(tmp / "voz.wav")[:, 0]
+music = read(tmp / "musica.wav")
+n = int(DUR * SR)
+voice = np.pad(voice, (0, max(0, n - len(voice))))[:n]
+music = np.pad(music, ((0, max(0, n - len(music))), (0, 0)))[:n]
+
+words = json.load(open(ROOT / "narracion.words.json"))
+spans = []
+for w in words:
+    s, e = w["start"] - 0.12, w["end"] + 0.15
+    if spans and s - spans[-1][1] < 0.35:
+        spans[-1][1] = e
+    else:
+        spans.append([s, e])
+t = np.arange(n) / SR
+speech = np.zeros(n)
+for s, e in spans:
+    speech[(t >= s) & (t <= e)] = 1
+k = int(0.3 * SR)
+speech = np.convolve(speech, np.ones(k) / k, mode="same")
+G_TALK, G_PAUSE = 0.28, 0.45
+gain = G_TALK * speech + G_PAUSE * (1 - speech)
+last = words[-1]["end"]
+gain = np.where(t > last + 0.1, np.minimum(0.35, G_PAUSE + (t - last - 0.1) * 0.5), gain)
+gain *= np.minimum(1, t / 0.8)
+gain *= np.clip((DUR - t) / 0.6, 0, 1)
+VOICE_GAIN = 10 ** (8 / 20)  # level only: +8 dB so the narration sits above the music (content untouched)
+mix = music * gain[:, None] + voice[:, None] * VOICE_GAIN
+pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
+with wave.open(str(tmp / "pre.wav"), "wb") as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+out = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(tmp / "pre.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+m = json.loads(re.search(r"\{[^{}]*\}\s*$", out, re.S).group(0))
+ff("-i", str(tmp / "pre.wav"), "-af", f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true",
+   "-ar", str(SR), str(ROOT / "mezcla.wav"))
+
+def band(x, lo, hi):
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); X[(f < lo) | (f > hi)] = 0
+    return np.fft.irfft(X, len(x))
+md = (music * gain[:, None]).mean(1)
+sp = speech > 0.9
+for name, (lo, hi) in {"banda completa": (20, 20000), "altavoz de celular": (300, 3400)}.items():
+    v = band(voice * VOICE_GAIN, lo, hi)[sp]; mm = band(md, lo, hi)[sp]
+    print(f"voz sobre musica ({name}): {20*np.log10(np.sqrt(np.mean(v**2))/np.sqrt(np.mean(mm**2))):.1f} dB")

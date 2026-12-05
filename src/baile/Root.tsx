@@ -1,9 +1,11 @@
 import React from 'react';
-import {Still} from 'remotion';
+import {Composition, Still} from 'remotion';
+import {BaileFilm, BAILE_DURATION_FRAMES} from './scenes/Film';
 import {Still01, Still02, Still03, Still04, Still05, Still06, Still07, Pose01, Pose02, Pose03} from './scenes/Stills';
 
 export const BaileRoot: React.FC = () => (
   <>
+    <Composition id="BaileInolvidable" component={BaileFilm} durationInFrames={BAILE_DURATION_FRAMES} fps={60} width={1080} height={1920} />
     <Still id="Baile01-Gancho" component={Still01} width={1080} height={1920} />
     <Still id="Baile02-FuturoImaginado" component={Still02} width={1080} height={1920} />
     <Still id="Baile03-Ausencia" component={Still03} width={1080} height={1920} />

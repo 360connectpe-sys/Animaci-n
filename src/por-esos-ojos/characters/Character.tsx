@@ -314,6 +314,7 @@ export type CharProps = {
   detail?: boolean; // detailed eyes for close-ups
   skirtSway?: number; // degrees, dress inertia
   view?: 'front' | 'profile'; // profile = true side head and narrower torso
+  headScale?: number; // 1 = big-head style; ~0.78 = normal proportions
 };
 
 const THIGH = 128;
@@ -321,11 +322,11 @@ const SHIN = 124;
 const UPPER = 92;
 const FORE = 86;
 
-export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, facing = 1, uid, prop = 'none', headphones, back, hpOffset = 0, light, detail, skirtSway = 0, view = 'front'}) => {
+export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, facing = 1, uid, prop = 'none', headphones, back, hpOffset = 0, light, detail, skirtSway = 0, view = 'front', headScale = 1}) => {
   const seated = !!pose.seated;
   const hipY = seated ? -142 : -(THIGH + SHIN + 12);
   const topY = hipY - 246;
-  const headY = topY - HEAD_R + 22 - pose.breath * 2;
+  const headY = topY - HEAD_R * headScale + 22 - pose.breath * 2;
   const shoulderY = topY + 44;
   const elegant = look.outfit === 'elegant';
   const shoe = elegant ? '#0c0c0f' : look.sex === 'f' ? '#3b2a24' : '#f1eee7';
@@ -378,7 +379,7 @@ export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, 
       <ellipse cx={seated ? 60 : 0} cy={8} rx={seated ? 140 : 90} ry={16} fill="#000" opacity={0.32} />
       <g transform={`rotate(${pose.lean} 0 ${hipY})`}>
         {look.sex === 'f' && (
-          <g transform={`translate(0 ${headY})`}>
+          <g transform={`translate(0 ${headY}) scale(${headScale})`}>
             <path d="M -124 -20 C -150 80 -140 200 -112 250 Q -60 270 0 258 Q 60 270 112 250 C 140 200 150 80 124 -20 Z" fill={look.hair} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
           </g>
         )}
@@ -414,7 +415,7 @@ export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, 
             </g>
           )}
         </g>
-        <g transform={`translate(0 ${headY}) rotate(${pose.headTilt} 0 100)`}>
+        <g transform={`translate(0 ${headY}) rotate(${pose.headTilt} 0 ${100 * headScale}) scale(${headScale})`}>
           {back ? (
             <g>
               <circle r={HEAD_R} fill={look.hair} stroke={OL} strokeWidth={LW} />

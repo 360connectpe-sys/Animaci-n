@@ -81,29 +81,39 @@ export const Parking: React.FC<{t: number}> = ({t}) => (
   </>
 );
 
-/** Scene 6: symbolic night path with dark trees, soft fog and a warm light at the end. */
+/** Scene 6: symbolic night path: dark trees with volume, soft fog, a warm light source at the end of the path. */
 export const NightPath: React.FC<{t: number}> = ({t}) => {
   const r = rng(11);
-  const trees = Array.from({length: 12}, (_, i) => ({x: -300 + i * 150 + r() * 60, h: 700 + r() * 500, w: 30 + r() * 30}));
+  const trees = Array.from({length: 13}, (_, i) => ({x: -400 + i * 170 + r() * 60, h: 620 + r() * 460, w: 26 + r() * 26, k: r()}));
   return (
     <>
-      <Layer depth={0.2}>
-        <rect x={-800} y={-200} width={2800} height={2400} fill="#070b16" />
-        <circle cx={1350} cy={1050} r={700} fill="url(#pathLight)" />
+      <Layer depth={0.15}>
+        <rect x={-900} y={-300} width={3000} height={2600} fill="#0a1124" />
+        <circle cx={1250} cy={1180} r={900} fill="url(#pathLight)" />
+        <circle cx={1250} cy={1240} r={70} fill="#fff1cf" />
       </Layer>
-      <Layer depth={0.45}>
+      <Layer depth={0.4}>
         {trees.map((tr, i) => (
-          <g key={i} opacity={0.75}>
-            <rect x={tr.x} y={1400 - tr.h} width={tr.w} height={tr.h} fill="#0c1220" />
-            <circle cx={tr.x + tr.w / 2} cy={1400 - tr.h} r={150} fill="#0b111d" />
+          <g key={i}>
+            <path d={`M ${tr.x} 1420 L ${tr.x + 8} ${1420 - tr.h} L ${tr.x + tr.w} ${1420 - tr.h} L ${tr.x + tr.w + 8} 1420 Z`} fill="#121a30" />
+            <path d={`M ${tr.x + tr.w / 2} ${1420 - tr.h * 0.7} q -60 -60 -120 -70 M ${tr.x + tr.w / 2} ${1420 - tr.h * 0.8} q 60 -50 110 -60`} stroke="#121a30" strokeWidth={10} fill="none" />
+            {[0, 1, 2, 3].map((j) => (
+              <circle key={j} cx={tr.x + tr.w / 2 + (j - 1.5) * 70} cy={1420 - tr.h - 40 + (j % 2) * 50} r={110 + tr.k * 40} fill={j % 2 ? '#131c33' : '#17213c'} />
+            ))}
+            {/* light from the path end catches the right edge of each crown */}
+            <circle cx={tr.x + tr.w / 2 + 90} cy={1420 - tr.h} r={60} fill="#d4a45b" opacity={0.1 + 0.1 * (i / 13)} />
           </g>
         ))}
       </Layer>
       <Layer depth={0.8}>
-        <rect x={-800} y={1380} width={2800} height={900} fill="#0b101b" />
-        <path d="M -800 1470 Q 600 1400 2000 1440 L 2000 1520 Q 600 1490 -800 1560 Z" fill="#232838" />
+        <rect x={-900} y={1400} width={3000} height={1000} fill="#0d1322" />
+        <path d="M -900 1520 Q 400 1420 1700 1400 L 1700 1460 Q 400 1500 -900 1620 Z" fill="#2a2f42" />
+        <path d="M -900 1520 Q 400 1420 1700 1400" stroke="#d4a45b" strokeWidth={4} opacity={0.35} fill="none" />
+        {Array.from({length: 26}, (_, i) => (
+          <ellipse key={i} cx={-800 + i * 100} cy={1500 - i * 3.6} rx={30} ry={8} fill="#3a4058" opacity={0.7} />
+        ))}
         {[0, 1, 2].map((i) => (
-          <ellipse key={i} cx={(i * 700 + t * 30) % 2600 - 600} cy={1380 + i * 40} rx={700} ry={90} fill="#8fa3c8" opacity={0.08} filter="url(#blur24)" />
+          <ellipse key={`f${i}`} cx={((i * 700 + t * 30) % 2600) - 600} cy={1400 + i * 40} rx={700} ry={90} fill="#8fa3c8" opacity={0.07} filter="url(#blur24)" />
         ))}
       </Layer>
     </>

@@ -74,7 +74,7 @@ const Stick: React.FC<{pts: [number, number][]; w?: number}> = ({pts, w = 10}) =
   return <path d={`M ${a[0]} ${a[1]} Q ${qx} ${qy} ${c[0]} ${c[1]}`} stroke={OL} strokeWidth={w} fill="none" strokeLinecap="round" />;
 };
 
-const Eye: React.FC<{cx: number; cy: number; e: Expression; side: number; f: boolean}> = ({cx, cy, e, side, f}) => {
+const Eye: React.FC<{cx: number; cy: number; e: Expression; side: number; f: boolean; detail?: boolean}> = ({cx, cy, e, side, f, detail}) => {
   const ix = cx + e.lookX * 5;
   const iy = cy + e.lookY * 4;
   if (e.happy > 0.6) {
@@ -86,7 +86,15 @@ const Eye: React.FC<{cx: number; cy: number; e: Expression; side: number; f: boo
   const rx = 11 * (1 + 0.2 * e.mouthO);
   return (
     <g>
-      <ellipse cx={ix} cy={iy} rx={rx} ry={ry} fill={OL} />
+      <ellipse cx={ix} cy={iy} rx={rx} ry={ry} fill={detail ? '#2b170d' : OL} />
+      {detail && (
+        <g>
+          <ellipse cx={ix} cy={iy + ry * 0.15} rx={rx * 0.72} ry={ry * 0.72} fill="#5b3418" opacity={0.85} />
+          <ellipse cx={ix} cy={iy + ry * 0.1} rx={rx * 0.42} ry={ry * 0.45} fill="#0b0705" />
+          <path d={`M ${ix - rx * 0.7} ${iy + ry * 0.25} Q ${ix} ${iy + ry * 0.75} ${ix + rx * 0.7} ${iy + ry * 0.25}`} stroke="#f0b86a" strokeWidth={1.6} fill="none" opacity={0.75} />
+          <ellipse cx={ix} cy={iy} rx={rx} ry={ry} fill="none" stroke={OL} strokeWidth={2.2} />
+        </g>
+      )}
       <circle cx={ix + 4} cy={iy - ry * 0.45} r={4} fill="#fff" />
       <circle cx={ix - 3} cy={iy + ry * 0.4} r={2} fill="#fff" opacity={0.6} />
       {/* heavy lid for tired/empty/sad looks */}
@@ -97,7 +105,7 @@ const Eye: React.FC<{cx: number; cy: number; e: Expression; side: number; f: boo
   );
 };
 
-export const Head: React.FC<{look: Look; e: Expression; turn?: number; uid: string; noBackHair?: boolean}> = ({look, e, turn = 0, uid, noBackHair}) => {
+export const Head: React.FC<{look: Look; e: Expression; turn?: number; uid: string; noBackHair?: boolean; detail?: boolean}> = ({look, e, turn = 0, uid, noBackHair, detail}) => {
   const fx = turn * 26;
   const f = look.sex === 'f';
   const by = -46 - e.brow * 9;
@@ -125,8 +133,8 @@ export const Head: React.FC<{look: Look; e: Expression; turn?: number; uid: stri
       {[-1, 1].map((s) => (
         <path key={s} d={`M ${s * 26 + fx} ${by - s * 0 - e.browTilt * 8} Q ${s * 42 + fx} ${by - 10} ${s * 58 + fx} ${by + e.browTilt * 6}`} stroke={look.hair} strokeWidth={f ? 6 : 9} fill="none" strokeLinecap="round" />
       ))}
-      <Eye cx={-42 + fx} cy={-6} e={e} side={-1} f={f} />
-      <Eye cx={42 + fx} cy={-6} e={e} side={1} f={f} />
+      <Eye cx={-42 + fx} cy={-6} e={e} side={-1} f={f} detail={detail} />
+      <Eye cx={42 + fx} cy={-6} e={e} side={1} f={f} detail={detail} />
       {/* mouth */}
       {e.grin > 0.3 ? (
         <g>
@@ -154,13 +162,17 @@ export const Head: React.FC<{look: Look; e: Expression; turn?: number; uid: stri
       ) : f ? (
         <g>
           <path d="M -122 20 Q -132 -100 -30 -122 Q 60 -134 112 -84 Q 136 -40 122 20 Q 100 -60 30 -66 Q -10 -36 -60 -58 Q -104 -40 -122 20 Z" fill={`url(#${uid}-hair)`} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
+          <path d="M -122 20 Q -104 -40 -60 -58 Q -10 -36 30 -66 Q 100 -60 122 20" stroke="#000" strokeWidth={6} fill="none" opacity={0.25} />
           <path d="M -60 -104 Q 0 -126 60 -104" stroke="#9a7766" strokeWidth={7} fill="none" opacity={0.6} strokeLinecap="round" />
+          <path d="M -100 -40 Q -90 -80 -60 -100 M 70 -100 Q 100 -80 110 -40" stroke="#4a3a33" strokeWidth={5} fill="none" opacity={0.8} strokeLinecap="round" />
           <path d="M 30 -66 Q 40 -100 20 -120" stroke={OL} strokeWidth={4} fill="none" opacity={0.6} />
         </g>
       ) : (
         <g>
           <path d="M -120 -8 Q -130 -104 -40 -126 Q 30 -140 92 -110 Q 132 -80 120 -8 Q 104 -54 70 -62 Q 64 -42 40 -46 Q 30 -66 8 -60 Q -4 -40 -26 -48 Q -36 -66 -62 -58 Q -96 -48 -120 -8 Z" fill={`url(#${uid}-hair)`} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
+          <path d="M -120 -8 Q -104 -48 -62 -58 Q -36 -66 -26 -48 Q -4 -40 8 -60 Q 30 -66 40 -46 Q 64 -42 70 -62 Q 104 -54 120 -8" stroke="#000" strokeWidth={6} fill="none" opacity={0.25} />
           <path d="M -70 -104 Q -10 -126 50 -112" stroke="#6a7389" strokeWidth={7} fill="none" opacity={0.6} strokeLinecap="round" />
+          <path d="M -96 -60 Q -80 -92 -50 -104 M 64 -100 Q 92 -86 104 -56" stroke="#3a4152" strokeWidth={5} fill="none" opacity={0.7} strokeLinecap="round" />
           <path d="M -30 -92 Q 10 -104 50 -96" stroke="#6a7389" strokeWidth={4} fill="none" opacity={0.45} strokeLinecap="round" />
         </g>
       )}
@@ -242,6 +254,9 @@ export type CharProps = {
   headphones?: boolean;
   back?: boolean; // seen from behind: no face, hair covers the head
   hpOffset?: number; // headphones vertical offset (to animate putting them on)
+  /** Scene light that lands on the character: side = screen side of the key light (-1 left, 1 right). */
+  light?: {side: number; key: string; keyAmt: number; shade: string; shadeAmt: number};
+  detail?: boolean; // detailed eyes for close-ups
 };
 
 const THIGH = 128;
@@ -249,7 +264,7 @@ const SHIN = 124;
 const UPPER = 92;
 const FORE = 86;
 
-export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, facing = 1, uid, prop = 'none', headphones, back, hpOffset = 0}) => {
+export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, facing = 1, uid, prop = 'none', headphones, back, hpOffset = 0, light, detail}) => {
   const seated = !!pose.seated;
   const hipY = seated ? -142 : -(THIGH + SHIN + 12);
   const topY = hipY - 246;
@@ -316,10 +331,23 @@ export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, 
       {leg(30, pose.legF)}
       <g transform={`rotate(${pose.lean} 0 ${hipY})`}>
         <g transform={`translate(0 ${hipY}) scale(1 ${1 + pose.breath * 0.012})`}>
+          {light && (
+            <g>
+              <clipPath id={`${uid}-tc`}>
+                <path d="M -92 -196 Q -92 -246 -42 -246 L 42 -246 Q 92 -246 92 -196 L 96 -18 Q 96 8 66 8 L -66 8 Q -96 8 -96 -18 Z" />
+              </clipPath>
+            </g>
+          )}
           {back ? (
             <path d="M -92 -196 Q -92 -246 -42 -246 L 42 -246 Q 92 -246 92 -196 L 96 -18 Q 96 8 66 8 L -66 8 Q -96 8 -96 -18 Z" fill={look.outfit === 'elegant' ? '#15161b' : '#465064'} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
           ) : (
             <Torso look={look} uid={uid} />
+          )}
+          {light && (
+            <g clipPath={`url(#${uid}-tc)`}>
+              <rect x={-100} y={-260} width={200} height={280} fill={`url(#${uid}-lg)`} style={{mixBlendMode: 'multiply'}} />
+              <rect x={-100} y={-260} width={200} height={280} fill={`url(#${uid}-kg)`} opacity={0.7} style={{mixBlendMode: 'screen'}} />
+            </g>
           )}
         </g>
         <g transform={`translate(0 ${headY}) rotate(${pose.headTilt} 0 100)`}>
@@ -330,14 +358,25 @@ export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, 
               <path d="M -50 40 Q 0 70 50 40" stroke={look.hairHi} strokeWidth={5} fill="none" opacity={0.4} />
             </g>
           ) : (
-            <Head look={look} e={e} turn={pose.headTurn} uid={uid} noBackHair />
+            <Head look={look} e={e} turn={pose.headTurn} uid={uid} noBackHair detail={detail} />
           )}
-          {headphones && (
-            <g transform={`translate(0 ${hpOffset})`}>
-              <path d="M -128 -10 Q -132 -150 0 -152 Q 132 -150 128 -10" stroke="#1f232c" strokeWidth={14} fill="none" />
-              <path d="M -128 -10 Q -132 -150 0 -152 Q 132 -150 128 -10" stroke="#3e4452" strokeWidth={5} fill="none" />
-              <rect x={-148} y={-34} width={32} height={62} rx={14} fill="#2a2e39" stroke={OL} strokeWidth={6} />
-              <rect x={116} y={-34} width={32} height={62} rx={14} fill="#2a2e39" stroke={OL} strokeWidth={6} />
+          {light && (
+            <g clipPath={`url(#${uid}-hc)`}>
+              <defs>
+                <linearGradient id={`${uid}-lg`} x1={light.side * facing > 0 ? '0' : '1'} y1="0" x2={light.side * facing > 0 ? '1' : '0'} y2="0">
+                  <stop offset="0" stopColor={light.shade} stopOpacity={light.shadeAmt} />
+                  <stop offset="0.55" stopColor={light.shade} stopOpacity={0} />
+                </linearGradient>
+                <linearGradient id={`${uid}-kg`} x1={light.side * facing > 0 ? '1' : '0'} y1="0" x2={light.side * facing > 0 ? '0' : '1'} y2="0">
+                  <stop offset="0" stopColor={light.key} stopOpacity={light.keyAmt} />
+                  <stop offset="0.4" stopColor={light.key} stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <clipPath id={`${uid}-hc`}>
+                <circle r={HEAD_R - 3} />
+              </clipPath>
+              <rect x={-HEAD_R} y={-HEAD_R} width={HEAD_R * 2} height={HEAD_R * 2} fill={`url(#${uid}-lg)`} style={{mixBlendMode: 'multiply'}} />
+              <rect x={-HEAD_R} y={-HEAD_R} width={HEAD_R * 2} height={HEAD_R * 2} fill={`url(#${uid}-kg)`} style={{mixBlendMode: 'screen'}} />
             </g>
           )}
         </g>

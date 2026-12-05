@@ -3,10 +3,12 @@ import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentF
 import {Camera, Defs, Layer} from '../core/camera';
 import {blink, clamp, ease, kf, lerp, prog} from '../core/anim';
 import {DURATION} from '../core/timeline';
-import {EnvDefs, HumbleFront, HumbleRoom, LuxuryApartment, NightRoom, NightRoomFront, ParkFront, SunsetPark} from '../environments/Environments';
-import {DressingRoom, LuxuryCar, MoreDefs, NightPath, Parking, Particles, Rooftop, RooftopRailing} from '../environments/More';
-import {Character, EXPR, Expression, HER, HIM, POSE_SIT, POSE_STAND, Pose, mixExpr} from '../characters/Character';
-import {EyesCloseUp} from '../characters/EyesCloseUp';
+import {EnvDefs} from '../environments/Environments';
+import {LuxuryCar, MoreDefs, NightPath, Parking, Particles} from '../environments/More';
+import {BedroomFrontV2, BedroomV2, ClosetV2, HumbleFrontV2, HumbleV2, ParkFrontV2, ParkV2, PenthouseFrontV2, PenthouseV2, RailingV2, RooftopV2} from '../environments/V2';
+import {KitDefs} from '../environments/kit';
+import {Character, EXPR, Expression, HER, HIM, Head, POSE_SIT, POSE_STAND, Pose, mixExpr} from '../characters/Character';
+
 import {PAL} from '../core/theme';
 import words from '../../../public/por-esos-ojos/narracion.words.json';
 
@@ -37,6 +39,18 @@ const walk = (p: number, amp = 1): Partial<Pose> => ({
   armF: [-16 * Math.sin(p) * amp + 4, 10],
   armB: [16 * Math.sin(p) * amp - 4, 10],
 });
+const L = {
+  lamp: {side: 1, key: '#ffcf8a', keyAmt: 0.32, shade: '#1a2440', shadeAmt: 0.42},
+  bulb: {side: 1, key: '#ffd890', keyAmt: 0.3, shade: '#2a2016', shadeAmt: 0.4},
+  closet: {side: 1, key: '#ffd79a', keyAmt: 0.28, shade: '#2a1a10', shadeAmt: 0.3},
+  garage: {side: -1, key: '#f5d9a0', keyAmt: 0.22, shade: '#0c0e12', shadeAmt: 0.35},
+  warmRoom: {side: -1, key: '#ffcf8a', keyAmt: 0.3, shade: '#2a1a10', shadeAmt: 0.32},
+  coldRoom: {side: 1, key: '#9fb6ff', keyAmt: 0.22, shade: '#0a1430', shadeAmt: 0.5},
+  sunHim: {side: 1, key: '#ffc27a', keyAmt: 0.4, shade: '#4a2a3a', shadeAmt: 0.32},
+  sunHer: {side: -1, key: '#ffc27a', keyAmt: 0.4, shade: '#4a2a3a', shadeAmt: 0.32},
+  path: {side: 1, key: '#ffd98c', keyAmt: 0.3, shade: '#0a1020', shadeAmt: 0.55},
+  city: {side: 1, key: '#8fb0ff', keyAmt: 0.24, shade: '#070b18', shadeAmt: 0.5},
+};
 const withBlink = (e: Expression, t: number, off = 0): Expression => ({...e, open: e.open * (1 - blink(t, off))});
 
 // --- subtitles: short chunks synced to word timings, keywords in warm yellow ---
@@ -51,13 +65,13 @@ const Subtitles: React.FC<{t: number}> = ({t}) => {
   const [a, b] = c;
   const appear = clamp((t - (W[a].start - 0.05)) / 0.12);
   return (
-    <div style={{position: 'absolute', left: 80, right: 150, top: 1430, textAlign: 'center', fontFamily: 'Arial Black, Arial, Helvetica, sans-serif', fontWeight: 900, fontSize: 60, lineHeight: 1.18, opacity: appear, transform: `translateY(${(1 - appear) * 16}px)`}}>
+    <div style={{position: 'absolute', left: 80, right: 150, top: 1420, textAlign: 'center', fontFamily: 'Arial Black, Arial, Helvetica, sans-serif', fontWeight: 900, fontSize: 66, lineHeight: 1.16, opacity: appear > 0.01 ? 1 : 0, transform: `translateY(${(1 - appear) * 16}px)`}}>
       {W.slice(a, b + 1).map((w, i) => {
         const raw = (a + i === 0 ? '¿' : '') + w.text;
         const key = KEYS.some((k) => w.text.toLowerCase().replace(/[^a-záéíóúñ]/g, '').startsWith(k));
         const on = t >= w.start && t <= w.end + 0.1;
         return (
-          <span key={i} style={{color: key ? '#F2C14E' : '#fff', WebkitTextStroke: '11px #000', paintOrder: 'stroke fill', display: 'inline-block', margin: '0 12px', transform: on ? 'scale(1.07)' : undefined}}>
+          <span key={i} style={{color: key ? '#F2C14E' : '#fff', WebkitTextStroke: '13px #000', paintOrder: 'stroke fill', display: 'inline-block', margin: '0 12px', transform: on ? 'scale(1.07)' : undefined}}>
             {raw}
           </span>
         );
@@ -87,6 +101,7 @@ const AllDefs: React.FC = () => (
     <Defs />
     <EnvDefs />
     <MoreDefs />
+    <KitDefs />
   </>
 );
 
@@ -101,18 +116,17 @@ const S1: React.FC<{t: number}> = ({t}) => {
   const cam = {
     x: lerp(kf(t, [[0, 540], [4.6, 470]]), phone.x + 4, push),
     y: lerp(kf(t, [[0, 1120], [4.6, 960]]), phone.y - 30, push),
-    zoom: kf(t, [[0, 0.88], [4.6, 1.55], [5.6, 9]]),
+    zoom: kf(t, [[0, 1.05], [2.0, 0.92], [4.6, 1.55], [5.6, 9]]),
   };
   const hp = prog(t, 1.0, 2.2);
   return (
     <Camera cam={cam}>
       <AllDefs />
-      <NightRoom t={t} />
+      <BedroomV2 t={t} />
       <Layer depth={1}>
-        <Character uid="s1" look={HIM} x={440} y={1490} pose={pose} e={e} prop="phone" headphones={hp > 0.02} hpOffset={(1 - hp) * -90} />
+        <Character uid="s1" look={HIM} x={440} y={1490} pose={pose} e={e} prop="phone" headphones={hp > 0.02} hpOffset={(1 - hp) * -90} light={L.lamp} />
       </Layer>
-      <rect x={-400} y={-200} width={1900} height={2400} fill="#3b6dbf" opacity={0.1} style={{mixBlendMode: 'screen'}} />
-      <NightRoomFront />
+      <BedroomFrontV2 />
       <Vignette />
     </Camera>
   );
@@ -142,16 +156,15 @@ const S2: React.FC<{t: number}> = ({t}) => {
   return (
     <Camera cam={cam}>
       <AllDefs />
-      <HumbleRoom t={t} />
+      <HumbleV2 t={t} />
       <Layer depth={1}>
         <rect x={380} y={1346} width={190} height={20} rx={6} fill="#6b4c33" />
         <rect x={392} y={1366} width={12} height={122} fill="#4b3424" />
         <rect x={546} y={1366} width={12} height={122} fill="#4b3424" />
-        <Character uid="s2" look={HUMBLE} x={470} y={1490} pose={pose} e={e} prop="coin" />
+        <Character uid="s2" look={HUMBLE} x={470} y={1490} pose={pose} e={e} prop="coin" light={L.bulb} />
         {back > 0 && <ellipse cx={640} cy={1204} rx={13 * spin + 1} ry={13} fill={PAL.gold} stroke={PAL.outline} strokeWidth={3} />}
       </Layer>
-      <HumbleFront />
-      <rect x={-400} y={-200} width={1900} height={2400} fill="#3b2a18" opacity={0.2} style={{mixBlendMode: 'multiply'}} />
+      <HumbleFrontV2 />
       <Vignette />
     </Camera>
   );
@@ -168,9 +181,13 @@ const S3: React.FC<{t: number}> = ({t}) => {
     return (
       <Camera cam={cam}>
         <AllDefs />
-        <DressingRoom t={t} />
+        <ClosetV2 t={t} />
         <Layer depth={1}>
-          <Character uid="s3a" look={ELEGANT} x={440} y={1500} pose={pose} e={withBlink({...EXPR.neutral, lookY: 0.8, lookX: 0.6, smile: 0.25}, t)} />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <rect key={i} x={560 + i * 2} y={1418 - i * 9} width={120} height={10} rx={2} fill={i % 2 ? '#6f8a5c' : '#5d7a4c'} stroke="#11131c" strokeWidth={2} />
+          ))}
+          <rect x={606} y={1374} width={20} height={56} fill="#c9a24e" opacity={0.9} />
+          <Character uid="s3a" look={ELEGANT} x={440} y={1500} pose={pose} e={withBlink({...EXPR.neutral, lookY: 0.8, lookX: 0.6, smile: 0.25}, t)} light={L.closet} />
         </Layer>
         <Vignette />
       </Camera>
@@ -188,7 +205,7 @@ const S3: React.FC<{t: number}> = ({t}) => {
         <Parking t={t} />
         <Layer depth={1}>
           <LuxuryCar x={620} y={1450} scale={0.95} shine={(t - 9.8) / 1.2} />
-          <Character uid="s3b" look={ELEGANT} x={x} y={1452 - 6 * Math.abs(Math.cos(p))} pose={pose} e={withBlink({...EXPR.neutral, smile: 0.35, brow: 0.1}, t)} />
+          <Character uid="s3b" look={ELEGANT} x={x} y={1452 - 6 * Math.abs(Math.cos(p))} pose={pose} e={withBlink({...EXPR.neutral, smile: 0.35, brow: 0.1}, t)} light={L.garage} />
         </Layer>
         <rect x={-1000} y={-200} width={4000} height={2400} fill={PAL.amber} opacity={0.08} style={{mixBlendMode: 'screen'}} />
         <Vignette />
@@ -200,11 +217,10 @@ const S3: React.FC<{t: number}> = ({t}) => {
   return (
     <Camera cam={cam}>
       <AllDefs />
-      <LuxuryApartment t={t} warmth={1} />
+      <PenthouseV2 t={t} warmth={1} />
       <Layer depth={1}>
-        <Character uid="s3c" look={ELEGANT} x={250} y={1600} scale={1.05} pose={{...POSE_STAND, armF: [8, 4], armB: [-8, -4], headTilt: -4, breath: Math.sin(t * 1.5)}} e={withBlink({...EXPR.neutral, smile: 0.45, brow: 0.2}, t)} />
+        <Character uid="s3c" look={ELEGANT} x={250} y={1600} scale={1.05} pose={{...POSE_STAND, armF: [8, 4], armB: [-8, -4], headTilt: -4, breath: Math.sin(t * 1.5)}} e={withBlink({...EXPR.neutral, smile: 0.45, brow: 0.2}, t)} light={L.warmRoom} />
       </Layer>
-      <rect x={-400} y={-200} width={1900} height={2400} fill={PAL.amber} opacity={0.12} style={{mixBlendMode: 'screen'}} />
       <Vignette />
     </Camera>
   );
@@ -213,7 +229,7 @@ const S3: React.FC<{t: number}> = ({t}) => {
 const S4: React.FC<{t: number}> = ({t}) => {
   const warmth = 1 - prog(t, 12.2, 14.2);
   const raise = prog(t, 14.2, 14.8) * (1 - prog(t, 15.4, 16.0));
-  const pose: Pose = {...POSE_SIT, armF: [lerp(14, 62, raise), lerp(10, 100, raise)], armB: [10, 8], lean: lerp(12, 20, prog(t, 15.4, 16.4)), headTilt: lerp(8, 16, prog(t, 14.4, 16.0)), headTurn: 0.1, breath: Math.sin(t * 1.3) + 1.5 * Math.sin(Math.PI * prog(t, 15.8, 16.8))};
+  const pose: Pose = {...POSE_SIT, armF: [lerp(14, 62, raise), lerp(10, 100, raise)], armB: [10, 8], lean: lerp(12, 24, prog(t, 15.4, 16.4)), headTilt: lerp(8, 20, prog(t, 14.4, 16.0)), headTurn: 0.1, breath: Math.sin(t * 1.3) + 1.5 * Math.sin(Math.PI * prog(t, 15.8, 16.8))};
   const e = withBlink(mixExpr({...EXPR.neutral, smile: 0.35}, {...EXPR.empty, lookX: raise > 0.5 ? 0.6 : 0, lookY: raise > 0.5 ? 0.5 : 0.7}, prog(t, 12.6, 14.6)), t, 0.2);
   const head = headOf(470, 1400, 0.8, true);
   const cam = {
@@ -224,10 +240,11 @@ const S4: React.FC<{t: number}> = ({t}) => {
   return (
     <Camera cam={cam}>
       <AllDefs />
-      <LuxuryApartment t={t} warmth={warmth} />
+      <PenthouseV2 t={t} warmth={warmth} />
       <Layer depth={1}>
-        <Character uid="s4" look={ELEGANT} x={470} y={1400} scale={0.8} pose={pose} e={e} />
+        <Character uid="s4" look={ELEGANT} x={470} y={1400} scale={0.8} pose={pose} e={e} light={warmth > 0.5 ? L.warmRoom : L.coldRoom} />
       </Layer>
+      <PenthouseFrontV2 warmth={warmth} />
       <Vignette />
     </Camera>
   );
@@ -244,15 +261,12 @@ const S5: React.FC<{t: number}> = ({t}) => {
           <AllDefs />
           <rect x={0} y={0} width={1080} height={1920} fill="url(#sunsetSky)" />
           <g transform={`translate(540 960) scale(${z}) translate(-540 -960)`}>
-            <ellipse cx={540} cy={1180} rx={980} ry={760} fill="#f7e3cf" stroke="#11131c" strokeWidth={18} />
-            <ellipse cx={130} cy={1420} rx={160} ry={70} fill="#f29b92" opacity={0.3} />
-            <ellipse cx={950} cy={1420} rx={160} ry={70} fill="#f29b92" opacity={0.3} />
-            <path d="M -80 640 Q 200 430 540 470 Q 880 430 1160 660 L 1160 300 L -80 300 Z" fill="#1e1614" stroke="#11131c" strokeWidth={14} />
-            <g transform={`translate(${540 + Math.sin(t * 0.7) * 6} 1060) scale(1.45)`}>
-              <EyesCloseUp open={1 - blink(t, 0.9)} glow={glow} lookX={0.1} />
+            <g transform={`translate(${540 + Math.sin(t * 0.7) * 6} 1090) scale(5.4)`}>
+              <Head uid="ecu" look={HER} e={{...EXPR.inLove, happy: 0, open: 1 - blink(t, 0.9), lookX: 0.15}} turn={0.04} detail />
             </g>
+            <circle cx={540} cy={1060} r={520} fill="url(#warmFall)" opacity={0.25 * glow} style={{mixBlendMode: 'screen'}} />
           </g>
-          <rect x={0} y={0} width={1080} height={1920} fill="#fff1d2" opacity={prog(t, 25.7, 26.4)} />
+          <rect x={0} y={0} width={1080} height={1920} fill="url(#warmFall)" opacity={0.6 * prog(t, 25.9, 26.4)} />
           <Vignette />
         </svg>
       </AbsoluteFill>
@@ -272,13 +286,12 @@ const S5: React.FC<{t: number}> = ({t}) => {
   return (
     <Camera cam={cam}>
       <AllDefs />
-      <SunsetPark t={t} />
+      <ParkV2 t={t} />
       <Layer depth={1}>
-        <Character uid="s5m" look={HIM} x={330} y={1480} pose={{...POSE_SIT, armF: [30, 60], headTurn: 0.5, headTilt: -2, breath: Math.sin(t * 1.4)}} e={withBlink(mixExpr({...EXPR.neutral, lookX: 0.7}, {...EXPR.inLove, grin: 0}, smileHim * 0.7), t, 0.5)} />
-        <Character uid="s5f" look={HER} x={740} y={1480} facing={-1} pose={{...POSE_SIT, armF: [28, 64], headTurn: lerp(-0.3, 0.55, turn), headTilt: -3 + wind, breath: Math.sin(t * 1.5 + 1)}} e={withBlink(mixExpr({...EXPR.neutral, lookX: lerp(-0.6, 0.6, turn)}, {...EXPR.happy, grin: 0.4}, smileHer), t, 1.1)} />
+        <Character uid="s5m" look={HIM} x={330} y={1480} pose={{...POSE_SIT, armF: [30, 60], headTurn: 0.5, headTilt: -2, breath: Math.sin(t * 1.4)}} e={withBlink(mixExpr({...EXPR.neutral, lookX: 0.7}, {...EXPR.inLove, grin: 0}, smileHim * 0.7), t, 0.5)} light={L.sunHim} />
+        <Character uid="s5f" look={HER} x={740} y={1480} facing={-1} pose={{...POSE_SIT, armF: [28, 64], headTurn: lerp(-0.3, 0.55, turn), headTilt: -3 + wind, breath: Math.sin(t * 1.5 + 1)}} e={withBlink(mixExpr({...EXPR.neutral, lookX: lerp(-0.6, 0.6, turn)}, {...EXPR.happy, grin: 0.4}, smileHer), t, 1.1)} light={L.sunHer} />
       </Layer>
-      <rect x={-400} y={-200} width={1900} height={2400} fill={PAL.amber} opacity={0.15} style={{mixBlendMode: 'screen'}} />
-      <ParkFront />
+      <ParkFrontV2 />
       <Vignette />
     </Camera>
   );
@@ -305,10 +318,10 @@ const S6: React.FC<{t: number}> = ({t}) => {
       <NightPath t={t} />
       <Layer depth={1}>
         <g opacity={0.85 * (1 - dissolve)}>
-          <Character uid="s6m" look={HIM} x={himX} y={1470} scale={0.9} pose={himPose} e={withBlink({...EXPR.holdingTears, lookX: 0.8}, t)} />
+          <Character uid="s6m" look={HIM} x={himX} y={1470} scale={0.9} pose={himPose} e={withBlink({...EXPR.holdingTears, lookX: 0.8}, t)} light={L.path} />
         </g>
-        <Particles t={t} cx={himX} cy={1180} w={180} h={480} n={70} spread={spread} seed={21} opacity={prog(t, 29.2, 30.0)} />
-        <Character uid="s6f" look={HER} x={herX} y={1470} scale={0.9} pose={{...POSE_STAND, ...walk(hp, 0.8), headTurn: 0.3, headTilt: -2} as Pose} e={withBlink({...EXPR.nostalgic, lookX: 0.8}, t, 0.3)} />
+        <Particles t={t} cx={himX} cy={1180} w={180} h={480} n={40} spread={spread} seed={21} opacity={0.7 * prog(t, 29.2, 30.0)} />
+        <Character uid="s6f" look={HER} x={herX} y={1470} scale={0.9} pose={{...POSE_STAND, ...walk(hp, 0.8), headTurn: 0.3, headTilt: -2} as Pose} e={withBlink({...EXPR.nostalgic, lookX: 0.8}, t, 0.3)} light={L.path} />
       </Layer>
       <rect x={-800} y={-200} width={2800} height={2400} fill="#1a2a55" opacity={0.18} style={{mixBlendMode: 'multiply'}} />
       <Vignette />
@@ -332,34 +345,30 @@ const S7: React.FC<{t: number}> = ({t}) => {
   return (
     <Camera cam={cam}>
       <AllDefs />
-      <Rooftop t={t} calm={calm} />
+      <RooftopV2 t={t} calm={calm} />
       {/* translucent memory of her, reflected over the city */}
       <g opacity={0.22 * memory} style={{mixBlendMode: 'screen'}}>
         <Character uid="s7mem" look={HER} x={820} y={1250} scale={0.75} facing={-1} pose={{...POSE_STAND, headTurn: 0.4}} e={{...EXPR.happy, grin: 0.3}} />
       </g>
-      {!front && <RooftopRailing />}
+      <RailingV2 />
       <Layer depth={1}>
-        <g filter="url(#rimLight)">
-          <Character uid="s7" look={ELEGANT} x={540} y={1460} pose={pose} e={e} back={!front} prop={lift > 0.4 ? 'watch' : 'none'} />
-        </g>
+        <Character uid="s7" look={ELEGANT} x={540} y={1460} pose={pose} e={e} back={!front} prop={lift > 0.4 ? 'watch' : 'none'} light={L.city} />
       </Layer>
       {/* soft rim light from the city */}
-      <rect x={-800} y={-600} width={2800} height={3200} fill="#3a5a9a" opacity={0.08} style={{mixBlendMode: 'screen'}} />
       <Vignette />
     </Camera>
   );
 };
 
 const S8: React.FC<{t: number}> = ({t}) => {
-  const cam = {x: 540, y: kf(t, [[40.5, 900], [44.65, 1150]]), zoom: kf(t, [[40.5, 1.7], [44.65, 0.72]])};
+  const cam = {x: 540, y: kf(t, [[40.5, 1050], [44.65, 1200]]), zoom: kf(t, [[40.5, 1.45], [44.65, 0.8]])};
   return (
     <Camera cam={cam}>
       <AllDefs />
-      <Rooftop t={t} calm={0.5} />
+      <RooftopV2 t={t} calm={0.5} />
+      <RailingV2 />
       <Layer depth={1}>
-        <g filter="url(#silhouette)">
-          <Character uid="s8" look={ELEGANT} x={540} y={1460} pose={{...POSE_STAND, headTilt: kf(t, [[40.6, 12], [43.0, -10]]), headTurn: 0.2, breath: Math.sin(t * 1.2)}} e={EXPR.neutral} />
-        </g>
+        <Character uid="s8" look={ELEGANT} x={540} y={1460} pose={{...POSE_STAND, headTilt: kf(t, [[40.6, 12], [43.0, -10]]), headTurn: 0.2, breath: Math.sin(t * 1.2)}} e={withBlink(mixExpr({...EXPR.sad, lookY: 0.5}, {...EXPR.nostalgic, lookY: -0.6, open: 0.8}, prog(t, 41.5, 43.0)), t, 0.6)} light={{...L.city, shadeAmt: 0.6}} />
       </Layer>
       <Vignette />
     </Camera>
@@ -383,13 +392,13 @@ export const Film: React.FC = () => {
   else scene = <S8 t={t} />;
 
   // transitions: phone light, door wipes, eye light, particles to city lights
-  const phoneLight = Math.max(prog(t, 5.15, 5.6) * (t < 5.6 ? 1 : 0), t >= 5.6 ? 1 - prog(t, 5.6, 6.1) : 0);
+  const phoneLight = 0.85 * Math.max(prog(t, 5.3, 5.6) * (t < 5.6 ? 1 : 0), t >= 5.6 ? 1 - prog(t, 5.6, 5.9) : 0);
   const doorA = t >= 9.55 && t < 9.95 ? (t - 9.55) / 0.4 : -1;
   const doorB = t >= 10.85 && t < 11.25 ? (t - 10.85) / 0.4 : -1;
-  const eyeLight = Math.max(t < 17.9 ? prog(t, 17.45, 17.9) : 0, t >= 17.9 ? 1 - prog(t, 17.9, 18.5) : 0);
-  const pathLight = t >= 26.4 ? 1 - prog(t, 26.4, 27.1) : 0;
+  const eyeLight = 0.7 * Math.max(t < 17.9 ? prog(t, 17.6, 17.9) : 0, t >= 17.9 ? 1 - prog(t, 17.9, 18.2) : 0);
+  const pathLight = 0;
   const bokeh = Math.max(t < 33 ? prog(t, 32.4, 33.0) : 0, t >= 33 ? 1 - prog(t, 33.0, 33.7) : 0);
-  const flare = t > 35.25 && t < 35.75 ? Math.sin(((t - 35.25) / 0.5) * Math.PI) : 0;
+  const flare = 0;
   const black = prog(t, DURATION - 0.45, DURATION - 0.02);
 
   return (
@@ -403,7 +412,7 @@ export const Film: React.FC = () => {
       <AbsoluteFill style={{background: '#fff1d2', opacity: pathLight * 0.9}} />
       <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 50%, rgba(255,230,180,0.35), rgba(0,0,0,0))', opacity: flare}} />
       {bokeh > 0 && (
-        <svg width={1080} height={1920} style={{position: 'absolute', opacity: bokeh}}>
+        <svg width={1080} height={1920} style={{position: 'absolute', opacity: bokeh * 0.6}}>
           {Array.from({length: 40}, (_, i) => {
             const x = (i * 263) % 1080;
             const y = 300 + ((i * 409) % 1300);
@@ -412,14 +421,15 @@ export const Film: React.FC = () => {
         </svg>
       )}
 
-      {/* title and logo, introduced with a soft mask in scene 1 */}
+      {/* hook: the original logo fills the first two seconds, then settles at the top as the room appears */}
+      {t < 2.2 && <AbsoluteFill style={{background: '#05070c', opacity: 1 - prog(t, 0.9, 2.1)}} />}
       {t < 5.2 && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 150, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: prog(t, 0.4, 1.2) * (1 - prog(t, 4.3, 5.0))}}>
-          <div style={{clipPath: `inset(0 ${100 - prog(t, 0.4, 1.4) * 100}% 0 0 round 16px)`}}>
-            <Img src={staticFile('por-esos-ojos/logo-original.jpg')} style={{width: 190, height: 190, borderRadius: 16, boxShadow: '0 10px 40px rgba(0,0,0,0.6)'}} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: kf(t, [[0, 560], [2.1, 130]]), display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: prog(t, 0, 0.35) * (1 - prog(t, 4.4, 5.0))}}>
+          <div style={{clipPath: `circle(${prog(t, 0, 0.6) * 75}% at 50% 50%)`, transform: `scale(${kf(t, [[0, 1.08], [0.8, 1]])})`}}>
+            <Img src={staticFile('por-esos-ojos/logo-original.jpg')} style={{width: kf(t, [[0, 520], [2.1, 260]]), height: kf(t, [[0, 520], [2.1, 260]]), borderRadius: 18, boxShadow: '0 14px 50px rgba(0,0,0,0.7)'}} />
           </div>
-          <div style={{marginTop: 24, fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: 76, color: PAL.warmWhite, textShadow: '0 4px 20px rgba(0,0,0,0.7)', clipPath: `inset(0 ${100 - prog(t, 0.9, 2.0) * 100}% 0 0)`}}>Por Esos Ojos</div>
-          <div style={{fontFamily: 'Arial, sans-serif', fontWeight: 700, fontSize: 30, color: PAL.gold, letterSpacing: 10, opacity: prog(t, 1.6, 2.3)}}>FUERZA REGIDA</div>
+          <div style={{marginTop: 26, fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: kf(t, [[0, 96], [2.1, 78]]), color: PAL.warmWhite, textShadow: '0 4px 20px rgba(0,0,0,0.8)', clipPath: `inset(0 ${100 - prog(t, 0.5, 1.4) * 100}% 0 0)`}}>Por Esos Ojos</div>
+          <div style={{fontFamily: 'Arial Black, Arial, sans-serif', fontWeight: 900, fontSize: 34, color: PAL.gold, letterSpacing: 12, opacity: prog(t, 1.0, 1.6)}}>FUERZA REGIDA</div>
         </div>
       )}
 
@@ -428,8 +438,8 @@ export const Film: React.FC = () => {
       {t >= 37.0 && t < 40.6 && <BigText t={t} from={87} to={92} y={330} />}
       {t >= 40.6 && (
         <>
-          <BigText t={t} from={93} to={94} y={260} size={88} color={PAL.gold} />
-          <BigText t={t} from={95} to={101} y={400} size={70} />
+          <BigText t={t} from={93} to={94} y={200} size={96} color={PAL.gold} />
+          <BigText t={t} from={95} to={101} y={340} size={74} />
           <div style={{position: 'absolute', left: 0, right: 0, top: 1500, textAlign: 'center', opacity: prog(t, 43.7, 44.1) * (1 - black), fontFamily: 'Arial, sans-serif', fontWeight: 800, letterSpacing: 8, color: PAL.cream}}>
             <div style={{fontSize: 40}}>POR ESOS OJOS</div>
             <div style={{fontSize: 26, color: PAL.gold}}>FUERZA REGIDA</div>
@@ -438,44 +448,9 @@ export const Film: React.FC = () => {
       )}
       <AbsoluteFill style={{background: '#000', opacity: black}} />
 
-      {/* sound: loud narration on top, effects well below it */}
+      {/* sound: narration only (an authorised song can be added via MUSIC_FILE) */}
       <Audio src={staticFile('por-esos-ojos/narracion.wav')} volume={1} />
       {MUSIC_FILE && <Audio src={staticFile(MUSIC_FILE)} volume={0.18} />}
-      <Audio src={staticFile('por-esos-ojos/sfx/ciudad.mp3')} volume={(f) => {
-        const s = f / fps;
-        return 0.1 * (s < 5.6 || (s > 12.2 && s < 17.9) || s > 33 ? 1 : 0.15);
-      }} />
-      <Audio src={staticFile('por-esos-ojos/sfx/viento.mp3')} volume={(f) => interpolate(f / fps, [17.9, 19, 26.4, 27.5, 44, 44.6], [0, 0.05, 0.05, 0.12, 0.12, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
-      {[6.25, 6.95, 7.6].map((s) => (
-        <Sequence key={`c${s}`} from={Math.round(s * fps)} durationInFrames={Math.round(0.5 * fps)}>
-          <Audio src={staticFile('por-esos-ojos/sfx/moneda.mp3')} volume={0.22} />
-        </Sequence>
-      ))}
-      {[8.85].map((s) => (
-        <Sequence key={`r${s}`} from={Math.round(s * fps)} durationInFrames={Math.round(0.6 * fps)}>
-          <Audio src={staticFile('por-esos-ojos/sfx/ropa.mp3')} volume={0.18} />
-        </Sequence>
-      ))}
-      {[9.6, 10.9].map((s) => (
-        <Sequence key={`d${s}`} from={Math.round(s * fps)} durationInFrames={Math.round(0.7 * fps)}>
-          <Audio src={staticFile('por-esos-ojos/sfx/puerta.mp3')} volume={0.2} />
-        </Sequence>
-      ))}
-      {[9.95, 10.3, 10.65, 27.2, 28.0, 28.8].map((s) => (
-        <Sequence key={`p${s}`} from={Math.round(s * fps)} durationInFrames={Math.round(0.25 * fps)}>
-          <Audio src={staticFile('por-esos-ojos/sfx/paso.mp3')} volume={0.16} />
-        </Sequence>
-      ))}
-      {[5.15, 17.4, 32.4].map((s) => (
-        <Sequence key={`w${s}`} from={Math.round(s * fps)} durationInFrames={Math.round(1.4 * fps)}>
-          <Audio src={staticFile('por-esos-ojos/sfx/transicion.mp3')} volume={0.14} />
-        </Sequence>
-      ))}
-      {[25.6, 29.2].map((s) => (
-        <Sequence key={`b${s}`} from={Math.round(s * fps)} durationInFrames={Math.round(2 * fps)}>
-          <Audio src={staticFile('por-esos-ojos/sfx/brillo.mp3')} volume={0.12} />
-        </Sequence>
-      ))}
     </AbsoluteFill>
   );
 };

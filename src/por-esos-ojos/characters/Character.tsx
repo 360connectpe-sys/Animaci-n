@@ -41,7 +41,7 @@ export const mixExpr = (a: Expression, b: Expression, t: number): Expression => 
 };
 
 export type Outfit = 'hoodie' | 'elegant' | 'blouse';
-export type Look = {sex: 'm' | 'f'; skin: [string, string]; hair: string; hairHi: string; outfit: Outfit; beanie?: boolean};
+export type Look = {sex: 'm' | 'f'; skin: [string, string]; hair: string; hairHi: string; outfit: Outfit; beanie?: boolean; top?: string; pants?: string};
 
 export const HIM: Look = {sex: 'm', skin: ['#fbe9d2', '#ecc9a6'], hair: '#15161c', hairHi: '#4b5366', outfit: 'hoodie'};
 export const HER: Look = {sex: 'f', skin: ['#fdeedd', '#f0cfb2'], hair: '#1e1614', hairHi: '#6b4a3c', outfit: 'blouse'};
@@ -192,7 +192,7 @@ const Torso: React.FC<{look: Look; uid: string}> = ({look, uid}) => {
             <stop offset="1" stopColor="#d8bf9c" />
           </linearGradient>
         </defs>
-        <path d="M -84 -200 Q -84 -244 -40 -244 L 40 -244 Q 84 -244 84 -200 L 88 -20 Q 88 6 60 6 L -60 6 Q -88 6 -88 -20 Z" fill={`url(#${uid}-cl)`} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
+        <path d="M -84 -200 Q -84 -244 -40 -244 L 40 -244 Q 84 -244 84 -200 L 88 -20 Q 88 6 60 6 L -60 6 Q -88 6 -88 -20 Z" fill={look.top ?? `url(#${uid}-cl)`} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
         <path d="M -30 -244 L 0 -200 L 30 -244" fill="#ead2b4" stroke={OL} strokeWidth={5} strokeLinejoin="round" />
         <circle cx={0} cy={-214} r={6} fill={PAL.gold} stroke={OL} strokeWidth={2.5} />
         <path d="M -50 -150 Q -40 -100 -46 -50 M 46 -160 Q 36 -110 44 -60" stroke="#d6bb96" strokeWidth={4} fill="none" />
@@ -339,7 +339,7 @@ export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, 
             </g>
           )}
           {back ? (
-            <path d="M -92 -196 Q -92 -246 -42 -246 L 42 -246 Q 92 -246 92 -196 L 96 -18 Q 96 8 66 8 L -66 8 Q -96 8 -96 -18 Z" fill={look.outfit === 'elegant' ? '#15161b' : '#465064'} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
+            <path d="M -92 -196 Q -92 -246 -42 -246 L 42 -246 Q 92 -246 92 -196 L 96 -18 Q 96 8 66 8 L -66 8 Q -96 8 -96 -18 Z" fill={look.top ?? (look.outfit === 'elegant' ? '#15161b' : '#465064')} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
           ) : (
             <Torso look={look} uid={uid} />
           )}

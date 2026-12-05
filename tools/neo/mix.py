@@ -1,13 +1,17 @@
 """Mix for Neo Roneo: narration (unchanged WAV, level only) + music with word-synced ducking.
 Output: public/neo/mezcla.wav at -14 LUFS / -1.5 dBTP. Needs ffmpeg + numpy.
-Usage: python3 tools/neo/mix.py
+Usage: python3 tools/neo/mix.py [salida.wav] [ganancia_musica_dB] [TP]
+  (sin argumentos = mezcla V1; V2: public/neo2/mezcla.wav 3 -2)
 """
-import json, re, subprocess, tempfile, wave
+import json, re, subprocess, sys, tempfile, wave
 from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2] / "public" / "neo"
 SR, DUR = 48000, 61.27
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "mezcla.wav"
+MUSIC_DB = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0
+TP = sys.argv[3] if len(sys.argv) > 3 else "-1.5"
 tmp = Path(tempfile.mkdtemp())
 ff = lambda *a: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a], check=True)
 
@@ -40,7 +44,7 @@ for s, e in spans:
     speech[(t >= s) & (t <= e)] = 1
 k = int(0.3 * SR)
 speech = np.convolve(speech, np.ones(k) / k, mode="same")
-G_TALK, G_PAUSE = 0.6, 0.85
+G_TALK, G_PAUSE = 0.6 * 10 ** (MUSIC_DB / 20), 0.85 * 10 ** (MUSIC_DB / 20)
 gain = G_TALK * speech + G_PAUSE * (1 - speech)
 gain *= np.minimum(1, t / 0.8)                 # entry
 music_end = 59.6                               # the song file ends here: fade before it stops
@@ -50,10 +54,10 @@ mix = music * gain[:, None] + voice[:, None] * VOICE_GAIN
 pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
 with wave.open(str(tmp / "pre.wav"), "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-out = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(tmp / "pre.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+out = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(tmp / "pre.wav"), "-af", f"loudnorm=I=-14:TP={TP}:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
 m = json.loads(re.search(r"\{[^{}]*\}\s*$", out, re.S).group(0))
-ff("-i", str(tmp / "pre.wav"), "-af", f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true",
-   "-ar", str(SR), str(ROOT / "mezcla.wav"))
+ff("-i", str(tmp / "pre.wav"), "-af", f"loudnorm=I=-14:TP={TP}:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true",
+   "-ar", str(SR), str(OUT))
 
 def band(x, lo, hi):
     X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); X[(f < lo) | (f > hi)] = 0

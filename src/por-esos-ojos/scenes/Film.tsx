@@ -12,8 +12,7 @@ import {Character, EXPR, Expression, HER, HIM, Head, POSE_SIT, POSE_STAND, Pose,
 import {PAL} from '../core/theme';
 import words from '../../../public/por-esos-ojos/narracion.words.json';
 
-/** Optional authorised song: set to a file in public/ (e.g. 'por-esos-ojos/cancion.mp3') to mix it under the voice. */
-export const MUSIC_FILE: string | null = null;
+/** Soundtrack = voice + music master built by tools/por-esos-ojos/mix.py (public/por-esos-ojos/mezcla.wav). */
 
 const W = words as {text: string; start: number; end: number}[];
 const ELEGANT = {...HIM, outfit: 'elegant' as const};
@@ -448,9 +447,8 @@ export const Film: React.FC = () => {
       )}
       <AbsoluteFill style={{background: '#000', opacity: black}} />
 
-      {/* sound: narration only (an authorised song can be added via MUSIC_FILE) */}
-      <Audio src={staticFile('por-esos-ojos/narracion.wav')} volume={1} />
-      {MUSIC_FILE && <Audio src={staticFile(MUSIC_FILE)} volume={0.18} />}
+      {/* sound: voice + music mix with word-synced ducking (tools/por-esos-ojos/mix.py) */}
+      <Audio src={staticFile('por-esos-ojos/mezcla.wav')} volume={1} />
     </AbsoluteFill>
   );
 };

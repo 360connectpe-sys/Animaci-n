@@ -240,6 +240,8 @@ export type CharProps = {
   uid: string;
   prop?: 'phone' | 'coin' | 'watch' | 'none';
   headphones?: boolean;
+  back?: boolean; // seen from behind: no face, hair covers the head
+  hpOffset?: number; // headphones vertical offset (to animate putting them on)
 };
 
 const THIGH = 128;
@@ -247,7 +249,7 @@ const SHIN = 124;
 const UPPER = 92;
 const FORE = 86;
 
-export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, facing = 1, uid, prop = 'none', headphones}) => {
+export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, facing = 1, uid, prop = 'none', headphones, back, hpOffset = 0}) => {
   const seated = !!pose.seated;
   const hipY = seated ? -142 : -(THIGH + SHIN + 12);
   const topY = hipY - 246;
@@ -289,6 +291,13 @@ export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, 
           </g>
         )}
         {front && prop === 'coin' && <circle cx={hx + 2} cy={hy - 20} r={12} fill={PAL.gold} stroke={OL} strokeWidth={4} />}
+        {front && prop === 'watch' && (
+          <g transform={`translate(${hx} ${hy - 18})`}>
+            <rect x={-6} y={-24} width={12} height={48} rx={4} fill={PAL.gold} stroke={OL} strokeWidth={3} />
+            <circle r={13} fill="#fff6d8" stroke={PAL.gold} strokeWidth={5} />
+            <path d="M 0 0 L 0 -7 M 0 0 L 5 2" stroke={OL} strokeWidth={2} />
+          </g>
+        )}
       </g>
     );
   };
@@ -307,12 +316,24 @@ export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, 
       {leg(30, pose.legF)}
       <g transform={`rotate(${pose.lean} 0 ${hipY})`}>
         <g transform={`translate(0 ${hipY}) scale(1 ${1 + pose.breath * 0.012})`}>
-          <Torso look={look} uid={uid} />
+          {back ? (
+            <path d="M -92 -196 Q -92 -246 -42 -246 L 42 -246 Q 92 -246 92 -196 L 96 -18 Q 96 8 66 8 L -66 8 Q -96 8 -96 -18 Z" fill={look.outfit === 'elegant' ? '#15161b' : '#465064'} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
+          ) : (
+            <Torso look={look} uid={uid} />
+          )}
         </g>
         <g transform={`translate(0 ${headY}) rotate(${pose.headTilt} 0 100)`}>
-          <Head look={look} e={e} turn={pose.headTurn} uid={uid} noBackHair />
-          {headphones && (
+          {back ? (
             <g>
+              <circle r={HEAD_R} fill={look.hair} stroke={OL} strokeWidth={LW} />
+              <path d="M -80 -70 Q 0 -112 80 -70" stroke={look.hairHi} strokeWidth={8} fill="none" opacity={0.6} strokeLinecap="round" />
+              <path d="M -50 40 Q 0 70 50 40" stroke={look.hairHi} strokeWidth={5} fill="none" opacity={0.4} />
+            </g>
+          ) : (
+            <Head look={look} e={e} turn={pose.headTurn} uid={uid} noBackHair />
+          )}
+          {headphones && (
+            <g transform={`translate(0 ${hpOffset})`}>
               <path d="M -128 -10 Q -132 -150 0 -152 Q 132 -150 128 -10" stroke="#1f232c" strokeWidth={14} fill="none" />
               <path d="M -128 -10 Q -132 -150 0 -152 Q 132 -150 128 -10" stroke="#3e4452" strokeWidth={5} fill="none" />
               <rect x={-148} y={-34} width={32} height={62} rx={14} fill="#2a2e39" stroke={OL} strokeWidth={6} />

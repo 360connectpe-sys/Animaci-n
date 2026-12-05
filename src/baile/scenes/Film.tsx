@@ -36,33 +36,43 @@ const hand = (x: number, y: number, a: [number, number], seated: boolean, facing
 /** Blink helper that falls back to a neutral eye between blinks. */
 const eye = (e: typeof EXPR.neutral, t: number, off = 0) => ({...e, open: e.open * (1 - blink(t, off))});
 
-/** Salsa count: 8-count basic with weight transfer, her turn in the second half. */
+/** Salsa count (120 BPM): 8-count basic, weight transfer on each count pair, her full turn in counts 3-8. */
+const mixPose = (a: Pose, b: Pose, k: number): Pose => {
+  const L = (x: number, y: number) => x + (y - x) * k;
+  const m2 = (p: [number, number], q: [number, number]): [number, number] => [L(p[0], q[0]), L(p[1], q[1])];
+  return {...a, legF: m2(a.legF, b.legF), legB: m2(a.legB, b.legB), armF: m2(a.armF, b.armF), armB: m2(a.armB, b.armB), lean: L(a.lean, b.lean), headTilt: L(a.headTilt, b.headTilt), headTurn: L(a.headTurn, b.headTurn)};
+};
 const dance = (t: number) => {
   const n = (t - SCENES[3].start) / BEAT;
   const p = (((n % 8) + 8) % 8) / 8;
   const w = Math.sin(2 * Math.PI * p);
-  const u = clamp((p - 0.55) / 0.4);
-  const turn = u <= 0 || u >= 1 ? 1 : Math.cos(2 * Math.PI * u);
-  const orbit = 60 * Math.sin(2 * Math.PI * u) * (u > 0 && u < 1 ? 1 : 0);
+  const u = clamp((p - 0.375) / 0.625);
+  const spinning = u > 0 && u < 1;
+  const c = Math.cos(2 * Math.PI * u);
+  const turn = spinning ? (c >= 0 ? 1 : -1) * Math.max(0.3, Math.abs(c)) : 1; // never a sliver: she stays readable while turning
+  const orbit = spinning ? 70 * Math.sin(2 * Math.PI * u) : 0;
+  const bounce = Math.sin(2 * Math.PI * p * 2);
+  const skirtSway = spinning ? 26 * Math.sin(2 * Math.PI * u) : 5 * w;
   return {
     heX: 380 + 22 * w,
     sheX: 690 - 22 * w + orbit,
     sheFacing: turn,
-    he: stand({legF: [14 + 16 * w, 0], legB: [-14 - 16 * w, 0], armF: [-34 + 14 * w, 58], armB: [28 - 6 * w, 40], lean: 3 * w, headTurn: 0.4, headTilt: 3}),
-    she: stand({legF: [-14 - 16 * w, 0], legB: [14 + 16 * w, 0], armF: [-54 - 36 * Math.sin(Math.PI * u), 70], armB: [-22, 46], lean: -3 * w, headTurn: 0.5 + 0.3 * Math.sin(Math.PI * u), headTilt: -3}),
+    skirtSway,
+    he: stand({legF: [14 + 16 * w, 0], legB: [-14 - 16 * w, 0], armF: [-34 + 14 * w, 58], armB: [28 - 6 * w, 40], lean: 3 * w, headTurn: 0.4 + 0.1 * bounce, headTilt: 3 + 2 * bounce}),
+    she: stand({legF: [-14 - 16 * w, 0], legB: [14 + 16 * w, 0], armF: [-54 - 36 * Math.sin(Math.PI * u), 70], armB: [-22, 46], lean: -3 * w, headTurn: 0.5 + 0.3 * Math.sin(Math.PI * u), headTilt: -3 + bounce}),
   };
 };
 
-/* ---------- transitions: circle reveal of the next scene from an object or light ---------- */
-const TRANSITIONS: {at: number; x: number; y: number}[] = [
-  {at: 5.0, x: 480, y: 1000}, // disc -> street (sun-like circle)
-  {at: 11.5, x: 540, y: 1000}, // street -> apartment (facade passes)
-  {at: 18.4, x: 470, y: 1000}, // photo -> salon (inside the photo)
-  {at: 29.8, x: 540, y: 1100}, // salon -> balcony (spin)
-  {at: 37.4, x: 600, y: 1100}, // balcony -> empty salon (shadow of the railing)
-  {at: 46.6, x: 240, y: 1040}, // empty salon -> garden (lamp light)
+/* ---------- transitions: wipe, curtain, slide and dissolve (no circles) ---------- */
+type Kind = 'wipe' | 'curtain' | 'down' | 'whip' | 'dissolve';
+const TRANSITIONS: {at: number; kind: Kind; len: number}[] = [
+  {at: 5.0, kind: 'wipe', len: 0.5}, // disc -> street: a wipe like the tonearm sweeping
+  {at: 11.5, kind: 'curtain', len: 0.6}, // street -> apartment: curtains part
+  {at: 18.4, kind: 'down', len: 0.6}, // photo -> salon: the frame opens downward
+  {at: 29.8, kind: 'whip', len: 0.5}, // salon -> balcony: whip pan
+  {at: 37.4, kind: 'dissolve', len: 0.6}, // balcony -> memory salon
+  {at: 46.6, kind: 'dissolve', len: 0.9}, // memory -> final garden
 ];
-const TRANSITION_LEN = 0.6;
 
 /* ---------- the seven scenes (lt = seconds since scene start) ---------- */
 const Frame: React.FC<{cam: {x: number; y: number; zoom: number}; children: React.ReactNode; overlay?: React.ReactNode}> = ({cam, children, overlay}) => (
@@ -81,20 +91,31 @@ const Frame: React.FC<{cam: {x: number; y: number; zoom: number}; children: Reac
 );
 
 const S1: React.FC<{t: number; lt: number}> = ({t, lt}) => {
-  const reach = ease(prog(lt, 0.6, 2.2));
-  const pose = stand({armF: [lerp(14, 76, reach), lerp(8, 58, reach)], armB: [-8, 6], headTurn: lerp(0.1, 0.55, reach), headTilt: 6});
-  const e = eye(mixExpr(EXPR.neutral, EXPR.nostalgic, prog(lt, 0.5, 2)), t, 0.8);
+  const reach = ease(prog(lt, 0.9, 2.6));
+  const pose = stand({armF: [lerp(14, 76, reach), lerp(8, 58, reach)], armB: [-8, 6], headTurn: lerp(0.1, 0.55, reach), headTilt: 6 + 1.5 * Math.sin(t * 1.2), lean: 1.2 * Math.sin(t * 1.6)});
+  const e = eye(mixExpr(EXPR.neutral, EXPR.nostalgic, prog(lt, 1.2, 2.8)), t, 0.8);
+  const fadeIn = 1 - prog(lt, 0, 1.0);
+  const spin = t * 200;
+  const titleP = prog(lt, 0.8, 1.9);
   return (
-    <Frame cam={{x: kf(lt, [[0, 560], [5, 470]]), y: kf(lt, [[0, 1160], [5, 1080]]), zoom: kf(lt, [[0, 1.0], [5, 1.22]])}} overlay={
+    <Frame cam={{x: kf(lt, [[0, 470], [3.0, 330], [5, 330]]), y: kf(lt, [[0, 1115], [3.0, 1260], [5, 1260]]), zoom: kf(lt, [[0, 3.1], [3.0, 1.12], [5, 1.22]])}} overlay={
       <>
-        <text x={540} y={250} textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize={92} fill={PAL.warmWhite} opacity={prog(lt, 0.3, 1.4)} stroke="#000" strokeWidth={6} paintOrder="stroke">BAILE INoLVIDABLE</text>
-        <text x={540} y={330} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={800} fontSize={34} letterSpacing={12} fill={PAL.gold} opacity={prog(lt, 1.0, 1.8)}>BAD BUNNY</text>
+        <rect x={0} y={0} width={1080} height={1920} fill="#000" opacity={fadeIn} />
+        <g style={{clipPath: `inset(0 ${100 - titleP * 100}% 0 0)`}}>
+          <text x={540} y={250} textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize={92} fill={PAL.warmWhite} stroke="#000" strokeWidth={6} paintOrder="stroke">BAILE INoLVIDABLE</text>
+        </g>
+        <line x1={300} y1={292} x2={300 + 480 * titleP} y2={292} stroke={PAL.gold} strokeWidth={3} opacity={titleP} />
+        <text x={540} y={340} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={800} fontSize={34} letterSpacing={12} fill={PAL.gold} opacity={prog(lt, 1.2, 2.0)}>BAD BUNNY</text>
       </>
     }>
       <Scene01Room t={t} />
-      <g opacity={0.35} transform={`translate(470 1115) rotate(${t * 200})`}>
-        <path d="M 0 -58 A 58 58 0 0 1 58 0" stroke="#fff6dc" strokeWidth={4} fill="none" />
-        <path d="M 0 58 A 58 58 0 0 1 -58 0" stroke="#fff6dc" strokeWidth={3} fill="none" opacity={0.5} />
+      <g transform="translate(470 1115)">
+        <g transform={`rotate(${spin})`}>
+          {[22, 30, 38, 46, 54, 62].map((r) => (
+            <circle key={r} cx={0} cy={0} r={r} fill="none" stroke="#2a2a30" strokeWidth={1.4} />
+          ))}
+          <path d="M 0 -64 A 64 64 0 0 1 64 0" stroke="#fff6dc" strokeWidth={5} fill="none" opacity={0.35} />
+        </g>
       </g>
       <Layer depth={1}>
         <Character uid="g-p" look={memory} x={300} y={1560} pose={pose} e={e} />
@@ -157,11 +178,15 @@ const S4: React.FC<{t: number; lt: number}> = ({t, lt}) => {
   const e1 = eye(mixExpr(EXPR.happy, EXPR.neutral, 0.3), t, 0.4);
   const e2 = eye(mixExpr(EXPR.inLove, EXPR.happy, 0.4), t, 1.2);
   return (
-    <Frame cam={{x: 540 + 30 * Math.sin(lt * 0.5), y: 1120, zoom: kf(lt, [[0, 0.98], [5, 1.0], [11.4, 0.98]])}}>
+    <Frame cam={{
+      x: kf(lt, [[0, 540], [11.4, 540]]),
+      y: kf(lt, [[0, 1150], [2.8, 1150], [3.4, 980], [5.8, 980], [6.6, 1150], [8.8, 1150], [9.4, 1640], [11.4, 1640]]),
+      zoom: kf(lt, [[0, 0.95], [2.8, 0.95], [3.4, 1.35], [5.8, 1.35], [6.6, 1.0], [8.8, 1.0], [9.4, 1.55], [11.4, 1.55]]),
+    }}>
       <Scene04Salon t={t} />
       <Layer depth={1}>
         <Character uid="g-h4" look={present} x={d.heX} y={1700} pose={d.he} e={e1} />
-        <Character uid="g-w4" look={woman} x={d.sheX} y={1700} facing={d.sheFacing} pose={d.she} e={e2} />
+        <Character uid="g-w4" look={woman} x={d.sheX} y={1700} facing={d.sheFacing} pose={d.she} e={e2} skirtSway={d.skirtSway} />
       </Layer>
     </Frame>
   );
@@ -187,20 +212,24 @@ const S5: React.FC<{t: number; lt: number}> = ({t, lt}) => {
 };
 
 const S6: React.FC<{t: number; lt: number}> = ({t, lt}) => {
-  const step = Math.sin(lt * 2 * Math.PI * (BEAT ? 1 / (4 * BEAT) : 1));
-  const ghostIn = prog(lt, 1.6, 2.6) * (1 - prog(lt, 4.6, 5.6));
-  const gp = clamp((lt - 2) / 2.2);
-  const reach = ease(prog(lt, 6.2, 8.2));
-  const armRest = stand({armF: [lerp(40, 6, reach), lerp(70, 6, reach)], armB: [-8, 6], legF: [6 * step, 0], legB: [-6 * step, 0], headTilt: lerp(6, 10, reach), headTurn: 0.3, lean: 2 * step});
-  const e = eye(mixExpr(EXPR.holdingTears, EXPR.accept, prog(lt, 3, 8)), t, 0.5);
+  const d = dance(t);
+  const her = 1 - ease(prog(lt, 3.8, 5.6));
+  const warm = prog(lt, 4.2, 6.0);
+  const alone = prog(lt, 5.6, 6.6);
+  const lower = ease(prog(lt, 7.0, 9.1));
+  const hx = lerp(d.heX, 560, alone);
+  const last: Pose = stand({legF: [24, 0], legB: [-10, 0], armF: [lerp(36, 6, lower), lerp(40, 10, lower)], armB: [-10, 20], lean: 4, headTilt: 6, headTurn: 0.5});
   return (
-    <Frame cam={{x: kf(lt, [[0, 540], [7.6, 560], [9.4, 560]]), y: kf(lt, [[0, 1220], [7.6, 1020], [9.4, 1020]]), zoom: kf(lt, [[0, 0.9], [6.8, 1.0], [7.6, 2.1], [9.4, 2.1]])}}>
-      <Scene06Empty t={t} />
+    <Frame cam={{x: lerp(540, hx, 0.6 * alone), y: 1150, zoom: kf(lt, [[0, 1.0], [4, 1.0], [6.6, 1.0], [9.2, 1.22]])}}>
+      <Scene04Salon t={t} />
+      <g opacity={warm}>
+        <Scene06Empty t={t} />
+      </g>
       <Layer depth={1}>
-        <g opacity={0.3 * ghostIn}>
-          <Character uid="g-ghost" look={woman} x={690} y={1700} facing={Math.cos(2 * Math.PI * gp)} pose={stand({armF: [-40, 60], armB: [-20, 50], headTurn: 0.5})} e={EXPR.nostalgic} />
+        <g opacity={her}>
+          <Character uid="g-w6" look={woman} x={d.sheX} y={1700} facing={d.sheFacing} pose={d.she} e={eye(mixExpr(EXPR.inLove, EXPR.tender, 0.5), t, 1.1)} skirtSway={d.skirtSway} />
         </g>
-        <Character uid="g-h6" look={present} x={560} y={1700} pose={armRest} e={e} />
+        <Character uid="g-h6" look={present} x={hx} y={1700} pose={mixPose(d.he, last, alone)} e={eye(mixExpr(EXPR.happy, EXPR.sad, prog(lt, 5.6, 7)), t, 0.4)} />
       </Layer>
     </Frame>
   );
@@ -218,12 +247,12 @@ const S7: React.FC<{t: number; lt: number}> = ({t, lt}) => {
           <text x={540} y={250} textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize={58} fill={PAL.warmWhite}>BAILE INoLVIDABLE</text>
           <text x={540} y={310} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={800} fontSize={28} letterSpacing={10} fill={PAL.gold}>BAD BUNNY</text>
         </g>
-        <rect x={0} y={0} width={1080} height={1920} fill="#000" opacity={prog(t, DURATION - 0.9, DURATION - 0.02)} />
+        <rect x={0} y={0} width={1080} height={1920} fill="#000" opacity={prog(t, 54.5, DURATION - 0.01)} />
       </>
     }>
       <Scene07Garden t={t} />
       <Layer depth={1}>
-        <Character uid="g-h7" look={present} x={720} y={1492} pose={pose} e={e} />
+        <Character uid="g-h7" look={present} x={730} y={1522} pose={pose} e={e} />
       </Layer>
     </Frame>
   );
@@ -271,23 +300,34 @@ const Subtitles: React.FC<{t: number}> = ({t}) => {
 };
 
 /* ---------- the film ---------- */
+const clipFor = (kind: Kind, p: number): React.CSSProperties => {
+  switch (kind) {
+    case 'wipe': return {clipPath: `inset(0 ${100 - p * 100}% 0 0)`};
+    case 'curtain': return {clipPath: `inset(0 ${50 - p * 50}% 0 ${50 - p * 50}%)`};
+    case 'down': return {clipPath: `inset(0 0 ${100 - p * 100}% 0)`};
+    case 'dissolve': return {opacity: p};
+    default: return {};
+  }
+};
 export const BaileFilm: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = Math.min(DURATION, frame / fps);
   const i = SCENES.findIndex((s) => t < s.end);
   const idx = i < 0 ? SCENES.length - 1 : i;
-  const tr = TRANSITIONS.find((x) => t >= x.at - 0.2 && t <= x.at + TRANSITION_LEN);
-  const trIndex = tr ? TRANSITIONS.indexOf(tr) : -1;
-  const reveal = tr ? clamp((t - tr.at + 0.2) / (TRANSITION_LEN + 0.2)) : 0;
+  const k = TRANSITIONS.findIndex((x) => t >= x.at && t < x.at + x.len);
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-      {trIndex >= 0 ? (
-        <>
-          <AbsoluteFill>{renderScene(trIndex, t)}</AbsoluteFill>
-          <AbsoluteFill style={{clipPath: `circle(${reveal * 130}% at ${tr!.x}px ${tr!.y}px)`}}>{renderScene(trIndex + 1, t)}</AbsoluteFill>
-        </>
-      ) : (
+      {k >= 0 ? (() => {
+        const tr = TRANSITIONS[k];
+        const p = ease(clamp((t - tr.at) / tr.len));
+        return (
+          <>
+            <AbsoluteFill style={tr.kind === 'whip' ? {transform: `translateX(${-p * 1080}px)`} : undefined}>{renderScene(k, t)}</AbsoluteFill>
+            <AbsoluteFill style={tr.kind === 'whip' ? {transform: `translateX(${(1 - p) * 1080}px)`} : clipFor(tr.kind, p)}>{renderScene(k + 1, t)}</AbsoluteFill>
+          </>
+        );
+      })() : (
         <AbsoluteFill>{renderScene(idx, t)}</AbsoluteFill>
       )}
       <Subtitles t={t} />

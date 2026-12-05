@@ -260,6 +260,7 @@ export type CharProps = {
   /** Scene light that lands on the character: side = screen side of the key light (-1 left, 1 right). */
   light?: {side: number; key: string; keyAmt: number; shade: string; shadeAmt: number};
   detail?: boolean; // detailed eyes for close-ups
+  skirtSway?: number; // degrees, dress inertia
 };
 
 const THIGH = 128;
@@ -267,7 +268,7 @@ const SHIN = 124;
 const UPPER = 92;
 const FORE = 86;
 
-export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, facing = 1, uid, prop = 'none', headphones, back, hpOffset = 0, light, detail}) => {
+export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, facing = 1, uid, prop = 'none', headphones, back, hpOffset = 0, light, detail, skirtSway = 0}) => {
   const seated = !!pose.seated;
   const hipY = seated ? -142 : -(THIGH + SHIN + 12);
   const topY = hipY - 246;
@@ -333,7 +334,7 @@ export const Character: React.FC<CharProps> = ({look, pose, e, x, y, scale = 1, 
       {leg(-30, pose.legB)}
       {leg(30, pose.legF)}
       {look.top && look.outfit === 'blouse' && look.sex === 'f' && (
-        <g transform={`translate(0 ${hipY})`}>
+        <g transform={`translate(0 ${hipY}) rotate(${skirtSway} 0 0)`}>
           <path d="M -70 -26 Q -92 60 -104 120 Q 0 146 104 120 Q 92 60 70 -26 Q 0 -10 -70 -26 Z" fill={look.top} stroke={OL} strokeWidth={LW} strokeLinejoin="round" />
           <path d="M -40 -4 Q -50 60 -64 110 M 40 -4 Q 50 60 64 110" stroke="#000" strokeWidth={3} fill="none" opacity={0.25} />
           <path d="M -104 120 Q 0 146 104 120" stroke="#7d3f2c" strokeWidth={6} fill="none" />

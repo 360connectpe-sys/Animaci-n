@@ -400,6 +400,24 @@ export const Scene05Balcony: React.FC<{t: number; empty?: boolean}> = ({t, empty
 export const Scene06Empty: React.FC<{t: number}> = ({t}) => <Scene04Salon t={t} empty />;
 
 /* ---------- 07 Jardín con dos sillas, amanecer ---------- */
+/** White plastic garden chair: curved backrest with slats, seat with slats, tubular legs, contact shadow. */
+export const GardenChair: React.FC<{x: number; y: number}> = ({x, y}) => (
+  <g>
+    <ellipse cx={x + 90} cy={y + 172} rx={130} ry={24} fill="#000" opacity={0.32} filter="url(#b-blur)" />
+    <path d={`M ${x + 22} ${y + 40} L ${x + 16} ${y + 170}`} stroke="#9a9a94" strokeWidth={8} strokeLinecap="round" />
+    <path d={`M ${x + 158} ${y + 40} L ${x + 164} ${y + 170}`} stroke="#9a9a94" strokeWidth={8} strokeLinecap="round" />
+    <path d={`M ${x + 14} ${y - 120} Q ${x + 90} ${y - 150} ${x + 166} ${y - 120} L ${x + 160} ${y + 20} Q ${x + 90} ${y - 8} ${x + 20} ${y + 20} Z`} fill="#f5f3ee" stroke="#8a8a84" strokeWidth={3} />
+    {[-80, -50, -20].map((dy) => (
+      <path key={dy} d={`M ${x + 22} ${y + dy} Q ${x + 90} ${y + dy - 8} ${x + 158} ${y + dy}`} stroke="#c9c7bf" strokeWidth={4} fill="none" />
+    ))}
+    <path d={`M ${x - 4} ${y + 20} Q ${x + 90} ${y + 6} ${x + 184} ${y + 20} L ${x + 178} ${y + 44} Q ${x + 90} ${y + 34} ${x + 2} ${y + 44} Z`} fill="#fbfaf6" stroke="#8a8a84" strokeWidth={3} />
+    {[0, 1, 2, 3].map((k) => (
+      <path key={k} d={`M ${x + 10 + k * 40} ${y + 24} L ${x + 8 + k * 40} ${y + 42}`} stroke="#d6d4cc" strokeWidth={3} />
+    ))}
+    <path d={`M ${x + 8} ${y + 44} L ${x + 2} ${y + 170}`} stroke="#8a8a84" strokeWidth={9} strokeLinecap="round" />
+    <path d={`M ${x + 176} ${y + 44} L ${x + 182} ${y + 170}`} stroke="#8a8a84" strokeWidth={9} strokeLinecap="round" />
+  </g>
+);
 export const Scene07Garden: React.FC<{t: number}> = ({t}) => {
   const r = rng(77);
   const blades = Array.from({length: 180}, () => ({x: r() * 2000 - 500, y: 1240 + Math.pow(r(), 1.3) * 680}));
@@ -428,7 +446,7 @@ export const Scene07Garden: React.FC<{t: number}> = ({t}) => {
         ))}
         {/* banana plants */}
         {[[-40, 1260], [1040, 1280]].map(([x, y], k) => (
-          <g key={k} transform={`translate(${x} ${y})`}>
+          <g key={k} transform={`translate(${x} ${y}) rotate(${Math.sin(t * 0.9 + k) * 2.5} 0 0)`}>
             <path d="M 0 0 Q 10 -200 2 -360" stroke="#3a4a2a" strokeWidth={18} fill="none" />
             {Array.from({length: 7}, (_, i) => (
               <path key={i} d={`M 0 -340 Q ${(i - 3) * 60} ${-420 + Math.abs(i - 3) * 10} ${(i - 3) * 110} ${-380 + Math.abs(i - 3) * 40}`} stroke={i % 2 ? '#3f7a3c' : '#2f5a2e'} strokeWidth={34} fill="none" strokeLinecap="round" />
@@ -443,13 +461,7 @@ export const Scene07Garden: React.FC<{t: number}> = ({t}) => {
       <Layer depth={1}>
         {/* two white plastic chairs with shadows on the grass */}
         {[[360, 1360], [640, 1360]].map(([x, y], i) => (
-          <g key={i}>
-            <ellipse cx={x + 40} cy={y + 150} rx={120} ry={22} fill="#000" opacity={0.3} filter="url(#b-blur)" />
-            <rect x={x} y={y} width={160} height={20} rx={6} fill="#f4f2ec" stroke="#8a8a84" strokeWidth={3} />
-            <rect x={x + 10} y={y - 140} width={18} height={150} rx={6} fill="#f4f2ec" stroke="#8a8a84" strokeWidth={3} />
-            <rect x={x + 130} y={y - 140} width={18} height={150} rx={6} fill="#f4f2ec" stroke="#8a8a84" strokeWidth={3} />
-            <path d={`M ${x + 10} ${y + 20} L ${x + 30} ${y + 140} M ${x + 150} ${y + 20} L ${x + 130} ${y + 140}`} stroke="#8a8a84" strokeWidth={5} />
-          </g>
+          <GardenChair key={i} x={x} y={y} />
         ))}
       </Layer>
       <Layer depth={1.5}>

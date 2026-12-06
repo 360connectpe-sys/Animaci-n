@@ -18,7 +18,7 @@ export const Scene2: React.FC<{t: number; lt: number}> = ({t, lt}) => {
         <Protagonist x={400} y={1650} s={0.8} t={t} seed={2} expression={glance ? 'tender' : 'smile'} facing={glance ? 'right' : 'front'} warmLight={0.6} />
         <Partner x={680} y={1650} s={0.8} t={t} seed={5} expression={glance ? 'tender' : 'smile'} facing={glance ? 'left' : 'front'} warmLight={0.6} lightSide={-1} />
       </Stage>
-      <AlbumCoverCard t={t} since={8.4} size={500} cx={540} cy={640} />
+      <AlbumCoverCard t={t} since={9.5} size={500} cx={540} cy={640} />
     </AbsoluteFill>
   );
 };

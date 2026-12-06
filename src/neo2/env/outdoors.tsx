@@ -171,7 +171,7 @@ const SHOPS = [
 ];
 
 /** Rainy pedestrian street in one-point perspective. `zc` moves the world (the camera walks back with him). */
-export const Street: React.FC<{t: number; zc: number; warm?: number; t0?: number}> = ({t, zc, warm = 0, t0 = 27}) => {
+export const Street: React.FC<{t: number; zc: number; warm?: number; t0?: number; sunset?: number; lampsOn?: number}> = ({t, zc, warm = 0, t0 = 27, sunset = 0, lampsOn = 1}) => {
   const vp = {x: 540, y: 1080};
   const GY = 640;
   const XW = 560;
@@ -201,13 +201,13 @@ export const Street: React.FC<{t: number; zc: number; warm?: number; t0?: number
     <g>
       <defs>
         <linearGradient id="sv-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0a0d1c" />
-          <stop offset="1" stopColor="#3a4070" />
+          <stop offset="0" stopColor={mixC('#0a0d1c', '#3a4a8a', sunset)} />
+          <stop offset="1" stopColor={mixC('#3a4070', '#f39a6a', sunset)} />
         </linearGradient>
         <linearGradient id="sv-ground" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3c4268" />
-          <stop offset="0.25" stopColor="#20253f" />
-          <stop offset="1" stopColor="#121528" />
+          <stop offset="0" stopColor={mixC('#3c4268', '#b9806a', sunset)} />
+          <stop offset="0.25" stopColor={mixC('#20253f', '#6a5060', sunset)} />
+          <stop offset="1" stopColor={mixC('#121528', '#3a3048', sunset)} />
         </linearGradient>
         <radialGradient id="sv-glow" cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#ffd59a" stopOpacity={0.5} />
@@ -383,11 +383,11 @@ export const Street: React.FC<{t: number; zc: number; warm?: number; t0?: number
           return (
             <g key={i}>
               <path d={`M ${base.x - 22 * sc} ${base.y} L ${base.x + 22 * sc} ${base.y + 620 * sc * 0.9}`} fill="none" />
-              <rect x={base.x - 28 * sc} y={base.y + 6 * sc} width={56 * sc} height={540 * sc} fill="url(#sv-refl)" opacity={0.9} />
+              <rect x={base.x - 28 * sc} y={base.y + 6 * sc} width={56 * sc} height={540 * sc} fill="url(#sv-refl)" opacity={0.9 * lampsOn * (1 - 0.6 * sunset)} />
               <rect x={base.x - 6 * sc} y={head.y} width={12 * sc} height={base.y - head.y} fill="#141522" />
               <path d={`M ${head.x} ${head.y} Q ${head.x - l.side * 60 * sc} ${head.y - 40 * sc} ${head.x - l.side * 90 * sc} ${head.y + 10 * sc}`} stroke="#141522" strokeWidth={8 * sc} fill="none" />
-              <circle cx={head.x - l.side * 90 * sc} cy={head.y + 30 * sc} r={160 * sc} fill="url(#sv-glow)" />
-              <ellipse cx={head.x - l.side * 90 * sc} cy={head.y + 24 * sc} rx={22 * sc} ry={12 * sc} fill="#ffe7b8" />
+              <circle cx={head.x - l.side * 90 * sc} cy={head.y + 30 * sc} r={160 * sc} fill="url(#sv-glow)" opacity={lampsOn} />
+              <ellipse cx={head.x - l.side * 90 * sc} cy={head.y + 24 * sc} rx={22 * sc} ry={12 * sc} fill={mixC('#8a8a9a', '#ffe7b8', lampsOn)} />
             </g>
           );
         })}
@@ -401,7 +401,7 @@ export const Street: React.FC<{t: number; zc: number; warm?: number; t0?: number
           return <Silhouette key={i} x={q.x} y={q.y} s={0.95 / z} color={p.c} t={t} seed={i} umbrella={p.u || undefined} />;
         })}
       </g>
-      <Splashes t={t} x={-100} y={1500} w={1300} h={420} n={26} seed={4} />
+      {sunset < 0.5 && <Splashes t={t} x={-100} y={1500} w={1300} h={420} n={26} seed={4} />}
       <rect x={-800} y={-800} width={2700} height={3000} fill="#ffb070" opacity={0.08 * warm} />
     </g>
   );

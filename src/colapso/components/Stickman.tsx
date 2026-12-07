@@ -29,7 +29,7 @@ export type Pose = {
   handR?: Hand;
 };
 
-export type Look = {skin: string; skinShade: string; top: string; topShade: string; trim: string; hair: string; long?: boolean};
+export type Look = {skin: string; skinShade: string; top: string; topShade: string; trim: string; hair: string; long?: boolean; beanie?: string};
 export const SKIN = '#FFF8EF';
 export const SKIN_SHADE = '#E9DCCB';
 export const LOOK_BOY_POLO: Look = {skin: SKIN, skinShade: SKIN_SHADE, top: '#2E3340', topShade: '#1F232D', trim: '#E9ECF2', hair: '#1D1E27'};
@@ -181,6 +181,18 @@ const GirlHairFront: React.FC<{color: string; sway: number}> = ({color, sway}) =
   </g>
 );
 
+const Beanie: React.FC<{color: string; back?: boolean}> = ({color, back}) => (
+  <g>
+    <path d="M -122 -30 Q -126 -136 0 -140 Q 126 -136 122 -30 Q 64 -52 0 -52 Q -64 -52 -122 -30 Z" fill={color} stroke={INK} strokeWidth={LW} strokeLinejoin="round" />
+    <path d="M -128 -30 Q 0 -66 128 -30 L 124 -2 Q 0 -36 -124 -2 Z" fill="#1E2134" stroke={INK} strokeWidth={LW} strokeLinejoin="round" />
+    {[-90, -54, -18, 18, 54, 90].map((x) => (
+      <path key={x} d={`M ${x} ${-40 + Math.abs(x) * 0.05} L ${x} ${-14 + Math.abs(x) * 0.1}`} stroke="#2C3048" strokeWidth={4} />
+    ))}
+    {!back && <path d="M -64 -110 Q 0 -126 60 -112" stroke="#2C3048" strokeWidth={6} fill="none" strokeLinecap="round" />}
+    <circle cx={0} cy={-150} r={28} fill="#FFFFFF" stroke={INK} strokeWidth={LW} />
+  </g>
+);
+
 /** The dark polo/hoodie draped over her head and shoulders (drawn above her head). */
 export const DrapedPolo: React.FC<{color?: string; k?: number}> = ({color = '#2E3340', k = 1}) => (
   <g opacity={Math.min(1, k * 1.4)} transform={`translate(0 ${(1 - k) * -120})`}>
@@ -222,9 +234,10 @@ export type StickProps = {
   polo?: number; // draped polo over her head (0..1)
   vapor?: number; // cold breath puffs while talking
   overHead?: React.ReactNode; // anything drawn above the head layer (e.g. held polo)
+  back?: boolean; // clean rear view (no face; arms drawn behind the torso)
 };
 
-export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, expression = 'neutral', gaze = {x: 0, y: 0}, pose = {}, talk = 0, closeEyes = 0, rim = 0, rimColor = '#FFB45E', lightSide = 1, shadow = true, wet = 0, outfit = 'hoodie', polo = 0, vapor = 0, overHead}) => {
+export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, expression = 'neutral', gaze = {x: 0, y: 0}, pose = {}, talk = 0, closeEyes = 0, rim = 0, rimColor = '#FFB45E', lightSide = 1, shadow = true, wet = 0, outfit = 'hoodie', polo = 0, vapor = 0, overHead, back = false}) => {
   const breath = Math.sin(t * 1.6 + seed);
   const p = pose;
   const seat = p.seat ?? 0;
@@ -287,6 +300,8 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
             <GirlHairBack color={look.hair} sway={sway} />
           </g>
         )}
+        {back && arm(-1)}
+        {back && arm(1)}
         {/* torso */}
         <g transform={`translate(0 ${hy}) scale(1 ${1 + breath * 0.012}) translate(0 ${-hy})`}>
           <rect x={-90} y={sy - 6} width={180} height={bodyH} rx={74} fill={look.top} stroke={INK} strokeWidth={LW} />
@@ -297,7 +312,8 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
             {outfit === 'sweater' && [0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M -90 ${sy + 40 + i * 34} Q 0 ${sy + 52 + i * 34} 90 ${sy + 40 + i * 34}`} stroke={look.topShade} strokeWidth={4} fill="none" opacity={0.55} />)}
             {wet > 0 && [[-62, 30, 34], [62, 26, 30]].map(([cx, cy, r], i) => <ellipse key={i} cx={cx} cy={sy + cy} rx={r} ry={r * 1.3} fill={look.topShade} opacity={0.45 * wet} />)}
           </g>
-          {outfit === 'hoodie' && (
+          {outfit === 'hoodie' && back && <path d={`M -70 ${sy + 4} Q -80 ${sy + 80} 0 ${sy + 96} Q 80 ${sy + 80} 70 ${sy + 4}`} fill={look.topShade} stroke={INK} strokeWidth={7} strokeLinejoin="round" />}
+          {outfit === 'hoodie' && !back && (
             <g>
               <path d={`M -54 ${hy - 72} Q 0 ${hy - 88} 54 ${hy - 72} L 46 ${hy - 20} L -46 ${hy - 20} Z`} fill="none" stroke={look.topShade} strokeWidth={5} strokeLinejoin="round" />
               <path d={`M -70 ${sy + 2} Q 0 ${sy + 48} 70 ${sy + 2} Q 0 ${sy - 14} -70 ${sy + 2} Z`} fill={look.topShade} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
@@ -316,8 +332,8 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
             return <ellipse key={i} cx={-50 + i * 50} cy={sy + 40 + k * 160} rx={4} ry={6} fill="#CFE3FF" opacity={0.7 * wet * Math.sin(k * Math.PI)} />;
           })}
         </g>
-        {arm(-1)}
-        {arm(1)}
+        {!back && arm(-1)}
+        {!back && arm(1)}
         {/* head */}
         <g transform={`translate(${p.headX ?? 0} ${headY}) rotate(${tilt} 0 ${HEAD_R})`}>
           <circle r={HEAD_R} fill={look.skin} stroke={INK} strokeWidth={LW} />
@@ -326,10 +342,11 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
             <circle cx={lightSide > 0 ? -14 : 14} cy={-6} r={HEAD_R} fill={look.skin} />
             <circle cx={lightSide * 95} cy={0} r={HEAD_R} fill={rimColor} opacity={0.2 * rim} />
           </g>
+          {back && <path d="M -126 -14 Q -124 70 -70 100 Q 0 122 70 100 Q 124 70 126 -14 Z" fill={look.hair} clipPath={`url(#${uid}-head)`} />}
           <circle r={HEAD_R} fill="none" stroke={INK} strokeWidth={LW} />
-          {look.long ? <GirlHairFront color={look.hair} sway={sway} /> : <BoyHair color={look.hair} wet={wet} />}
+          {look.beanie ? <Beanie color={look.beanie} back={back} /> : look.long ? <GirlHairFront color={look.hair} sway={sway} /> : <BoyHair color={look.hair} wet={wet} />}
           {polo > 0 && <DrapedPolo k={polo} />}
-          <Face expr={expression} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} />
+          {!back && <Face expr={expression} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} />}
           {vapor > 0 &&
             [0, 1, 2].map((i) => {
               const k = (t * 0.8 + i / 3) % 1;

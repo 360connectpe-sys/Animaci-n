@@ -5,7 +5,7 @@ const INK = '#0E0E16';
 
 /** Night bedroom: cold moonlit window with the city, posters, nightstand clock; bed seen front-on. */
 export const BED = {feetY: 1760, seatH: 150, x0: 70, x1: 860};
-export const Bedroom: React.FC<{t: number; warm?: number}> = ({t, warm = 0}) => (
+export const Bedroom: React.FC<{t: number; warm?: number; clock?: string}> = ({t, warm = 0, clock = '3:47'}) => (
   <g>
     <defs>
       <linearGradient id="br-wall" x1="0" y1="0" x2="0" y2="1">
@@ -63,7 +63,7 @@ export const Bedroom: React.FC<{t: number; warm?: number}> = ({t, warm = 0}) => 
     <rect x={880} y={1500} width={150} height={220} fill="#1E1A24" stroke={INK} strokeWidth={9} />
     <rect x={900} y={1440} width={110} height={60} rx={10} fill="#0B0B10" stroke={INK} strokeWidth={6} />
     <text x={955} y={1483} textAnchor="middle" fontFamily="Inter, monospace" fontWeight={800} fontSize={34} fill="#FF3B3B" opacity={0.85 + 0.15 * Math.sin(t * 3)}>
-      3:47
+      {clock}
     </text>
     <circle cx={955} cy={1470} r={90} fill="#FF3B3B" opacity={0.06} />
     {warm > 0 && <rect x={-600} y={-400} width={2300} height={2400} fill="#FF8A3D" opacity={0.12 * warm} style={{mixBlendMode: 'soft-light'}} />}

@@ -83,7 +83,7 @@ export const blink = (t: number, seed: number) => {
 };
 
 /* ------------------------------------------------------------------ face */
-const Face: React.FC<{expr: Expression; gx: number; gy: number; closed: number; talk: number}> = ({expr, gx, gy, closed, talk}) => {
+const Face: React.FC<{expr: Expression; gx: number; gy: number; closed: number; talk: number; blushK?: number; tears?: number; t?: number}> = ({expr, gx, gy, closed, talk, blushK = 1, tears = 0, t = 0}) => {
   const ex = 42;
   const ey = -4;
   const arcs = expr === 'calm' || expr === 'tender' || (expr === 'grin' && talk < 0.1);
@@ -151,11 +151,27 @@ const Face: React.FC<{expr: Expression; gx: number; gy: number; closed: number; 
   const blush = expr === 'tender' ? 0.6 : expr === 'grin' || expr === 'smile' || expr === 'calm' ? 0.4 : expr === 'sad' ? 0.12 : 0.25;
   return (
     <g>
-      <ellipse cx={-66} cy={26} rx={20} ry={10} fill="#F4A39A" opacity={blush} />
-      <ellipse cx={66} cy={26} rx={20} ry={10} fill="#F4A39A" opacity={blush} />
+      <ellipse cx={-66} cy={26} rx={20} ry={10} fill="#F4A39A" opacity={blush * blushK} />
+      <ellipse cx={66} cy={26} rx={20} ry={10} fill="#F4A39A" opacity={blush * blushK} />
       {brows}
       {eyes}
       {mouth}
+      {tears > 0 &&
+        [-1, 1].map((s) => (
+          <g key={`tr${s}`} opacity={tears}>
+            <path d={`M ${s * 42 - 14} ${ey + 14} Q ${s * 42} ${ey + 20} ${s * 42 + 14} ${ey + 14}`} stroke="#BFE6FF" strokeWidth={5} fill="none" strokeLinecap="round" />
+            {[0, 1].map((i) => {
+              const k = (t * 0.45 + i * 0.5 + (s > 0 ? 0.27 : 0)) % 1;
+              return (
+                <g key={i} opacity={Math.sin(k * Math.PI)}>
+                  <path d={`M ${s * 44} ${ey + 18} Q ${s * (46 + k * 4)} ${ey + 18 + k * 40} ${s * (48 + k * 6)} ${ey + 22 + k * 70}`} stroke="#BFE6FF" strokeWidth={4} fill="none" opacity={0.5} strokeLinecap="round" />
+                  <ellipse cx={s * (48 + k * 6)} cy={ey + 26 + k * 70} rx={6} ry={8} fill="#CDEBFF" stroke="#0E0E16" strokeWidth={2} />
+                  <circle cx={s * (46 + k * 6)} cy={ey + 23 + k * 70} r={2} fill="#fff" />
+                </g>
+              );
+            })}
+          </g>
+        ))}
     </g>
   );
 };
@@ -235,9 +251,11 @@ export type StickProps = {
   vapor?: number; // cold breath puffs while talking
   overHead?: React.ReactNode; // anything drawn above the head layer (e.g. held polo)
   back?: boolean; // clean rear view (no face; arms drawn behind the torso)
+  blush?: number; // cheek blush multiplier (default 1)
+  tears?: number; // 0..1 tears welling and rolling down
 };
 
-export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, expression = 'neutral', gaze = {x: 0, y: 0}, pose = {}, talk = 0, closeEyes = 0, rim = 0, rimColor = '#FFB45E', lightSide = 1, shadow = true, wet = 0, outfit = 'hoodie', polo = 0, vapor = 0, overHead, back = false}) => {
+export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, expression = 'neutral', gaze = {x: 0, y: 0}, pose = {}, talk = 0, closeEyes = 0, rim = 0, rimColor = '#FFB45E', lightSide = 1, shadow = true, wet = 0, outfit = 'hoodie', polo = 0, vapor = 0, overHead, back = false, blush = 1, tears = 0}) => {
   const breath = Math.sin(t * 1.6 + seed);
   const p = pose;
   const seat = p.seat ?? 0;
@@ -346,7 +364,7 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
           <circle r={HEAD_R} fill="none" stroke={INK} strokeWidth={LW} />
           {look.beanie ? <Beanie color={look.beanie} back={back} /> : look.long ? <GirlHairFront color={look.hair} sway={sway} /> : <BoyHair color={look.hair} wet={wet} />}
           {polo > 0 && <DrapedPolo k={polo} />}
-          {!back && <Face expr={expression} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} />}
+          {!back && <Face expr={expression} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} blushK={blush} tears={tears} t={t} />}
           {vapor > 0 &&
             [0, 1, 2].map((i) => {
               const k = (t * 0.8 + i / 3) % 1;

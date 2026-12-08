@@ -4,13 +4,49 @@ import {kf, lerp, prog} from '../../por-esos-ojos/core/anim';
 import {C, Plane, camKf} from '../../colapso/scenes/Stage';
 import {toBody} from '../../colapso/components/Stickman';
 import {Silhouette} from '../../caperuza/components/Silhouettes';
-import {StickmanBoy} from '../../caperuza/components/StickmanBoy';
+import {StickmanBoy as Boy} from '../../caperuza/components/StickmanBoy';
+import {RainLayer} from '../../colapso/components/RainLayer';
 import {BED, Bedroom} from '../../caperuza/env/Places';
 import {Bride, Heart, Orbit} from '../components/Cast';
 import {ChurchExterior, ChurchInterior, DoorWedding, DreamSpace} from '../env/Church';
 import {DURATION, SCENES, wordAt} from '../data/timeline';
 
 const TEAL = '#7FD8D0';
+
+/** The protagonist is always sad: no blush, sad/tired brows, tears at the key lines. */
+const StickmanBoy: React.FC<React.ComponentProps<typeof Boy>> = (p) => <Boy blush={0.15} {...p} />;
+const Drizzle: React.FC<{t: number; k?: number}> = ({t, k = 0.35}) => <RainLayer t={t} intensity={k} wind={0.12} layers={['far', 'mid']} tint="#BDEFEA" />;
+
+/** Bedroom details (world coords of caperuza Bedroom): rain on the window, wedding invitation, their photo. */
+const BedroomDetails: React.FC<{t: number}> = ({t}) => (
+  <g>
+    {Array.from({length: 16}).map((_, i) => {
+      const k = (t * (0.12 + (i % 4) * 0.03) + i * 0.17) % 1;
+      const x = 580 + ((i * 97) % 400);
+      return <path key={i} d={`M ${x} ${350 + k * 680} l 2 ${18 + (i % 3) * 10}`} stroke="#BFE6F0" strokeWidth={4} strokeLinecap="round" opacity={0.55 * Math.sin(k * Math.PI)} />;
+    })}
+    <g transform="translate(925 1250) rotate(-4)">
+      <rect x={-70} y={-90} width={140} height={170} fill="#C9A24A" stroke="#0E0E16" strokeWidth={6} />
+      <rect x={-56} y={-76} width={112} height={142} fill="#2A3B3E" />
+      <circle cx={-18} cy={-22} r={20} fill="#FFE6C7" stroke="#0E0E16" strokeWidth={3} />
+      <circle cx={20} cy={-22} r={20} fill="#FFE6C7" stroke="#0E0E16" strokeWidth={3} />
+      <path d="M -40 -34 Q -18 -56 4 -34" fill="#141624" />
+      <path d="M 0 -30 Q 20 -58 42 -30 L 44 10 L -2 10 Z" fill="#2A1A17" opacity={0.9} />
+      <rect x={-36} y={0} width={36} height={60} rx={14} fill="#222530" />
+      <rect x={2} y={0} width={36} height={60} rx={14} fill="#B85D4B" />
+      <path d="M -60 -80 L 60 70" stroke="#ffffff" strokeWidth={3} opacity={0.25} />
+    </g>
+    <g transform="translate(700 1760) skewX(-30)">
+      <rect x={-80} y={-40} width={160} height={70} fill="#FFF3D6" stroke="#0E0E16" strokeWidth={4} />
+      <path d="M -80 -40 L 0 0 L 80 -40" fill="none" stroke="#C9A24A" strokeWidth={4} />
+      <circle cx={0} cy={0} r={10} fill="#B8333D" />
+    </g>
+    <circle cx={700} cy={1750} r={90} fill="#F2C97D" opacity={0.12} filter="url(#blur14)" />
+    {[[180, 1790], [300, 1820], [860, 1800]].map(([x, y], i) => (
+      <path key={i} d={`M ${x - 22} ${y} q 6 -24 22 -18 q 20 -6 22 14 q -6 18 -22 14 q -20 6 -22 -10 Z`} fill="#E9E4D8" stroke="#0E0E16" strokeWidth={3} />
+    ))}
+  </g>
+);
 const GOLD = '#F2C97D';
 const Y_OUT = 1975; // his feet in front of the church
 
@@ -40,6 +76,7 @@ export const Scene1: React.FC<{t: number}> = ({t}) => {
         <ChurchExterior t={t} door={1} lightning={[wordAt(1, 'otra') - 0.05]} inside={<DoorWedding t={t} />} />
         <StickmanBoy x={330} y={Y_OUT} t={t} seed={3} pose={{tilt: 4}} expression="sad" gaze={{x: 0.3, y: 0.3}} closeEyes={0.15} rim={0.9} rimColor={GOLD} lightSide={1} />
       </Plane>
+      <Drizzle t={t} k={prog(t, 1.5, 4.0) * 0.35} />
     </AbsoluteFill>
   );
 };
@@ -66,10 +103,11 @@ export const Scene2: React.FC<{t: number}> = ({t}) => {
         <ChurchExterior t={t} door={1} inside={<DoorWedding t={t} />} />
       </Plane>
       <Plane cam={cam}>
-        <StickmanBoy x={540} y={Y_OUT} t={t} seed={3} pose={{tilt: 3 + 4 * out}} expression={t > va ? 'sad' : t > frio ? 'tired' : 'neutral'} gaze={t > va && t < corazon + 0.6 ? {x: 0.4, y: -0.7} : {x: 0, y: 0.3}} vapor={t > frio && t < va ? 0.9 : 0.4} rim={0.7} rimColor={TEAL} lightSide={-1} />
+        <StickmanBoy x={540} y={Y_OUT} t={t} seed={3} pose={{tilt: 3 + 4 * out}} expression={t > va ? 'sad' : 'tired'} tears={prog(t, corazon - 0.5, corazon + 0.5)} gaze={t > va && t < corazon + 0.6 ? {x: 0.4, y: -0.7} : {x: 0, y: 0.3}} vapor={t > frio && t < va ? 0.9 : 0.4} rim={0.7} rimColor={TEAL} lightSide={-1} />
         {t > va - 1.0 && <Heart x={hx} y={hy} s={lerp(0.9, 0.35, out)} glow={glowIn} opacity={glowIn * (1 - prog(t, corazon + 0.2, corazon + 0.8))} />}
         {t > corazon - 0.3 && <Heart x={chest.x} y={chest.y} s={0.5} glow={0} broken={prog(t, corazon - 0.3, corazon + 0.3)} opacity={0.55} />}
       </Plane>
+      <Drizzle t={t} />
     </AbsoluteFill>
   );
 };
@@ -93,12 +131,13 @@ export const Scene3: React.FC<{t: number}> = ({t}) => {
     <AbsoluteFill>
       <Plane cam={cam}>
         <Bedroom t={t} clock={clocks[ci]} />
+        <BedroomDetails t={t} />
         {ghost > 0 && (
           <g opacity={0.45 * ghost}>
             <Bride x={730} y={BED.feetY} t={t} seed={7} pose={{seat: 1, seatH: BED.seatH}} expression="tender" gaze={{x: -1, y: 0}} glow={1} />
           </g>
         )}
-        <StickmanBoy x={480} y={BED.feetY} t={t} seed={3} pose={{seat: 1, seatH: BED.seatH, headX: shake, tilt: shake * 0.5, handL: {x: -60, y: -150}, handR: {x: 60, y: -150}}} expression={t > ella ? 'sad' : t > loco - 0.3 ? 'worried' : 'tired'} gaze={t > ella ? {x: 0.8, y: 0.1} : {x: 0, y: -0.2}} closeEyes={t < vueltas ? 0.3 : 0} rim={0.5} rimColor={TEAL} lightSide={1} />
+        <StickmanBoy x={480} y={BED.feetY} t={t} seed={3} pose={{seat: 1, seatH: BED.seatH, headX: shake, tilt: shake * 0.5, handL: {x: -60, y: -150}, handR: {x: 60, y: -150}}} expression={t > ella ? 'sad' : t > loco - 0.3 ? 'worried' : 'tired'} tears={prog(t, ella, ella + 0.8)} gaze={t > ella ? {x: 0.8, y: 0.1} : {x: 0, y: -0.2}} closeEyes={t < vueltas ? 0.3 : 0} rim={0.5} rimColor={TEAL} lightSide={1} />
         <Orbit cx={480 + shake} cy={1277} t={t} speed={speed} k={prog(t, vueltas - 0.3, vueltas + 0.4) * (1 - prog(t, ella, ella + 0.8))} />
       </Plane>
       <AbsoluteFill style={{background: '#14343B', opacity: 0.45, mixBlendMode: 'soft-light'}} />
@@ -144,8 +183,12 @@ export const Scene4: React.FC<{t: number}> = ({t}) => {
     <AbsoluteFill>
       <Plane cam={cam}>
         <DreamSpace t={t} />
+        <g transform={`translate(0 ${2 * Y}) scale(1 -1)`} opacity={0.22}>
+          <Bride x={bx} y={Y} t={t} seed={7} pose={{...her, handL: toBody(bx, Y, 1, her, meet.x, meet.y)}} expression="calm" gaze={{x: -1, y: 0}} shadow={false} />
+          <StickmanBoy x={hx} y={Y} t={t} seed={3} pose={{...him, handR: toBody(hx, Y, 1, him, meet.x, meet.y)}} expression="sad" shadow={false} />
+        </g>
         <Bride x={bx} y={Y} t={t} seed={7} pose={{...her, handL: toBody(bx, Y, 1, her, meet.x, meet.y)}} expression="calm" gaze={{x: -1, y: 0}} glow={1} rim={0.8} rimColor={GOLD} lightSide={-1} />
-        <StickmanBoy x={hx} y={Y} t={t} seed={3} pose={{...him, handR: toBody(hx, Y, 1, him, meet.x, meet.y)}} expression="tender" gaze={{x: 1, y: 0}} rim={0.8} rimColor={GOLD} lightSide={1} />
+        <StickmanBoy x={hx} y={Y} t={t} seed={3} pose={{...him, handR: toBody(hx, Y, 1, him, meet.x, meet.y)}} expression="sad" gaze={{x: 1, y: 0.2}} closeEyes={0.45} tears={0.9} rim={0.8} rimColor={GOLD} lightSide={1} />
       </Plane>
       <AbsoluteFill style={{background: '#FFB547', opacity: 0.14, mixBlendMode: 'soft-light'}} />
     </AbsoluteFill>
@@ -211,8 +254,9 @@ export const Scene5: React.FC<{t: number}> = ({t}) => {
     <AbsoluteFill>
       <Plane cam={cam}>
         <ChurchExterior t={t} door={door} inside={<DoorWedding t={t} />} />
-        <StickmanBoy x={540} y={Y_OUT} t={t} seed={3} pose={{tilt: 5}} expression="sad" gaze={{x: 0, y: 0.6}} closeEyes={0.2} rim={0.4 + 0.6 * door} rimColor={door > 0.3 ? GOLD : TEAL} lightSide={1} />
+        <StickmanBoy x={540} y={Y_OUT} t={t} seed={3} pose={{tilt: 5}} expression="sad" gaze={{x: 0, y: 0.6}} closeEyes={0.2} tears={1 - door} rim={0.4 + 0.6 * door} rimColor={door > 0.3 ? GOLD : TEAL} lightSide={1} />
       </Plane>
+      <Drizzle t={t} k={0.45} />
     </AbsoluteFill>
   );
 };
@@ -242,8 +286,9 @@ export const Scene67: React.FC<{t: number}> = ({t}) => {
         <Silhouette x={lerp(520, 330, exit)} y={kf(exit, [[0, 1700], [0.4, 1760], [1, 1850]])} s={lerp(0.32, 0.5, exit)} t={t} hair="long" fill="#FFF3D6" rim="#FFFFFF" walk={t * 6} />
         <Silhouette x={lerp(580, 410, exit)} y={kf(exit, [[0, 1700], [0.4, 1760], [1, 1850]])} s={lerp(0.34, 0.52, exit)} t={t} fill="#1A1410" rim="#FFE2A8" walk={t * 6 + 1} armTo={{x: -60, y: -330}} />
         <Petals t={t} k={prog(t, s6.from, s6.from + 1.5)} />
-        <StickmanBoy x={600} y={Y_OUT} t={t} seed={3} pose={{tilt: lerp(6, 0, lookUp)}} expression={t > look ? 'neutral' : 'tired'} gaze={{x: 0, y: lerp(0.7, 0, lookUp)}} closeEyes={t > look ? 0.15 : 0.3} rim={0.8} rimColor={GOLD} lightSide={-1} />
+        <StickmanBoy x={600} y={Y_OUT} t={t} seed={3} pose={{tilt: lerp(6, 0, lookUp)}} expression={t > look ? 'sad' : 'tired'} gaze={{x: 0, y: lerp(0.7, 0, lookUp)}} closeEyes={t > look ? 0.2 : 0.3} tears={prog(t, wordAt(6, 'lo'), wordAt(6, 'lo') + 1.2)} rim={0.8} rimColor={GOLD} lightSide={-1} />
       </Plane>
+      <Drizzle t={t} k={0.5} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(4,10,10,0.6) 0%, rgba(4,10,10,0) 40%)'}} />
     </AbsoluteFill>
   );

@@ -10,7 +10,8 @@ import {CLIMAX, DURATION, FPS, LAST_WORD, MUSIC, MUSIC_FILE, SCENES, VOICE_FILE}
 import {Scene1, Scene2, Scene3, Scene4, Scene5, Scene67} from './scenes/Scenes';
 
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const XF = 0.45;
+const XF = 0.7; // zoom-through transitions between scenes
+const LEAK = ['#F2C97D', '#7FD8D0', '#F2C97D', '#FFE2A8', '#7FD8D0', '#F2C97D'];
 
 const render = (id: number, t: number) => {
   switch (id) {
@@ -39,11 +40,22 @@ export const TuBodaVideo: React.FC = () => {
         const to = i === blocks.length - 1 ? DURATION : b.to + XF / 2;
         if (t < from || t >= to) return null;
         const op = i === 0 ? 1 : interpolate(t, [from, from + XF], [0, 1], cl);
+        // outgoing: push in + blur; incoming: settle from a slight zoom + blur
+        const outK = i === blocks.length - 1 ? 0 : interpolate(t, [to - XF, to], [0, 1], cl);
+        const inK = i === 0 ? 0 : 1 - interpolate(t, [from, from + XF], [0, 1], cl);
+        const sc = 1 + 0.14 * outK * outK + 0.08 * inK * inK;
+        const bl = 10 * outK * outK + 8 * inK * inK;
         return (
-          <AbsoluteFill key={b.id} style={{opacity: op}}>
+          <AbsoluteFill key={b.id} style={{opacity: op, transform: `scale(${sc})`, filter: bl > 0.2 ? `blur(${bl}px)` : undefined}}>
             {render(b.id, t)}
           </AbsoluteFill>
         );
+      })}
+      {blocks.slice(1).map((b, i) => {
+        const d = Math.abs(t - b.from);
+        if (d > 0.5) return null;
+        const k = 1 - d / 0.5;
+        return <AbsoluteFill key={`lk${i}`} style={{background: `radial-gradient(ellipse 80% 60% at ${i % 2 ? 75 : 25}% 40%, ${LEAK[i]} 0%, rgba(0,0,0,0) 70%)`, opacity: 0.55 * k * k, mixBlendMode: 'screen'}} />;
       })}
       <Particles t={t} n={18} color="#F2C97D" opacity={0.5} />
       <CinematicOverlay frame={frame} warm={warm} vignette={0.85} grain={0.06} black={prog(t, DURATION - 1.2, DURATION - 0.05)} />

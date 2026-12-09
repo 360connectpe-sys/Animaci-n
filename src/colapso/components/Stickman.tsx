@@ -14,7 +14,7 @@ const HIP = 230;
 const UA = 92;
 const FA = 86;
 
-export type Expression = 'neutral' | 'smile' | 'grin' | 'calm' | 'tender' | 'sad' | 'worried' | 'thoughtful' | 'pout' | 'tired';
+export type Expression = 'neutral' | 'smile' | 'grin' | 'calm' | 'tender' | 'sad' | 'worried' | 'thoughtful' | 'pout' | 'tired' | 'wistful';
 export type Hand = {x: number; y: number};
 export type Pose = {
   seat?: number; // 0 standing … 1 seated
@@ -29,7 +29,7 @@ export type Pose = {
   handR?: Hand;
 };
 
-export type Look = {skin: string; skinShade: string; top: string; topShade: string; trim: string; hair: string; long?: boolean; beanie?: string};
+export type Look = {skin: string; skinShade: string; top: string; topShade: string; trim: string; hair: string; long?: boolean; beanie?: string; legs?: string; shoes?: string};
 export const SKIN = '#FFF8EF';
 export const SKIN_SHADE = '#E9DCCB';
 export const LOOK_BOY_POLO: Look = {skin: SKIN, skinShade: SKIN_SHADE, top: '#2E3340', topShade: '#1F232D', trim: '#E9ECF2', hair: '#1D1E27'};
@@ -87,7 +87,7 @@ const Face: React.FC<{expr: Expression; gx: number; gy: number; closed: number; 
   const ex = 42;
   const ey = -4;
   const arcs = expr === 'calm' || expr === 'tender' || (expr === 'grin' && talk < 0.1);
-  const lidSad = expr === 'sad' || expr === 'tired' ? 0.35 : 0;
+  const lidSad = expr === 'sad' || expr === 'tired' ? 0.35 : expr === 'wistful' ? 0.28 : 0;
   const eyes = arcs
     ? [-1, 1].map((s) => <path key={s} d={`M ${s * ex - 19} ${ey + 6} Q ${s * ex} ${ey - 16} ${s * ex + 19} ${ey + 6}`} stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" />)
     : [-1, 1].map((s) => {
@@ -104,7 +104,7 @@ const Face: React.FC<{expr: Expression; gx: number; gy: number; closed: number; 
       });
   // eyebrows carry most of the emotion
   const brow: Record<Expression, [number, number] | null> = {
-    neutral: [0, 0], smile: [-2, 0], grin: [-4, 0], calm: null, tender: [-2, 6], sad: [10, -14], worried: [8, -16], thoughtful: [-6, 8], pout: [4, -6], tired: [6, -8],
+    neutral: [0, 0], smile: [-2, 0], grin: [-4, 0], calm: null, tender: [-2, 6], sad: [10, -14], worried: [8, -16], thoughtful: [-6, 8], pout: [4, -6], tired: [6, -8], wistful: [9, -12],
   };
   const b = brow[expr];
   const brows = b
@@ -112,7 +112,7 @@ const Face: React.FC<{expr: Expression; gx: number; gy: number; closed: number; 
         const ix = s * 22;
         const ox = s * 62;
         const iy = -40 + b[0] * -1 + (b[1] < 0 ? b[1] : 0);
-        const oy = -40 + (b[1] > 0 ? -b[1] : -b[1] * -0.2) + (expr === 'sad' || expr === 'worried' || expr === 'tired' ? 8 : 0);
+        const oy = -40 + (b[1] > 0 ? -b[1] : -b[1] * -0.2) + (expr === 'sad' || expr === 'worried' || expr === 'tired' || expr === 'wistful' ? 8 : 0);
         return <path key={s} d={`M ${ix} ${iy + (expr === 'thoughtful' && s > 0 ? -8 : 0)} Q ${(ix + ox) / 2} ${Math.min(iy, oy) - 6} ${ox} ${oy}`} stroke={INK} strokeWidth={6.5} fill="none" strokeLinecap="round" />;
       })
     : null;
@@ -135,6 +135,8 @@ const Face: React.FC<{expr: Expression; gx: number; gy: number; closed: number; 
         <path d="M -32 1 L 32 1 M -16 -16 L -16 18 M 0 -16 L 0 18 M 16 -16 L 16 18" stroke={INK} strokeWidth={3.5} />
       </g>
     );
+  } else if (expr === 'wistful') {
+    mouth = <path d="M -17 46 Q 0 56 17 46" stroke={INK} strokeWidth={6.5} fill="none" strokeLinecap="round" />;
   } else if (expr === 'smile' || expr === 'calm' || expr === 'tender') {
     mouth = <path d="M -24 40 Q 0 60 24 40" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" />;
   } else if (expr === 'sad' || expr === 'tired') {
@@ -148,7 +150,7 @@ const Face: React.FC<{expr: Expression; gx: number; gy: number; closed: number; 
   } else {
     mouth = <path d="M -18 48 Q 0 53 18 48" stroke={INK} strokeWidth={6.5} fill="none" strokeLinecap="round" />;
   }
-  const blush = expr === 'tender' ? 0.6 : expr === 'grin' || expr === 'smile' || expr === 'calm' ? 0.4 : expr === 'sad' ? 0.12 : 0.25;
+  const blush = expr === 'wistful' ? 0.2 : expr === 'tender' ? 0.6 : expr === 'grin' || expr === 'smile' || expr === 'calm' ? 0.4 : expr === 'sad' ? 0.12 : 0.25;
   return (
     <g>
       <ellipse cx={-66} cy={26} rx={20} ry={10} fill="#F4A39A" opacity={blush * blushK} />
@@ -280,8 +282,17 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
     const bend = 0.5 * (1 - seat);
     return (
       <g key={side}>
-        <path d={seat > 0.5 ? `M ${H.x} ${H.y} L ${K.x} ${K.y} L ${F.x} ${F.y}` : `M ${H.x} ${H.y} Q ${K.x + (K.x - (H.x + F.x) / 2) * bend} ${K.y} ${F.x} ${F.y}`} stroke={INK} strokeWidth={13} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <ellipse cx={F.x + side * 4} cy={F.y - 2} rx={18 * (1 + 0.06 * lift)} ry={10} fill={INK} />
+        {[...(look.legs ? [[INK, 23], [look.legs, 12]] : [[INK, 13]])].map(([c, w], k) => (
+          <path key={k} d={seat > 0.5 ? `M ${H.x} ${H.y} L ${K.x} ${K.y} L ${F.x} ${F.y}` : `M ${H.x} ${H.y} Q ${K.x + (K.x - (H.x + F.x) / 2) * bend} ${K.y} ${F.x} ${F.y}`} stroke={c as string} strokeWidth={w as number} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        ))}
+        {look.shoes ? (
+          <g>
+            <path d={`M ${F.x + side * 4 - 24} ${F.y + 2} Q ${F.x + side * 4 - 24} ${F.y - 18} ${F.x + side * 4} ${F.y - 18} Q ${F.x + side * 4 + 26} ${F.y - 16} ${F.x + side * 4 + 26} ${F.y + 2} Z`} fill={look.shoes} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+            <path d={`M ${F.x + side * 4 - 22} ${F.y - 3} L ${F.x + side * 4 + 24} ${F.y - 3}`} stroke="#C9CFD8" strokeWidth={3} />
+          </g>
+        ) : (
+          <ellipse cx={F.x + side * 4} cy={F.y - 2} rx={18 * (1 + 0.06 * lift)} ry={10} fill={INK} />
+        )}
       </g>
     );
   });

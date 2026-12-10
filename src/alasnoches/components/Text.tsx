@@ -17,7 +17,7 @@ export const Subtitles: React.FC<{t: number; top?: number}> = ({t, top = 1370}) 
       {c.words.map((w, i) => {
         const pop = w.color ? spring({frame: (t - w.at) * FPS, fps: FPS, config: {damping: 9, stiffness: 180}}) : 1;
         return (
-          <span key={i} style={{display: 'inline-block', margin: '0 11px', color: w.color ?? '#FFFFFF', ...stroke, transform: `scale(${w.color ? Math.min(1.08, 0.75 + 0.33 * pop) : 1})`, textShadow: w.color ? `0 6px 0 #15112A, 0 0 24px ${w.color}` : stroke.textShadow}}>
+          <span key={i} style={{display: 'inline-block', margin: w.color ? '0 20px' : '0 11px', color: w.color ?? '#FFFFFF', ...stroke, transform: `scale(${w.color ? Math.min(1.08, 0.75 + 0.33 * pop) : 1})`, textShadow: w.color ? `0 6px 0 #15112A, 0 0 24px ${w.color}` : stroke.textShadow}}>
             {w.text}
           </span>
         );

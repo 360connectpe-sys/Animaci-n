@@ -1,5 +1,5 @@
 /**
- * «A Las Noches» (Junior H) — Lo que fuimos (@terecordehoy).
+ * «Las Noches» (Junior H) — Lo que fuimos (@terecordehoy).
  * Voice: public/alasnoches/audio/voz.wav = the original Google AI Studio WAV (102.30 s) played 1.04x
  * with pitch preserved (ffmpeg atempo) so the short stays under 100 s. No word is cut.
  * Times are seconds on that file (faster-whisper timings in data/vozWords.ts). Edit here to re-sync.
@@ -37,7 +37,7 @@ export const silenceAt = (t: number) => {
 export type Scene = {id: number; from: number; to: number; voice: string; keys: [string, string][]};
 export const SCENES: Scene[] = [
   {id: 1, from: 0, to: 5.6, voice: '¿Cuánto tiempo más vas a esperar a alguien que quizás ya dejó de pensar en ti?', keys: [['ESPERAR', KEY.hope], ['YA DEJÓ DE PENSAR EN TI', KEY.alone]]},
-  {id: 2, from: 5.6, to: 10.3, voice: 'De ese sentimiento nos habla A Las Noches, de Junior H,', keys: [['A LAS NOCHES', KEY.alone]]},
+  {id: 2, from: 5.6, to: 10.3, voice: 'De ese sentimiento nos habla Las Noches, de Junior H,', keys: [['LAS NOCHES', KEY.alone]]},
   {id: 3, from: 10.3, to: 17.6, voice: 'de cuando ha pasado tanto tiempo desde que esa persona se fue, pero tú sigues viviendo en aquellos recuerdos,', keys: [['TANTO TIEMPO', KEY.alone], ['RECUERDOS', KEY.nost]]},
   {id: 4, from: 17.6, to: 26.6, voice: 'mientras los días avanzan, una parte de ti sigue esperando que regrese, que te escriba o que simplemente te diga que también te extraña.', keys: [['REGRESE', KEY.hope], ['TAMBIÉN TE EXTRAÑA', KEY.love]]},
   {id: 5, from: 26.6, to: 32.3, voice: 'Y aunque estás cansado de ilusionarte, todavía no consigues acostumbrarte a su ausencia.', keys: [['CANSADO', KEY.alone], ['SU AUSENCIA', KEY.alone]]},

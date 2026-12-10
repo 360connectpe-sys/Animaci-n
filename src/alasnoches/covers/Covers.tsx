@@ -17,7 +17,7 @@ const stroke = {WebkitTextStroke: '11px #15112A', paintOrder: 'stroke fill'} as 
 const Titles: React.FC<{accent: string; phraseTop?: number; top?: number}> = ({accent, phraseTop = 1380, top = 250}) => (
   <>
     <div style={{position: 'absolute', top, left: 0, right: 0, textAlign: 'center', fontFamily: MONT, fontWeight: 900, fontSize: 150, lineHeight: 0.92, color: '#fff', ...stroke, textShadow: `0 10px 0 #15112A, 0 0 50px ${accent}`}}>
-      A LAS
+      LAS
       <br />
       <span style={{color: accent}}>NOCHES</span>
     </div>

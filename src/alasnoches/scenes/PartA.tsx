@@ -119,7 +119,7 @@ export const S02: React.FC<{t: number}> = ({t}) => {
         <Img src={staticFile('alasnoches/images/portada.jpg')} style={{width: 600, height: 600, objectFit: 'cover'}} />
       </div>
       <div style={{position: 'absolute', top: 1060, left: 0, right: 0, textAlign: 'center', fontFamily: MONT}}>
-        <div style={{fontWeight: 900, fontSize: 104, color: '#fff', letterSpacing: 2, WebkitTextStroke: '10px #15112A', paintOrder: 'stroke fill', textShadow: `0 0 34px ${N.violet}`, opacity: title, transform: `translateY(${(1 - title) * 26}px)`, filter: `blur(${(1 - title) * 8}px)`}}>A LAS NOCHES</div>
+        <div style={{fontWeight: 900, fontSize: 104, color: '#fff', letterSpacing: 2, WebkitTextStroke: '10px #15112A', paintOrder: 'stroke fill', textShadow: `0 0 34px ${N.violet}`, opacity: title, transform: `translateY(${(1 - title) * 26}px)`, filter: `blur(${(1 - title) * 8}px)`}}>LAS NOCHES</div>
         <div style={{fontWeight: 800, fontSize: 46, color: GARDEN.halo, letterSpacing: 14, marginTop: 6, WebkitTextStroke: '6px #15112A', paintOrder: 'stroke fill', opacity: artist}}>JUNIOR H</div>
       </div>
     </AbsoluteFill>

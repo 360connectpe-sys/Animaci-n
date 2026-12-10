@@ -1,4 +1,6 @@
 import React from 'react';
+import {FaceParams, ParamFace} from './ParamFace';
+export type {FaceParams};
 
 /**
  * «Colapso» stickman: big round pale head (near-white skin with soft side shading), thick uniform
@@ -255,9 +257,10 @@ export type StickProps = {
   back?: boolean; // clean rear view (no face; arms drawn behind the torso)
   blush?: number; // cheek blush multiplier (default 1)
   tears?: number; // 0..1 tears welling and rolling down
+  face?: FaceParams; // continuous, interpolable face (overrides `expression` when given)
 };
 
-export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, expression = 'neutral', gaze = {x: 0, y: 0}, pose = {}, talk = 0, closeEyes = 0, rim = 0, rimColor = '#FFB45E', lightSide = 1, shadow = true, wet = 0, outfit = 'hoodie', polo = 0, vapor = 0, overHead, back = false, blush = 1, tears = 0}) => {
+export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, expression = 'neutral', gaze = {x: 0, y: 0}, pose = {}, talk = 0, closeEyes = 0, rim = 0, rimColor = '#FFB45E', lightSide = 1, shadow = true, wet = 0, outfit = 'hoodie', polo = 0, vapor = 0, overHead, back = false, blush = 1, tears = 0, face}) => {
   const breath = Math.sin(t * 1.6 + seed);
   const p = pose;
   const seat = p.seat ?? 0;
@@ -371,11 +374,17 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
             <circle cx={lightSide > 0 ? -14 : 14} cy={-6} r={HEAD_R} fill={look.skin} />
             <circle cx={lightSide * 95} cy={0} r={HEAD_R} fill={rimColor} opacity={0.2 * rim} />
           </g>
-          {back && <path d="M -126 -14 Q -124 70 -70 100 Q 0 122 70 100 Q 124 70 126 -14 Z" fill={look.hair} clipPath={`url(#${uid}-head)`} />}
+          {back && (
+            <g clipPath={`url(#${uid}-head)`}>
+              <circle r={HEAD_R} fill={look.hair} />
+              <path d="M -60 -96 Q 0 -118 60 -96" stroke="#ffffff" strokeWidth={6} fill="none" opacity={0.12} strokeLinecap="round" />
+              <circle cx={lightSide * 95} cy={0} r={HEAD_R} fill={rimColor} opacity={0.25 * rim} />
+            </g>
+          )}
           <circle r={HEAD_R} fill="none" stroke={INK} strokeWidth={LW} />
-          {look.beanie ? <Beanie color={look.beanie} back={back} /> : look.long ? <GirlHairFront color={look.hair} sway={sway} /> : <BoyHair color={look.hair} wet={wet} />}
+          {look.beanie ? <Beanie color={look.beanie} back={back} /> : look.long ? <GirlHairFront color={look.hair} sway={sway} /> : back ? null : <BoyHair color={look.hair} wet={wet} />}
           {polo > 0 && <DrapedPolo k={polo} />}
-          {!back && <Face expr={expression} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} blushK={blush} tears={tears} t={t} />}
+          {!back && (face ? <ParamFace f={face} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} t={t} /> : <Face expr={expression} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} blushK={blush} tears={tears} t={t} />)}
           {vapor > 0 &&
             [0, 1, 2].map((i) => {
               const k = (t * 0.8 + i / 3) % 1;

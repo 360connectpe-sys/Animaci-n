@@ -45,7 +45,7 @@ const make = (look: Look, outfit: StickProps['outfit']) => {
       ps = {...ps, handL: {x: -30, y: py + 30}, handR: {x: 30, y: py + 30}};
       extra.push(
         <g key="ph">
-          <ellipse cx={hx * 0.8} cy={hy + 40} rx={180} ry={160} fill="#9DB8FF" opacity={0.25 * phone} style={{mixBlendMode: 'screen'}} />
+          <ellipse cx={hx * 0.8} cy={hy + 40} rx={180} ry={160} fill="#9DB8FF" opacity={0.18 * phone} filter="url(#blur24)" style={{mixBlendMode: 'screen'}} />
           <g transform={`translate(0 ${py}) rotate(-6)`}>
             <rect x={-34} y={-52} width={68} height={112} rx={14} fill="#0B0D14" stroke={INK} strokeWidth={7} />
             <rect x={-26} y={-44} width={52} height={96} rx={8} fill="#BFD3FF" />

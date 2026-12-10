@@ -24,7 +24,7 @@ export const GARDEN = {emerald: '#087F5B', leaf: '#50D890', marble: '#E8E6E1', h
 export const KEY = {nost: '#FFD166', love: '#FF5FA2', hope: '#21D4FD', alone: '#B98CFF', pain: '#FF5A5F'};
 
 /** Music: under the voice, a little up in the pauses, up after the last word. */
-export const MUSIC = {under: 0.18, pause: 0.3, tail: 0.5};
+export const MUSIC = {under: 0.09, pause: 0.16, tail: 0.3};
 export const silenceAt = (t: number) => {
   let d = Infinity;
   for (const [a, b] of VOZ_WORDS) {

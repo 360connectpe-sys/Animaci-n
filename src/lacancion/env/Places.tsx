@@ -8,7 +8,7 @@ export const COLD = {night: '#10182C', deep: '#233554', steel: '#405574', grey: 
 export const WARM = {gold: '#E9B872', orange: '#D68C65', rose: '#B97070', cream: '#F4D8AC', brown: '#825B50'};
 
 /* ------------------------------------------------------------------ shared bits */
-const Skyline: React.FC<{t: number; base: number; seed: number; n: number; w: number; x0: number; hMin: number; hMax: number; fill: string; win: string; winK: number}> = ({t, base, seed, n, w, x0, hMin, hMax, fill, win, winK}) => {
+export const Skyline: React.FC<{t: number; base: number; seed: number; n: number; w: number; x0: number; hMin: number; hMax: number; fill: string; win: string; winK: number}> = ({t, base, seed, n, w, x0, hMin, hMax, fill, win, winK}) => {
   const r = rng(seed);
   return (
     <g>
@@ -37,7 +37,7 @@ const Skyline: React.FC<{t: number; base: number; seed: number; n: number; w: nu
   );
 };
 
-const Stars: React.FC<{t: number; n?: number; k?: number}> = ({t, n = 90, k = 1}) => {
+export const Stars: React.FC<{t: number; n?: number; k?: number}> = ({t, n = 90, k = 1}) => {
   const r = rng(11);
   return (
     <g>
@@ -51,7 +51,7 @@ const Stars: React.FC<{t: number; n?: number; k?: number}> = ({t, n = 90, k = 1}
 };
 
 /** Warm string lights hanging in catenaries between x0..x1. */
-const StringLights: React.FC<{t: number; x0: number; x1: number; y: number; sag: number; n: number; color?: string; k?: number}> = ({t, x0, x1, y, sag, n, color = WARM.gold, k = 1}) => (
+export const StringLights: React.FC<{t: number; x0: number; x1: number; y: number; sag: number; n: number; color?: string; k?: number}> = ({t, x0, x1, y, sag, n, color = WARM.gold, k = 1}) => (
   <g>
     <path d={`M ${x0} ${y} Q ${(x0 + x1) / 2} ${y + sag * 2} ${x1} ${y}`} stroke="#0A0F1C" strokeWidth={4} fill="none" />
     {Array.from({length: n}).map((_, i) => {
@@ -70,7 +70,7 @@ const StringLights: React.FC<{t: number; x0: number; x1: number; y: number; sag:
   </g>
 );
 
-const LampPost: React.FC<{x: number; base: number; h: number; on: number; glow: string; t: number; i: number}> = ({x, base, h, on, glow, t, i}) => {
+export const LampPost: React.FC<{x: number; base: number; h: number; on: number; glow: string; t: number; i: number}> = ({x, base, h, on, glow, t, i}) => {
   const top = base - h;
   const a = on * (0.92 + 0.08 * Math.sin(t * 3 + i));
   return (
@@ -85,7 +85,7 @@ const LampPost: React.FC<{x: number; base: number; h: number; on: number; glow: 
   );
 };
 
-const Tree: React.FC<{x: number; base: number; s: number; c: string; d: string; t: number}> = ({x, base, s, c, d, t}) => {
+export const Tree: React.FC<{x: number; base: number; s: number; c: string; d: string; t: number}> = ({x, base, s, c, d, t}) => {
   const sw = Math.sin(t * 0.9 + x) * 4;
   return (
     <g transform={`translate(${x} ${base}) scale(${s})`}>

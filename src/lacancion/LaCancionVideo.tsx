@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame}
 import {prog} from '../por-esos-ojos/core/anim';
 import {CinematicOverlay} from '../colapso/components/CinematicOverlay';
 import {Particles} from '../caperuza/components/Particles';
-import {Brand, FinalText, IntroHeader, Subtitles} from './components/Overlays';
+import {FinalText, IntroHeader, Subtitles} from './components/Overlays';
 import {DURATION, FPS, LAST_WORD, MUSIC, MUSIC_FILE, SCENES, VOICE_FILE, silenceAt, wordAt} from './data/timeline';
 import {S01, S02, S03, S04, S05car, S05hands, S05kiss, S05park, S06, S07face, S07phone, S08, S09, S10} from './scenes/Scenes';
 
@@ -64,7 +64,6 @@ export const LaCancionVideo: React.FC = () => {
       <Particles t={t} n={memory > 0.5 ? 22 : 14} color={memory > 0.5 ? '#F4D8AC' : '#9BB8E0'} opacity={0.45} />
       <CinematicOverlay frame={frame} warm={memory * 0.7} cold={(1 - memory) * 0.25} vignette={0.8} grain={0.06} black={prog(t, DURATION - 1.0, DURATION - 0.05)} />
       <IntroHeader t={t} out={prog(t, SCENES[1].from - 0.6, SCENES[1].from + 0.1)} />
-      <Brand opacity={1 - prog(t, DURATION - 1.0, DURATION - 0.2)} />
       {t < SCENES[9].from && <Subtitles t={t} />}
       <FinalText t={t} fade={1 - prog(t, DURATION - 0.7, DURATION - 0.05)} />
       <Audio src={staticFile(VOICE_FILE)} />

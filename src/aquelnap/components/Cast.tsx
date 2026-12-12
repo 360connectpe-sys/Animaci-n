@@ -17,7 +17,7 @@ export const CROWD: Look[] = [
 type Extra = {headphones?: number; phone?: number; earbud?: 'L' | 'R'; walking?: number};
 type Props = Omit<StickProps, 'look'> & Extra;
 
-const make = (look: Look, outfit: StickProps['outfit']) => {
+export const make = (look: Look, outfit: StickProps['outfit']) => {
   const C: React.FC<Props> = ({headphones = 0, phone = 0, earbud, walking, pose = {}, t, overHead, ...p}) => {
     const sy = shoulderTop(pose);
     let ps: Pose = walking !== undefined ? {...walkPose(walking), ...pose} : pose;

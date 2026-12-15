@@ -1,6 +1,6 @@
 /**
  * «Volver a mirarte a los ojos» — historia de un seguidor, con «Wo Oh Oh» (Omar Courtz) — Lo que fuimos (@terecordehoy).
- * Voice: public/mirarte/audio/voz.wav = the original Google AI Studio WAV (84.26 s, untouched) with a 10 s pause
+ * Voice: public/mirarte/audio/voz.wav = the original Google AI Studio WAV (84.26 s, untouched) with an 8 s pause
  * inserted at 37.4 s (after «…regresaran.») for the requested song fragment. Every word is kept.
  * Times are seconds on that file (faster-whisper timings in data/vozWords.ts). Edit here to re-sync.
  */
@@ -11,17 +11,20 @@ export const W = 1080;
 export const H = 1920;
 export const VOICE_FILE = 'mirarte/audio/voz.wav';
 export const SONG = {title: 'WO OH OH', artist: 'OMAR COURTZ'};
-export const VOICE_END = 94.26;
-export const LAST_WORD = 94.04;
-export const DURATION = 96.8;
+export const VOICE_END = 92.26;
+export const LAST_WORD = 92.04;
+export const DURATION = 95.2;
 export const DURATION_FRAMES = Math.round(DURATION * FPS);
 /** The requested fragment («Mirándote a los ojos, tú fuiste mi todo en la vida pasada»): a voice-free window. */
-export const FRAG = {from: 37.4, to: 47.4};
-/** Lyric lines inside the fragment window. Estimated until the real fragment audio arrives: edit `at` to sync. */
+export const FRAG = {from: 37.4, to: 45.4};
+/** Song fragment audio: the clip the user sent, 35.0–42.6 s (« …mirándote a los ojos, tú fuiste mi todo en la vida pasada / antes de conocerte ya yo te extrañaba»), starting at FRAG_AUDIO. */
+export const FRAG_FILE = 'mirarte/audio/fragmento.wav';
+export const FRAG_AUDIO = 37.6;
+/** Lyric lines inside the fragment window. Synced to the sung words (fragment timings + FRAG_AUDIO). */
 export const FRAG_LINES: {text: string; at: number; gold?: boolean}[] = [
-  {text: 'Mirándote a los ojos,', at: 37.9},
-  {text: 'tú fuiste mi todo', at: 41.0, gold: true},
-  {text: 'en la vida pasada', at: 44.1},
+  {text: 'Mirándote a los ojos,', at: 37.66},
+  {text: 'tú fuiste mi todo', at: 39.84, gold: true},
+  {text: 'en la vida pasada', at: 40.78},
 ];
 
 /** Palettes from the brief. */
@@ -49,19 +52,19 @@ export const SCENES: Scene[] = [
   {id: 4, from: 15.3, to: 22.4, voice: 'Juntos construyeron recuerdos, compartieron risas, abrazos y promesas que parecían eternas.', keys: [['RECUERDOS,', KEY.mem], ['PROMESAS', KEY.love]]},
   {id: 5, from: 22.4, to: 27.4, voice: 'Pero un día ella se fue, y cada uno tuvo que continuar con su vida.', keys: [['SE FUE,', KEY.trust]]},
   {id: 6, from: 27.4, to: 33.0, voice: 'Pasó el tiempo, hasta que, cuando menos lo esperaba, volvió a encontrársela.', keys: [['VOLVIÓ', KEY.back]]},
-  {id: 7, from: 33.0, to: 37.4, voice: 'Y bastó con mirarla a los ojos para que todos aquellos recuerdos regresaran.', keys: [['OJOS', KEY.eyes], ['RECUERDOS', KEY.mem]]},
-  {id: 8, from: 37.4, to: 47.4, voice: '', keys: []},
-  {id: 9, from: 47.4, to: 53.5, voice: 'Por un instante, volvió a sentirse como aquel chico que se enamoró de ella por primera vez.', keys: [['PRIMERA VEZ.', KEY.love]]},
-  {id: 10, from: 53.5, to: 59.6, voice: 'Él quería intentarlo nuevamente. Quería demostrarle que esta vez las cosas podían ser diferentes.', keys: [['INTENTARLO', KEY.back], ['DIFERENTES.', KEY.chance]]},
-  {id: 11, from: 59.6, to: 61.9, voice: 'Pero ella tenía miedo.', keys: [['MIEDO.', KEY.fear]]},
-  {id: 12, from: 61.9, to: 68.55, voice: 'Porque mientras él recordaba lo felices que habían sido, ella también recordaba las noches en las que había llorado.', keys: [['FELICES', KEY.mem], ['LLORADO.', KEY.fear]]},
-  {id: 13, from: 68.55, to: 72.7, voice: 'Y quizás ese sea el problema de las segundas oportunidades.', keys: [['SEGUNDAS OPORTUNIDADES.', KEY.chance]]},
-  {id: 14, from: 72.7, to: 79.55, voice: 'Que una persona quiere recuperar lo bonito del pasado, mientras la otra tiene miedo de volver a vivir lo que le hizo daño.', keys: [['BONITO', KEY.mem], ['MIEDO', KEY.fear]]},
-  {id: 15, from: 79.55, to: 84.8, voice: 'Porque a veces el amor sigue intacto, pero la confianza ya no es la misma.', keys: [['AMOR', KEY.love], ['CONFIANZA', KEY.trust]]},
-  {id: 16, from: 84.8, to: 90.6, voice: 'Y tú, si la vida volviera a ponerte frente a esa persona que alguna vez fue tu todo…', keys: [['TU TODO…', KEY.love]]},
-  {id: 17, from: 90.6, to: DURATION, voice: '¿Volverías a intentarlo o preferirías quedarte con los recuerdos?', keys: []},
+  {id: 7, from: 33, to: 37.4, voice: 'Y bastó con mirarla a los ojos para que todos aquellos recuerdos regresaran.', keys: [['OJOS', KEY.eyes], ['RECUERDOS', KEY.mem]]},
+  {id: 8, from: 37.4, to: 45.4, voice: '', keys: []},
+  {id: 9, from: 45.4, to: 51.5, voice: 'Por un instante, volvió a sentirse como aquel chico que se enamoró de ella por primera vez.', keys: [['PRIMERA VEZ.', KEY.love]]},
+  {id: 10, from: 51.5, to: 57.6, voice: 'Él quería intentarlo nuevamente. Quería demostrarle que esta vez las cosas podían ser diferentes.', keys: [['INTENTARLO', KEY.back], ['DIFERENTES.', KEY.chance]]},
+  {id: 11, from: 57.6, to: 59.9, voice: 'Pero ella tenía miedo.', keys: [['MIEDO.', KEY.fear]]},
+  {id: 12, from: 59.9, to: 66.55, voice: 'Porque mientras él recordaba lo felices que habían sido, ella también recordaba las noches en las que había llorado.', keys: [['FELICES', KEY.mem], ['LLORADO.', KEY.fear]]},
+  {id: 13, from: 66.55, to: 70.7, voice: 'Y quizás ese sea el problema de las segundas oportunidades.', keys: [['SEGUNDAS OPORTUNIDADES.', KEY.chance]]},
+  {id: 14, from: 70.7, to: 77.55, voice: 'Que una persona quiere recuperar lo bonito del pasado, mientras la otra tiene miedo de volver a vivir lo que le hizo daño.', keys: [['BONITO', KEY.mem], ['MIEDO', KEY.fear]]},
+  {id: 15, from: 77.55, to: 82.8, voice: 'Porque a veces el amor sigue intacto, pero la confianza ya no es la misma.', keys: [['AMOR', KEY.love], ['CONFIANZA', KEY.trust]]},
+  {id: 16, from: 82.8, to: 88.6, voice: 'Y tú, si la vida volviera a ponerte frente a esa persona que alguna vez fue tu todo…', keys: [['TU TODO…', KEY.love]]},
+  {id: 17, from: 88.6, to: DURATION, voice: '¿Volverías a intentarlo o preferirías quedarte con los recuerdos?', keys: []},
 ];
-export const FINAL_FROM = 90.6;
+export const FINAL_FROM = 88.6;
 export const sceneAt = (t: number) => SCENES.find((s) => t < s.to) ?? SCENES[SCENES.length - 1];
 
 const norm = (s: string) => s.toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-ZÑ ]/g, '');

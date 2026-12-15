@@ -1,11 +1,11 @@
 import React from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {interpolate} from 'remotion';
 import {prog} from '../por-esos-ojos/core/anim';
 import {CinematicOverlay} from '../colapso/components/CinematicOverlay';
 import {Particles} from '../caperuza/components/Particles';
 import {Subtitles} from './components/Text';
-import {DURATION, FPS, FRAG, LOVE, MEET, SCENES, VOICE_FILE, silenceAt, wordAt} from './data/timeline';
+import {DURATION, FPS, FRAG, FRAG_AUDIO, FRAG_FILE, LOVE, MEET, SCENES, VOICE_FILE, silenceAt, wordAt} from './data/timeline';
 import {S01, S02, S03, S04bench, S04cafe, S04photo, S04rain, S05, S06desk, S06friends, S06her, S06street, S06walk, S07} from './scenes/PartA';
 import {FinalQuestion, FragmentLyrics, S08, S09, S10, S11, S12, S13, S14, S15, S16, S17} from './scenes/PartB';
 import {GoldenHug} from './scenes/common';
@@ -70,7 +70,7 @@ const AMB: [string, (t: number) => number][] = [
   ['amb_wind', (t) => 0.09 * band(t, sc(2).to - 0.5, sc(4).from) + 0.08 * band(t, bench4, sc(6).from)],
 ];
 
-export const MirarteVideo: React.FC = () => {
+export const MirarteVideo: React.FC<{music?: boolean}> = ({music = false}) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const warm = warmAt(t);
@@ -100,6 +100,11 @@ export const MirarteVideo: React.FC = () => {
       <FragmentLyrics t={t} />
       <FinalQuestion t={t} />
       <Audio src={staticFile(VOICE_FILE)} />
+      {music && (
+        <Sequence from={Math.round(FRAG_AUDIO * FPS)}>
+          <Audio src={staticFile(FRAG_FILE)} volume={0.85} />
+        </Sequence>
+      )}
       {AMB.map(([f, vol]) => (
         <Audio key={f} src={staticFile(`mirarte/audio/${f}.wav`)} loop volume={(fr) => {
           const s = fr / FPS;

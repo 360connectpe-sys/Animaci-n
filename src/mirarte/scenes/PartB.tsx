@@ -20,21 +20,18 @@ const CAFE_HEAD = CAFE2.feetY - (CAFE2.seatH + 333);
 /* ================================================================== 08 — the requested fragment (no narration) */
 export const S08: React.FC<{t: number}> = ({t}) => {
   const {from, to} = FRAG;
-  const memA = from + 3.1;
-  const hugA = from + 6.6;
+  const memA = FRAG_LINES[1].at - 0.15; // «tú fuiste mi todo»: the memories
+  const step = 0.3;
+  const hugA = memA + 4 * step; // «en la vida pasada»: the golden hug
   const back = to - 1.0;
   const {hx, sx} = REUNION;
   const golden = prog(t, from + 0.5, memA);
-  // a) both faces, camera creeping in, present lights turning gold
   const faces = t < memA + 0.2;
-  // b) memories, each ~0.55 s, all moving
   const mems: [number, (tt: number) => React.ReactNode][] = [
     [memA, (tt) => <FirstMeeting t={tt - memA + sc(3).from + 0.6} t0={sc(3).from} />],
-    [memA + 0.6, (tt) => <FirstMeeting t={tt - memA - 0.6 + sc(3).from + 4.1} t0={sc(3).from} />],
-    [memA + 1.2, (tt) => <S04cafe t={tt - memA - 1.2 + 15.5} t0={15.3} t1={17.0} />],
-    [memA + 1.8, (tt) => <S04rain t={tt - memA - 1.8 + 17.2} t0={17.0} t1={18.4} />],
-    [memA + 2.4, (tt) => <S04photo t={tt - memA - 2.4 + 18.6} t0={18.4} t1={19.7} />],
-    [memA + 3.0, (tt) => <S04bench t={tt - memA - 3.0 + 20.4} t0={19.7} t1={21.0} />],
+    [memA + step, (tt) => <FirstMeeting t={tt - memA - step + sc(3).from + 4.1} t0={sc(3).from} />],
+    [memA + 2 * step, (tt) => <S04cafe t={tt - memA - 2 * step + 15.5} t0={15.3} t1={17.0} />],
+    [memA + 3 * step, (tt) => <S04rain t={tt - memA - 3 * step + 17.2} t0={17.0} t1={18.4} />],
   ];
   const hug = prog(t, hugA - 0.2, hugA + 0.3);
   const orbit = prog(t, hugA, back);
@@ -54,7 +51,7 @@ export const S08: React.FC<{t: number}> = ({t}) => {
         </AbsoluteFill>
       )}
       {mems.map(([a, node], i) => {
-        const b = a + 0.6;
+        const b = a + step;
         if (t < a - 0.1 || t > b + 0.1) return null;
         const k = prog(t, a - 0.1, a + 0.08) * (1 - prog(t, b - 0.02, b + 0.1));
         return (

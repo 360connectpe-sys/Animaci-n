@@ -20,6 +20,8 @@ export const FRAG = {from: 37.4, to: 45.4};
 /** Song fragment audio: the clip the user sent, 35.0–42.6 s (« …mirándote a los ojos, tú fuiste mi todo en la vida pasada / antes de conocerte ya yo te extrañaba»), starting at FRAG_AUDIO. */
 export const FRAG_FILE = 'mirarte/audio/fragmento.wav';
 export const FRAG_AUDIO = 37.6;
+/** Background bed: the same clip, placed so its 35.0 s (the fragment) lands on FRAG_AUDIO; low under the voice, up for the fragment. */
+export const BED_FILE = 'mirarte/audio/fondo.wav';
 /** Lyric lines inside the fragment window. Synced to the sung words (fragment timings + FRAG_AUDIO). */
 export const FRAG_LINES: {text: string; at: number; gold?: boolean}[] = [
   {text: 'Mirándote a los ojos,', at: 37.66},

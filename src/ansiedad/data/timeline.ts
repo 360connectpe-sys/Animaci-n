@@ -16,7 +16,7 @@ export const VOICE_END = 93.03;
 export const LAST_WORD = 92.9;
 export const DURATION = 96.5;
 export const DURATION_FRAMES = Math.round(DURATION * FPS);
-export const MUSIC = {under: 0.22, pause: 0.38, party: 0.42, room: 0.18, tail: 0.5};
+export const MUSIC = {under: 0.1, pause: 0.17, party: 0.2, room: 0.08, tail: 0.3};
 
 export const SHOW = {magenta: '#E83E8C', electric: '#397BFF', cyan: '#38D9E6', orange: '#FF9A56', violet: '#8054D6'};
 export const ALONE = {midnight: '#101B38', petrol: '#19465B', lavender: '#8D91BD', slate: '#53677F', warm: '#FFC27A'};

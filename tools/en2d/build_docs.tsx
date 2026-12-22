@@ -25,7 +25,10 @@ type C = {a: number; b: number; w: string[]};
 const cues: C[] = [];
 for (const s of words as any[]) {
   // dentro de un segmento, el texto corregido se reparte por palabras; las sustituciones conservan el número de palabras
-  const raw = s.words as W[]; let toks = fix(raw.map((w) => w[2].trim()).join(' ')).split(' ');
+  // une las cifras que el transcriptor parte en dos («1» «.000») y completa la puntuación
+  const raw = (s.words as W[]).reduce<W[]>((o, w) => {const k = w[2].trim(); if (/^[.,]\d/.test(k) && o.length) {const q = o[o.length - 1]; o[o.length - 1] = [q[0], w[1], q[2].trim() + k.replace(',', '.')];} else o.push([w[0], w[1], k]); return o;}, []);
+  {const z = raw[raw.length - 1]; if (!/[.?!,]$/.test(z[2])) z[2] += /mundo$/.test(z[2]) ? ',' : '.';}
+  let toks = fix(raw.map((w) => w[2].trim()).join(' ')).split(' ');
   if (toks.length !== raw.length) throw new Error(`palabras ${raw.length}≠${toks.length}: ${toks.join(' ')}`);
   // 1) frases; 2) si una frase pasa de 74 caracteres, partes equilibradas que prefieren comas y pausas
   const ends: number[] = [];

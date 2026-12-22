@@ -1838,7 +1838,7 @@
    "cuadro_inicial": 16584,
    "cuadro_final_exclusivo": 16956,
    "cuadros": 372,
-   "frase": "En total, el botín alcanzó aproximadamente 1 .000 millones de dólares",
+   "frase": "En total, el botín alcanzó aproximadamente 1.000 millones de dólares",
    "personajes": [
     "pres"
    ],
@@ -1906,7 +1906,7 @@
    "cuadro_inicial": 17370,
    "cuadro_final_exclusivo": 17736,
    "cuadros": 366,
-   "frase": "Supongamos que recibes todo ese dinero y decides gastar 10 .000 dólares cada día de tu vida",
+   "frase": "Supongamos que recibes todo ese dinero y decides gastar 10.000 dólares cada día de tu vida",
    "personajes": [],
    "entorno": "Color",
    "accion_principal": "Saldo y gasto diario",
@@ -2155,7 +2155,7 @@
    "cuadro_inicial": 19962,
    "cuadro_final_exclusivo": 20253,
    "cuadros": 291,
-   "frase": "estaríamos hablando de más de 1 ,350 millones de dólares.",
+   "frase": "estaríamos hablando de más de 1.350 millones de dólares.",
    "personajes": [
     "pres"
    ],

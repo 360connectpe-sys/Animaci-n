@@ -193,7 +193,7 @@
 |---|---|---|---|---|---|---|
 | 22a | 270.40 | 3.70 s | Entre aquel dinero se encontraban aproximadamente 900 millones de | **Bóveda.** De un billete a estantes | retroceso · oro | corte |
 | 22b | 274.10 | 2.30 s | dólares, solamente en billetes de 100 | **Bóveda.** Fajos de cien | avance · oro | corte |
-| 22c | 276.40 | 6.20 s | En total, el botín alcanzó aproximadamente 1 .000 millones de dólares | **Nave de efectivo.** US$ 1.000.000.000; billetes | gran retroceso · oro | corte |
+| 22c | 276.40 | 6.20 s | En total, el botín alcanzó aproximadamente 1.000 millones de dólares | **Nave de efectivo.** US$ 1.000.000.000; billetes | gran retroceso · oro | corte |
 | 22d | 282.60 | 3.60 s | Una cifra tan grande que resulta difícil imaginarla | **Nave de efectivo.** Intenta asimilarlo; reflejo dorado | primer plano · oro | corte |
 
 ## Secuencia 23
@@ -201,7 +201,7 @@
 | Plano | Inicio | Dur. | Frase | Entorno y acción | Cámara · luz | Entrada |
 |---|---|---|---|---|---|---|
 | 23a | 286.20 | 3.30 s | Pero hagamos un pequeño experimento | **Color.** Presenta el experimento; tarjeta | medio · canal | iris con aro dorado, 0,55 s |
-| 23b | 289.50 | 6.10 s | Supongamos que recibes todo ese dinero y decides gastar 10 .000 dólares cada día de tu vida | **Color.** Saldo y gasto diario; billetes | fija · canal | corte |
+| 23b | 289.50 | 6.10 s | Supongamos que recibes todo ese dinero y decides gastar 10.000 dólares cada día de tu vida | **Color.** Saldo y gasto diario; billetes | fija · canal | corte |
 | 23c | 295.60 | 1.35 s | Podrías comprar ropa, | **Tienda.** Ropa; cambia de color | fija · canal | corte |
 | 23d | 296.95 | 1.75 s | viajar por el mundo | **Cielo.** Avión; nubes | seguimiento · día | empuje lateral, 0,40 s |
 | 23e | 298.70 | 1.70 s | hospedarte en hoteles de lujo y | **Playa.** Hotel y descanso; oleaje | paneo · sol | corte |
@@ -217,7 +217,7 @@
 | Plano | Inicio | Dur. | Frase | Entorno y acción | Cámara · luz | Entrada |
 |---|---|---|---|---|---|---|
 | 24a | 328.60 | 4.10 s | Ahora bien, si sumáramos el dinero de estas tres historias, | **Infografía.** Barras a escala lineal; mirada | fija · violeta | iris con aro dorado, 0,55 s |
-| 24b | 332.70 | 4.85 s | estaríamos hablando de más de 1 ,350 millones de dólares. | **Bóveda.** Más de 1.350 millones | avance · oro | corte |
+| 24b | 332.70 | 4.85 s | estaríamos hablando de más de 1.350 millones de dólares. | **Bóveda.** Más de 1.350 millones | avance · oro | corte |
 | 24c | 337.55 | 4.90 s | Tres países en el mapa de estas historias, bueno, en realidad solamente dos, | **Mapamundi.** Broma de la tercera bandera; banderas | fija · canal | corte |
 | 24d | 342.45 | 3.25 s | tres robos completamente diferentes. | **Color.** 3 robos, 2 países | fija · canal | corte |
 | 24e | 345.70 | 6.20 s | Y una cantidad de dinero que la mayoría de nosotros jamás llegará a ver en toda su vida. | **Nave de efectivo.** Sentado, pensativo; billetes | retroceso · oro | corte |

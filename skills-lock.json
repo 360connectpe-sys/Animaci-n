@@ -167,6 +167,13 @@
       "skillPath": "skills/remotion-upgrade/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
+    },
+    "video-debug": {
+      "commit": "4d682346b834d8d7a84c05d2a519b99f93404622",
+      "computedHash": "8cda36ca1e8c5f94c91d624cdbe03ef1ed842f2dc695b5d4378df9427a9b11a7",
+      "skillPath": "skills/video-debug/SKILL.md",
+      "source": "hajoeun/skills",
+      "sourceType": "github"
     }
   },
   "version": 2

@@ -1,0 +1,2396 @@
+{
+ "fps": 60,
+ "cuadros": 22857,
+ "planos": [
+  {
+   "id": "01a",
+   "secuencia": 1,
+   "inicio_s": 0,
+   "fin_exclusivo_s": 2.6167,
+   "cuadro_inicial": 0,
+   "cuadro_final_exclusivo": 157,
+   "cuadros": 157,
+   "frase": "¿Cuánto dinero crees que podrías robar de un banco?",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Bóveda",
+   "accion_principal": "La rueda gira y se abre una rendija dorada",
+   "accion_secundaria": "El presentador se asoma",
+   "camara": "acercamiento con leve giro",
+   "luz": "oro, derecha",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "golpe grave",
+    "trinquete",
+    "metal",
+    "crujido"
+   ]
+  },
+  {
+   "id": "01b",
+   "secuencia": 1,
+   "inicio_s": 2.6167,
+   "fin_exclusivo_s": 4.4167,
+   "cuadro_inicial": 157,
+   "cuadro_final_exclusivo": 265,
+   "cuadros": 108,
+   "frase": "¿Un millón de dólares?",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Bóveda",
+   "accion_principal": "Ceja alzada ante una pila pequeña",
+   "accion_secundaria": "parpadeo",
+   "camara": "medio",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aparición",
+    "campana",
+    "papel"
+   ]
+  },
+  {
+   "id": "01c",
+   "secuencia": 1,
+   "inicio_s": 4.4167,
+   "fin_exclusivo_s": 5.95,
+   "cuadro_inicial": 265,
+   "cuadro_final_exclusivo": 357,
+   "cuadros": 92,
+   "frase": "¿10 millones?",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Bóveda",
+   "accion_principal": "Crece la pila a 10 millones",
+   "accion_secundaria": "mano abierta",
+   "camara": "medio abierto",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aparición",
+    "campana",
+    "papel"
+   ]
+  },
+  {
+   "id": "01d",
+   "secuencia": 1,
+   "inicio_s": 5.95,
+   "fin_exclusivo_s": 7.7167,
+   "cuadro_inicial": 357,
+   "cuadro_final_exclusivo": 463,
+   "cuadros": 106,
+   "frase": "¿Quizás 100 millones?",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Bóveda",
+   "accion_principal": "Pila de 100 millones",
+   "accion_secundaria": "Un billete le cae en la cabeza",
+   "camara": "general",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aparición",
+    "campana",
+    "papel"
+   ]
+  },
+  {
+   "id": "01e",
+   "secuencia": 1,
+   "inicio_s": 7.7167,
+   "fin_exclusivo_s": 12.9167,
+   "cuadro_inicial": 463,
+   "cuadro_final_exclusivo": 775,
+   "cuadros": 312,
+   "frase": "Bueno, estas cantidades parecen pequeñas comparadas con lo que estás a punto de conocer.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Bóveda",
+   "accion_principal": "Las pilas se encogen al compararlas",
+   "accion_secundaria": "el billete resbala",
+   "camara": "primer plano",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aire"
+   ]
+  },
+  {
+   "id": "01f",
+   "secuencia": 1,
+   "inicio_s": 12.9167,
+   "fin_exclusivo_s": 16.1,
+   "cuadro_inicial": 775,
+   "cuadro_final_exclusivo": 966,
+   "cuadros": 191,
+   "frase": "Porque en algún momento de la historia, alguien consiguió",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Bóveda a oscuras",
+   "accion_principal": "La mirada descubre algo fuera de cuadro",
+   "accion_secundaria": "brillo en los ojos",
+   "camara": "primerísimo, avance",
+   "luz": "oro creciente",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "subida"
+   ]
+  },
+  {
+   "id": "01g",
+   "secuencia": 1,
+   "inicio_s": 16.1,
+   "fin_exclusivo_s": 20.7,
+   "cuadro_inicial": 966,
+   "cuadro_final_exclusivo": 1242,
+   "cuadros": 276,
+   "frase": "llevarse prácticamente mil millones de dólares de un solo banco.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Nave de efectivo",
+   "accion_principal": "Revelación de mil millones",
+   "accion_secundaria": "billetes en el aire",
+   "camara": "gran retroceso",
+   "luz": "oro ambiental",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "golpe grave",
+    "campana",
+    "contador"
+   ]
+  },
+  {
+   "id": "02a",
+   "secuencia": 2,
+   "inicio_s": 20.7,
+   "fin_exclusivo_s": 24.9,
+   "cuadro_inicial": 1242,
+   "cuadro_final_exclusivo": 1494,
+   "cuadros": 252,
+   "frase": "Y lo más sorprendente de todo es quién estuvo detrás de semejante robo.",
+   "personajes": [
+    "siluetas"
+   ],
+   "entorno": "Escenario abstracto",
+   "accion_principal": "Tres siluetas bajo focos",
+   "accion_secundaria": "interrogantes",
+   "camara": "acercamiento lento",
+   "luz": "cenital violeta",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "golpe grave",
+    "metal"
+   ]
+  },
+  {
+   "id": "02b",
+   "secuencia": 2,
+   "inicio_s": 24.9,
+   "fin_exclusivo_s": 28.1,
+   "cuadro_inicial": 1494,
+   "cuadro_final_exclusivo": 1686,
+   "cuadros": 192,
+   "frase": "Desde unos delincuentes que excavaron un túnel durante",
+   "personajes": [
+    "b1",
+    "b2"
+   ],
+   "entorno": "Subsuelo conceptual",
+   "accion_principal": "Dos personas cavan",
+   "accion_secundaria": "polvo",
+   "camara": "travelling",
+   "luz": "ámbar",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "pala y tierra"
+   ]
+  },
+  {
+   "id": "02c",
+   "secuencia": 2,
+   "inicio_s": 28.1,
+   "fin_exclusivo_s": 29.55,
+   "cuadro_inicial": 1686,
+   "cuadro_final_exclusivo": 1773,
+   "cuadros": 87,
+   "frase": "meses, hasta",
+   "personajes": [],
+   "entorno": "Calendario",
+   "accion_principal": "Pasan tres meses",
+   "accion_secundaria": "hojas",
+   "camara": "fija",
+   "luz": "atardecer",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "papel"
+   ]
+  },
+  {
+   "id": "02d",
+   "secuencia": 2,
+   "inicio_s": 29.55,
+   "fin_exclusivo_s": 34.6333,
+   "cuadro_inicial": 1773,
+   "cuadro_final_exclusivo": 2078,
+   "cuadros": 305,
+   "frase": "un presidente que ordenó llevarse el dinero del Banco Central de su propio país.",
+   "personajes": [],
+   "entorno": "Bagdad de noche",
+   "accion_principal": "Orden y tres camiones",
+   "accion_secundaria": "ruedas y faros",
+   "camara": "paneo",
+   "luz": "noche",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "motor",
+    "papel"
+   ]
+  },
+  {
+   "id": "02e",
+   "secuencia": 2,
+   "inicio_s": 34.6333,
+   "fin_exclusivo_s": 38.2,
+   "cuadro_inicial": 2078,
+   "cuadro_final_exclusivo": 2292,
+   "cuadros": 214,
+   "frase": "Estos son tres de los robos bancarios más grandes de la historia.",
+   "personajes": [],
+   "entorno": "Tarjetas",
+   "accion_principal": "Los tres casos",
+   "accion_secundaria": "objetos vivos",
+   "camara": "acercamiento",
+   "luz": "canal",
+   "transicion_entrada": "empuje lateral, 0,40 s",
+   "sonidos": [
+    "aire",
+    "aparición"
+   ]
+  },
+  {
+   "id": "03a",
+   "secuencia": 3,
+   "inicio_s": 38.2,
+   "fin_exclusivo_s": 41.4,
+   "cuadro_inicial": 2292,
+   "cuadro_final_exclusivo": 2484,
+   "cuadros": 192,
+   "frase": "Bienvenido a Todo en 2D.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Espacio del canal",
+   "accion_principal": "La moneda se vuelve planeta y logo",
+   "accion_secundaria": "saludo",
+   "camara": "fija",
+   "luz": "violeta",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "campana",
+    "aire",
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "04a",
+   "secuencia": 4,
+   "inicio_s": 41.4,
+   "fin_exclusivo_s": 43,
+   "cuadro_inicial": 2484,
+   "cuadro_final_exclusivo": 2580,
+   "cuadros": 96,
+   "frase": "Número 3. El",
+   "personajes": [],
+   "entorno": "Portadilla",
+   "accion_principal": "Número 3",
+   "accion_secundaria": "hojas",
+   "camara": "fija",
+   "luz": "día",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "aire",
+    "golpe grave",
+    "aparición"
+   ]
+  },
+  {
+   "id": "04b",
+   "secuencia": 4,
+   "inicio_s": 43,
+   "fin_exclusivo_s": 45.9667,
+   "cuadro_inicial": 2580,
+   "cuadro_final_exclusivo": 2758,
+   "cuadros": 178,
+   "frase": "increíble robo al Banco Central de Brasil.",
+   "personajes": [
+    "vec2",
+    "bia"
+   ],
+   "entorno": "Fachada genérica del Banco Central",
+   "accion_principal": "Gente pasa ante el edificio",
+   "accion_secundaria": "nubes",
+   "camara": "retroceso",
+   "luz": "día",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "ambiente",
+    "aves"
+   ]
+  },
+  {
+   "id": "04c",
+   "secuencia": 4,
+   "inicio_s": 45.9667,
+   "fin_exclusivo_s": 50.1833,
+   "cuadro_inicial": 2758,
+   "cuadro_final_exclusivo": 3011,
+   "cuadros": 253,
+   "frase": "Nos encontramos en el año 2005, en la ciudad de Fortaleza, Brasil.",
+   "personajes": [],
+   "entorno": "Mapa de Sudamérica",
+   "accion_principal": "Marcador en Fortaleza",
+   "accion_secundaria": "oleaje",
+   "camara": "acercamiento al mapa",
+   "luz": "día",
+   "transicion_entrada": "empuje lateral, 0,40 s",
+   "sonidos": [
+    "aire",
+    "aparición"
+   ]
+  },
+  {
+   "id": "05a",
+   "secuencia": 5,
+   "inicio_s": 50.1833,
+   "fin_exclusivo_s": 52,
+   "cuadro_inicial": 3011,
+   "cuadro_final_exclusivo": 3120,
+   "cuadros": 109,
+   "frase": "Todo parecía completamente normal.",
+   "personajes": [
+    "vec",
+    "rui"
+   ],
+   "entorno": "Calle de Fortaleza",
+   "accion_principal": "Vida diaria",
+   "accion_secundaria": "moto y aves",
+   "camara": "travelling lateral",
+   "luz": "sol, derecha",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "ambiente",
+    "aves",
+    "motor"
+   ]
+  },
+  {
+   "id": "05b",
+   "secuencia": 5,
+   "inicio_s": 52,
+   "fin_exclusivo_s": 55.35,
+   "cuadro_inicial": 3120,
+   "cuadro_final_exclusivo": 3321,
+   "cuadros": 201,
+   "frase": "Un grupo de personas se había alquilado una casa para abrir una",
+   "personajes": [
+    "emp",
+    "b2"
+   ],
+   "entorno": "Calle de Fortaleza",
+   "accion_principal": "Un coche revela el local",
+   "accion_secundaria": "cartel",
+   "camara": "acercamiento",
+   "luz": "sol",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "motor",
+    "aparición",
+    "pasos"
+   ]
+  },
+  {
+   "id": "06a",
+   "secuencia": 6,
+   "inicio_s": 55.35,
+   "fin_exclusivo_s": 58.3333,
+   "cuadro_inicial": 3321,
+   "cuadro_final_exclusivo": 3500,
+   "cuadros": 179,
+   "frase": "pequeña empresa dedicada a la venta de césped artificial.",
+   "personajes": [
+    "emp",
+    "vec2"
+   ],
+   "entorno": "Local de césped",
+   "accion_principal": "Acomoda un rollo y saluda",
+   "accion_secundaria": "el vecino responde",
+   "camara": "medio",
+   "luz": "sol",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "papel"
+   ]
+  },
+  {
+   "id": "06b",
+   "secuencia": 6,
+   "inicio_s": 58.3333,
+   "fin_exclusivo_s": 60.4667,
+   "cuadro_inicial": 3500,
+   "cuadro_final_exclusivo": 3628,
+   "cuadros": 128,
+   "frase": "Un negocio bastante común, ¿verdad?",
+   "personajes": [
+    "emp"
+   ],
+   "entorno": "Local de césped",
+   "accion_principal": "Los ojos se desvían al interior",
+   "accion_secundaria": "ceja",
+   "camara": "primer plano",
+   "luz": "sol",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "metal"
+   ]
+  },
+  {
+   "id": "06c",
+   "secuencia": 6,
+   "inicio_s": 60.4667,
+   "fin_exclusivo_s": 64.2,
+   "cuadro_inicial": 3628,
+   "cuadro_final_exclusivo": 3852,
+   "cuadros": 224,
+   "frase": "Bueno, eso era precisamente lo que querían que todos pensaran.",
+   "personajes": [
+    "b2"
+   ],
+   "entorno": "Puerta del local",
+   "accion_principal": "La puerta oculta algo",
+   "accion_secundaria": "luz ámbar",
+   "camara": "avance a la puerta",
+   "luz": "ámbar",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "crujido"
+   ]
+  },
+  {
+   "id": "07a",
+   "secuencia": 7,
+   "inicio_s": 64.2,
+   "fin_exclusivo_s": 67.3,
+   "cuadro_inicial": 3852,
+   "cuadro_final_exclusivo": 4038,
+   "cuadros": 186,
+   "frase": "Porque mientras los vecinos continuaban con sus vidas,",
+   "personajes": [
+    "vec",
+    "vec2",
+    "bia"
+   ],
+   "entorno": "Calle de Fortaleza",
+   "accion_principal": "Vecinos conversan",
+   "accion_secundaria": "paseante",
+   "camara": "paneo",
+   "luz": "sol",
+   "transicion_entrada": "corte",
+   "sonidos": []
+  },
+  {
+   "id": "07b",
+   "secuencia": 7,
+   "inicio_s": 67.3,
+   "fin_exclusivo_s": 71.6,
+   "cuadro_inicial": 4038,
+   "cuadro_final_exclusivo": 4296,
+   "cuadros": 258,
+   "frase": "debajo de aquella propiedad estaba ocurriendo algo completamente inesperado.",
+   "personajes": [
+    "b1",
+    "b2"
+   ],
+   "entorno": "Corte del suelo",
+   "accion_principal": "Descenso bajo la casa",
+   "accion_secundaria": "raíces",
+   "camara": "descenso vertical",
+   "luz": "sol a ámbar",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aire",
+    "golpe grave",
+    "ambiente"
+   ]
+  },
+  {
+   "id": "07c",
+   "secuencia": 7,
+   "inicio_s": 71.6,
+   "fin_exclusivo_s": 75.75,
+   "cuadro_inicial": 4296,
+   "cuadro_final_exclusivo": 4545,
+   "cuadros": 249,
+   "frase": "Durante aproximadamente tres meses, un grupo de delincuentes estuvo excavando",
+   "personajes": [
+    "b1",
+    "b2"
+   ],
+   "entorno": "Subsuelo conceptual",
+   "accion_principal": "Trabajo de tres meses",
+   "accion_secundaria": "sol, luna y planta",
+   "camara": "travelling",
+   "luz": "ámbar",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "pala y tierra"
+   ]
+  },
+  {
+   "id": "07d",
+   "secuencia": 7,
+   "inicio_s": 75.75,
+   "fin_exclusivo_s": 78.5,
+   "cuadro_inicial": 4545,
+   "cuadro_final_exclusivo": 4710,
+   "cuadros": 165,
+   "frase": "un túnel subterráneo de casi 80 metros de longitud.",
+   "personajes": [],
+   "entorno": "Escala comparativa",
+   "accion_principal": "Siete autobuses igualan 80 m",
+   "accion_secundaria": "ruedas",
+   "camara": "fija",
+   "luz": "noche",
+   "transicion_entrada": "empuje lateral, 0,40 s",
+   "sonidos": [
+    "aire",
+    "aparición"
+   ]
+  },
+  {
+   "id": "07e",
+   "secuencia": 7,
+   "inicio_s": 78.5,
+   "fin_exclusivo_s": 84.3,
+   "cuadro_inicial": 4710,
+   "cuadro_final_exclusivo": 5058,
+   "cuadros": 348,
+   "frase": "Y su destino era nada más y nada menos que la bóveda del Banco Central de Brasil.",
+   "personajes": [],
+   "entorno": "Bóveda",
+   "accion_principal": "El destino",
+   "accion_secundaria": "luz bajo el suelo",
+   "camara": "acercamiento",
+   "luz": "acero",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "metal",
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "07f",
+   "secuencia": 7,
+   "inicio_s": 84.3,
+   "fin_exclusivo_s": 88.6,
+   "cuadro_inicial": 5058,
+   "cuadro_final_exclusivo": 5316,
+   "cuadros": 258,
+   "frase": "Lo impresionante es que aquel túnel contaba incluso con iluminación y ventilación.",
+   "personajes": [
+    "b1",
+    "b2"
+   ],
+   "entorno": "Subsuelo conceptual",
+   "accion_principal": "Luces y ventilador se encienden",
+   "accion_secundaria": "asombro",
+   "camara": "paneo",
+   "luz": "ámbar",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "clic/reloj",
+    "ambiente"
+   ]
+  },
+  {
+   "id": "07g",
+   "secuencia": 7,
+   "inicio_s": 88.6,
+   "fin_exclusivo_s": 92.5667,
+   "cuadro_inicial": 5316,
+   "cuadro_final_exclusivo": 5554,
+   "cuadros": 238,
+   "frase": "Prácticamente habían construido una pequeña obra de ingeniería debajo de la ciudad.",
+   "personajes": [
+    "b1",
+    "b2"
+   ],
+   "entorno": "Ciudad en corte",
+   "accion_principal": "La obra bajo la ciudad",
+   "accion_secundaria": "ventanas",
+   "camara": "retroceso",
+   "luz": "noche",
+   "transicion_entrada": "corte",
+   "sonidos": []
+  },
+  {
+   "id": "08a",
+   "secuencia": 8,
+   "inicio_s": 92.5667,
+   "fin_exclusivo_s": 94.75,
+   "cuadro_inicial": 5554,
+   "cuadro_final_exclusivo": 5685,
+   "cuadros": 131,
+   "frase": "Durante el primer fin de semana de agosto,",
+   "personajes": [
+    "bia",
+    "rui"
+   ],
+   "entorno": "Banco",
+   "accion_principal": "Cierre del viernes",
+   "accion_secundaria": "maletín y papeles",
+   "camara": "travelling",
+   "luz": "ventana, izquierda",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "ambiente",
+    "papel",
+    "pasos"
+   ]
+  },
+  {
+   "id": "08b",
+   "secuencia": 8,
+   "inicio_s": 94.75,
+   "fin_exclusivo_s": 97.1333,
+   "cuadro_inicial": 5685,
+   "cuadro_final_exclusivo": 5828,
+   "cuadros": 143,
+   "frase": "los delincuentes consiguieron acceder a la bóveda.",
+   "personajes": [
+    "ger"
+   ],
+   "entorno": "Banco",
+   "accion_principal": "Se apagan las luces",
+   "accion_secundaria": "silla vacía",
+   "camara": "avance lento",
+   "luz": "luna",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "pasos",
+    "clic/reloj",
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "09a",
+   "secuencia": 9,
+   "inicio_s": 97.1333,
+   "fin_exclusivo_s": 99.95,
+   "cuadro_inicial": 5828,
+   "cuadro_final_exclusivo": 5997,
+   "cuadros": 169,
+   "frase": "Y aquí viene la parte más impresionante.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Bóveda",
+   "accion_principal": "Entra y se asombra",
+   "accion_secundaria": "polvo",
+   "camara": "travelling",
+   "luz": "franjas de oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "metal"
+   ]
+  },
+  {
+   "id": "09b",
+   "secuencia": 9,
+   "inicio_s": 99.95,
+   "fin_exclusivo_s": 105.4,
+   "cuadro_inicial": 5997,
+   "cuadro_final_exclusivo": 6324,
+   "cuadros": 327,
+   "frase": "Se llevaron aproximadamente 165 millones de reales brasileños.",
+   "personajes": [],
+   "entorno": "Bóveda",
+   "accion_principal": "R$ 164.800.000",
+   "accion_secundaria": "polvo",
+   "camara": "avance",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "subida",
+    "contador",
+    "campana"
+   ]
+  },
+  {
+   "id": "09c",
+   "secuencia": 9,
+   "inicio_s": 105.4,
+   "fin_exclusivo_s": 109,
+   "cuadro_inicial": 6324,
+   "cuadro_final_exclusivo": 6540,
+   "cuadros": 216,
+   "frase": "El equivalente a unos 70 millones de dólares de aquella época.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Bóveda",
+   "accion_principal": "Equivalencia en dólares",
+   "accion_secundaria": "mano abierta",
+   "camara": "medio",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "contador",
+    "campana"
+   ]
+  },
+  {
+   "id": "09d",
+   "secuencia": 9,
+   "inicio_s": 109,
+   "fin_exclusivo_s": 110.9,
+   "cuadro_inicial": 6540,
+   "cuadro_final_exclusivo": 6654,
+   "cuadros": 114,
+   "frase": "Pero había un pequeño problema.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Bóveda",
+   "accion_principal": "Duda y se rasca la cabeza",
+   "accion_secundaria": "mirada",
+   "camara": "primer plano",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aparición"
+   ]
+  },
+  {
+   "id": "09e",
+   "secuencia": 9,
+   "inicio_s": 110.9,
+   "fin_exclusivo_s": 114.7,
+   "cuadro_inicial": 6654,
+   "cuadro_final_exclusivo": 6882,
+   "cuadros": 228,
+   "frase": "El dinero pesaba cerca de 3 toneladas y media.",
+   "personajes": [],
+   "entorno": "Báscula",
+   "accion_principal": "3.500 kg",
+   "accion_secundaria": "la aguja tiembla",
+   "camara": "fija",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "golpe grave",
+    "metal",
+    "contador"
+   ]
+  },
+  {
+   "id": "09f",
+   "secuencia": 9,
+   "inicio_s": 114.7,
+   "fin_exclusivo_s": 123.85,
+   "cuadro_inicial": 6882,
+   "cuadro_final_exclusivo": 7431,
+   "cuadros": 549,
+   "frase": "Sí, 3 toneladas y media de billetes. Imagínate tener tanto dinero que tu principal preocupación sea cómo transportarlo.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Bóveda",
+   "accion_principal": "Intenta levantar la caja y no puede",
+   "accion_secundaria": "sudor y temblor",
+   "camara": "avance final",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "crujido",
+    "aparición"
+   ]
+  },
+  {
+   "id": "10a",
+   "secuencia": 10,
+   "inicio_s": 123.85,
+   "fin_exclusivo_s": 127,
+   "cuadro_inicial": 7431,
+   "cuadro_final_exclusivo": 7620,
+   "cuadros": 189,
+   "frase": "Cuando los empleados regresaron el lunes por la mañana, descubrieron",
+   "personajes": [
+    "rui",
+    "bia"
+   ],
+   "entorno": "Banco",
+   "accion_principal": "Llega con café y se detiene",
+   "accion_secundaria": "el vaso se inclina",
+   "camara": "seguimiento",
+   "luz": "mañana, izquierda",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "ambiente",
+    "pasos"
+   ]
+  },
+  {
+   "id": "10b",
+   "secuencia": 10,
+   "inicio_s": 127,
+   "fin_exclusivo_s": 131,
+   "cuadro_inicial": 7620,
+   "cuadro_final_exclusivo": 7860,
+   "cuadros": 240,
+   "frase": "lo que había sucedido. Uno de los robos más impresionantes",
+   "personajes": [
+    "rui"
+   ],
+   "entorno": "Bóveda vacía",
+   "accion_principal": "El hueco",
+   "accion_secundaria": "cae una gota",
+   "camara": "retroceso",
+   "luz": "fría",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "golpe grave",
+    "campana",
+    "aparición"
+   ]
+  },
+  {
+   "id": "10c",
+   "secuencia": 10,
+   "inicio_s": 131,
+   "fin_exclusivo_s": 133.75,
+   "cuadro_inicial": 7860,
+   "cuadro_final_exclusivo": 8025,
+   "cuadros": 165,
+   "frase": "de la historia de Brasil acababa de ocurrir.",
+   "personajes": [],
+   "entorno": "Prensa ilustrativa",
+   "accion_principal": "Giran portadas",
+   "accion_secundaria": "",
+   "camara": "fija",
+   "luz": "neutra",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aire",
+    "papel"
+   ]
+  },
+  {
+   "id": "10d",
+   "secuencia": 10,
+   "inicio_s": 133.75,
+   "fin_exclusivo_s": 137,
+   "cuadro_inicial": 8025,
+   "cuadro_final_exclusivo": 8220,
+   "cuadros": 195,
+   "frase": "Con el tiempo, las autoridades consiguieron detener a varios de los",
+   "personajes": [
+    "inv",
+    "pol"
+   ],
+   "entorno": "Oficina",
+   "accion_principal": "Investigación",
+   "accion_secundaria": "llega un agente",
+   "camara": "avance",
+   "luz": "ventana",
+   "transicion_entrada": "empuje lateral, 0,40 s",
+   "sonidos": [
+    "aire",
+    "papel"
+   ]
+  },
+  {
+   "id": "10e",
+   "secuencia": 10,
+   "inicio_s": 137,
+   "fin_exclusivo_s": 139.4,
+   "cuadro_inicial": 8220,
+   "cuadro_final_exclusivo": 8364,
+   "cuadros": 144,
+   "frase": "involucrados y recuperar parte del dinero.",
+   "personajes": [
+    "pol"
+   ],
+   "entorno": "Oficina",
+   "accion_principal": "Se recupera una parte",
+   "accion_secundaria": "",
+   "camara": "medio",
+   "luz": "ventana",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "crujido"
+   ]
+  },
+  {
+   "id": "11a",
+   "secuencia": 11,
+   "inicio_s": 139.4,
+   "fin_exclusivo_s": 143.95,
+   "cuadro_inicial": 8364,
+   "cuadro_final_exclusivo": 8637,
+   "cuadros": 273,
+   "frase": "Pero si 70 millones de dólares te parecen una locura, espera",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Bóveda",
+   "accion_principal": "El monto se cuadruplica",
+   "accion_secundaria": "alza la mirada",
+   "camara": "retroceso",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aparición",
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "11b",
+   "secuencia": 11,
+   "inicio_s": 143.95,
+   "fin_exclusivo_s": 146,
+   "cuadro_inicial": 8637,
+   "cuadro_final_exclusivo": 8760,
+   "cuadros": 123,
+   "frase": "conocer el siguiente caso.",
+   "personajes": [],
+   "entorno": "Mapamundi",
+   "accion_principal": "Viaje de Fortaleza a Bagdad",
+   "accion_secundaria": "avión",
+   "camara": "seguimiento",
+   "luz": "neutra",
+   "transicion_entrada": "empuje lateral, 0,40 s",
+   "sonidos": [
+    "motor"
+   ]
+  },
+  {
+   "id": "11c",
+   "secuencia": 11,
+   "inicio_s": 146,
+   "fin_exclusivo_s": 150.4,
+   "cuadro_inicial": 8760,
+   "cuadro_final_exclusivo": 9024,
+   "cuadros": 264,
+   "frase": "Número 2. El misterioso robo del banco Dar y Salam.",
+   "personajes": [],
+   "entorno": "Portadilla",
+   "accion_principal": "Número 2",
+   "accion_secundaria": "",
+   "camara": "fija",
+   "luz": "arena",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "aire",
+    "golpe grave",
+    "aparición"
+   ]
+  },
+  {
+   "id": "12a",
+   "secuencia": 12,
+   "inicio_s": 150.4,
+   "fin_exclusivo_s": 153,
+   "cuadro_inicial": 9024,
+   "cuadro_final_exclusivo": 9180,
+   "cuadros": 156,
+   "frase": "Viajamos hasta Bagdad, la capital de Irak.",
+   "personajes": [],
+   "entorno": "Mapa de Irak",
+   "accion_principal": "Marcador en Bagdad",
+   "accion_secundaria": "Tigris y Éufrates",
+   "camara": "acercamiento",
+   "luz": "arena",
+   "transicion_entrada": "empuje lateral, 0,40 s",
+   "sonidos": [
+    "aire",
+    "aparición"
+   ]
+  },
+  {
+   "id": "12b",
+   "secuencia": 12,
+   "inicio_s": 153,
+   "fin_exclusivo_s": 155.6,
+   "cuadro_inicial": 9180,
+   "cuadro_final_exclusivo": 9336,
+   "cuadros": 156,
+   "frase": "Es el 11 de julio del año 2007.",
+   "personajes": [],
+   "entorno": "Tigris",
+   "accion_principal": "Panorámica",
+   "accion_secundaria": "barca y tráfico",
+   "camara": "paneo",
+   "luz": "sol, derecha",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "ambiente",
+    "aves"
+   ]
+  },
+  {
+   "id": "13a",
+   "secuencia": 13,
+   "inicio_s": 155.6,
+   "fin_exclusivo_s": 158.6,
+   "cuadro_inicial": 9336,
+   "cuadro_final_exclusivo": 9516,
+   "cuadros": 180,
+   "frase": "Los empleados de un banco privado llegan por la mañana para comenzar",
+   "personajes": [
+    "sami",
+    "nour"
+   ],
+   "entorno": "Calle de Bagdad",
+   "accion_principal": "De camino al trabajo",
+   "accion_secundaria": "taxi",
+   "camara": "seguimiento de perfil",
+   "luz": "sol, izquierda",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "pasos",
+    "motor"
+   ]
+  },
+  {
+   "id": "13b",
+   "secuencia": 13,
+   "inicio_s": 158.6,
+   "fin_exclusivo_s": 160.9333,
+   "cuadro_inicial": 9516,
+   "cuadro_final_exclusivo": 9656,
+   "cuadros": 140,
+   "frase": "una jornada laboral aparentemente normal.",
+   "personajes": [
+    "tariq",
+    "sami"
+   ],
+   "entorno": "Comercio",
+   "accion_principal": "Sube la persiana y mira la hora",
+   "accion_secundaria": "saludo",
+   "camara": "medio",
+   "luz": "sol",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "pasos",
+    "trinquete"
+   ]
+  },
+  {
+   "id": "14a",
+   "secuencia": 14,
+   "inicio_s": 160.9333,
+   "fin_exclusivo_s": 164.75,
+   "cuadro_inicial": 9656,
+   "cuadro_final_exclusivo": 9885,
+   "cuadros": 229,
+   "frase": "Sin embargo, al llegar encuentran algo bastante extraño.",
+   "personajes": [
+    "sami"
+   ],
+   "entorno": "Fachada del banco",
+   "accion_principal": "Se detiene y sospecha",
+   "accion_secundaria": "puerta oscilante",
+   "camara": "acercamiento",
+   "luz": "sol",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "pasos",
+    "ambiente",
+    "crujido"
+   ]
+  },
+  {
+   "id": "14b",
+   "secuencia": 14,
+   "inicio_s": 164.75,
+   "fin_exclusivo_s": 167.7,
+   "cuadro_inicial": 9885,
+   "cuadro_final_exclusivo": 10062,
+   "cuadros": 177,
+   "frase": "Las puertas del banco estaban abiertas.",
+   "personajes": [],
+   "entorno": "Puerta",
+   "accion_principal": "La puerta abierta oscila",
+   "accion_secundaria": "polvo",
+   "camara": "avance subjetivo",
+   "luz": "sol a sombra",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "crujido"
+   ]
+  },
+  {
+   "id": "14c",
+   "secuencia": 14,
+   "inicio_s": 167.7,
+   "fin_exclusivo_s": 169.75,
+   "cuadro_inicial": 10062,
+   "cuadro_final_exclusivo": 10185,
+   "cuadros": 123,
+   "frase": "El dinero había desaparecido.",
+   "personajes": [
+    "nour"
+   ],
+   "entorno": "Bóveda vacía",
+   "accion_principal": "No queda dinero",
+   "accion_secundaria": "papeles",
+   "camara": "acercamiento",
+   "luz": "cian",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "14d",
+   "secuencia": 14,
+   "inicio_s": 169.75,
+   "fin_exclusivo_s": 172.75,
+   "cuadro_inicial": 10185,
+   "cuadro_final_exclusivo": 10365,
+   "cuadros": 180,
+   "frase": "Y los guardias de seguridad también.",
+   "personajes": [],
+   "entorno": "Puesto de vigilancia",
+   "accion_principal": "Silla vacía que gira",
+   "accion_secundaria": "gorra colgada",
+   "camara": "avance a la silla",
+   "luz": "penumbra",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "crujido"
+   ]
+  },
+  {
+   "id": "14e",
+   "secuencia": 14,
+   "inicio_s": 172.75,
+   "fin_exclusivo_s": 176,
+   "cuadro_inicial": 10365,
+   "cuadro_final_exclusivo": 10560,
+   "cuadros": 195,
+   "frase": "Las personas que debían proteger el banco se habían convertido",
+   "personajes": [],
+   "entorno": "Tablero",
+   "accion_principal": "Fichas sin rostro",
+   "accion_secundaria": "hilo",
+   "camara": "acercamiento",
+   "luz": "neutra",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "papel",
+    "clic/reloj"
+   ]
+  },
+  {
+   "id": "14f",
+   "secuencia": 14,
+   "inicio_s": 176,
+   "fin_exclusivo_s": 180.7,
+   "cuadro_inicial": 10560,
+   "cuadro_final_exclusivo": 10842,
+   "cuadros": 282,
+   "frase": "en los principales sospechosos de uno de los robos más grandes jamás registrados.",
+   "personajes": [
+    "layla",
+    "hass"
+   ],
+   "entorno": "Oficina",
+   "accion_principal": "Se señala a los guardias",
+   "accion_secundaria": "gestos",
+   "camara": "medio",
+   "luz": "cálida",
+   "transicion_entrada": "corte",
+   "sonidos": []
+  },
+  {
+   "id": "15a",
+   "secuencia": 15,
+   "inicio_s": 180.7,
+   "fin_exclusivo_s": 183,
+   "cuadro_inicial": 10842,
+   "cuadro_final_exclusivo": 10980,
+   "cuadros": 138,
+   "frase": "¿Y cuánto dinero había desaparecido?",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Cristal oscuro",
+   "accion_principal": "La pregunta",
+   "accion_secundaria": "reflejos",
+   "camara": "atraviesa el cristal",
+   "luz": "cian",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "campana"
+   ]
+  },
+  {
+   "id": "15b",
+   "secuencia": 15,
+   "inicio_s": 183,
+   "fin_exclusivo_s": 186.4,
+   "cuadro_inicial": 10980,
+   "cuadro_final_exclusivo": 11184,
+   "cuadros": 204,
+   "frase": "282 millones de dólares.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Infografía",
+   "accion_principal": "US$ 282.000.000",
+   "accion_secundaria": "cuatro grupos y un resto",
+   "camara": "fija",
+   "luz": "cian",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "subida",
+    "contador",
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "15c",
+   "secuencia": 15,
+   "inicio_s": 186.4,
+   "fin_exclusivo_s": 189.8,
+   "cuadro_inicial": 11184,
+   "cuadro_final_exclusivo": 11388,
+   "cuadros": 204,
+   "frase": "Además de 220 millones de dinares iraquíes.",
+   "personajes": [],
+   "entorno": "Infografía",
+   "accion_principal": "Dinares aparte",
+   "accion_secundaria": "abanico",
+   "camara": "fija",
+   "luz": "arena",
+   "transicion_entrada": "empuje lateral, 0,40 s",
+   "sonidos": [
+    "aire",
+    "papel"
+   ]
+  },
+  {
+   "id": "15d",
+   "secuencia": 15,
+   "inicio_s": 189.8,
+   "fin_exclusivo_s": 195.6,
+   "cuadro_inicial": 11388,
+   "cuadro_final_exclusivo": 11736,
+   "cuadros": 348,
+   "frase": "Para que te hagas una idea, con el dinero de este robo podrías multiplicar por cuatro el botín del caso anterior.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Infografía",
+   "accion_principal": "Cuatro veces el caso anterior",
+   "accion_secundaria": "sigue la altura",
+   "camara": "fija",
+   "luz": "cian",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "16a",
+   "secuencia": 16,
+   "inicio_s": 195.6,
+   "fin_exclusivo_s": 199,
+   "cuadro_inicial": 11736,
+   "cuadro_final_exclusivo": 11940,
+   "cuadros": 204,
+   "frase": "Pero esta historia tiene algo todavía más extraño.",
+   "personajes": [],
+   "entorno": "Mesa cenital",
+   "accion_principal": "Se abre el expediente",
+   "accion_secundaria": "café",
+   "camara": "cenital",
+   "luz": "lámpara",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "ambiente",
+    "papel"
+   ]
+  },
+  {
+   "id": "16b",
+   "secuencia": 16,
+   "inicio_s": 199,
+   "fin_exclusivo_s": 202.1,
+   "cuadro_inicial": 11940,
+   "cuadro_final_exclusivo": 12126,
+   "cuadros": 186,
+   "frase": "En aquel entonces, Irak atravesaba una guerra civil.",
+   "personajes": [],
+   "entorno": "Mapa de Irak",
+   "accion_principal": "Contexto de guerra civil",
+   "accion_secundaria": "línea de tiempo",
+   "camara": "acercamiento",
+   "luz": "fría",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aire",
+    "clic/reloj"
+   ]
+  },
+  {
+   "id": "16c",
+   "secuencia": 16,
+   "inicio_s": 202.1,
+   "fin_exclusivo_s": 207.7,
+   "cuadro_inicial": 12126,
+   "cuadro_final_exclusivo": 12462,
+   "cuadros": 336,
+   "frase": "Las autoridades tenían enormes dificultades para investigar lo sucedido y localizar a los responsables.",
+   "personajes": [
+    "layla"
+   ],
+   "entorno": "Oficina de noche",
+   "accion_principal": "Montaña de papeles",
+   "accion_secundaria": "reloj",
+   "camara": "medio",
+   "luz": "lámpara",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "ambiente",
+    "clic/reloj"
+   ]
+  },
+  {
+   "id": "16d",
+   "secuencia": 16,
+   "inicio_s": 207.7,
+   "fin_exclusivo_s": 211.65,
+   "cuadro_inicial": 12462,
+   "cuadro_final_exclusivo": 12699,
+   "cuadros": 237,
+   "frase": "Incluso surgieron sospechas sobre la posible participación de grupos armados,",
+   "personajes": [],
+   "entorno": "Tablero",
+   "accion_principal": "Sospechas",
+   "accion_secundaria": "hilo",
+   "camara": "fija",
+   "luz": "cálida",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "papel"
+   ]
+  },
+  {
+   "id": "16e",
+   "secuencia": 16,
+   "inicio_s": 211.65,
+   "fin_exclusivo_s": 214.1,
+   "cuadro_inicial": 12699,
+   "cuadro_final_exclusivo": 12846,
+   "cuadros": 147,
+   "frase": "aunque nunca llegó a demostrarse públicamente.",
+   "personajes": [],
+   "entorno": "Mesa cenital",
+   "accion_principal": "Sello NO DEMOSTRADO",
+   "accion_secundaria": "",
+   "camara": "golpe seco",
+   "luz": "lámpara",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "16f",
+   "secuencia": 16,
+   "inicio_s": 214.1,
+   "fin_exclusivo_s": 217.3,
+   "cuadro_inicial": 12846,
+   "cuadro_final_exclusivo": 13038,
+   "cuadros": 192,
+   "frase": "Y todavía quedaba una pregunta sin responder.",
+   "personajes": [
+    "layla",
+    "hass"
+   ],
+   "entorno": "Oficina de noche",
+   "accion_principal": "Una pregunta sin respuesta",
+   "accion_secundaria": "miradas",
+   "camara": "medio",
+   "luz": "lámpara",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "campana"
+   ]
+  },
+  {
+   "id": "16g",
+   "secuencia": 16,
+   "inicio_s": 217.3,
+   "fin_exclusivo_s": 223.5,
+   "cuadro_inicial": 13038,
+   "cuadro_final_exclusivo": 13410,
+   "cuadros": 372,
+   "frase": "¿Cómo era posible que un banco privado relativamente pequeño tuviera semejante cantidad de dinero en efectivo?",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Infografía",
+   "accion_principal": "Banco pequeño frente a la pila",
+   "accion_secundaria": "",
+   "camara": "retroceso",
+   "luz": "oro",
+   "transicion_entrada": "empuje lateral, 0,40 s",
+   "sonidos": [
+    "aire",
+    "subida",
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "16h",
+   "secuencia": 16,
+   "inicio_s": 223.5,
+   "fin_exclusivo_s": 227.4,
+   "cuadro_inicial": 13410,
+   "cuadro_final_exclusivo": 13644,
+   "cuadros": 234,
+   "frase": "Hasta el día de hoy, el destino del dinero continúa siendo un misterio.",
+   "personajes": [],
+   "entorno": "Mesa cenital",
+   "accion_principal": "Expediente abierto y cifra en disputa",
+   "accion_secundaria": "",
+   "camara": "retroceso",
+   "luz": "lámpara",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "papel"
+   ]
+  },
+  {
+   "id": "17a",
+   "secuencia": 17,
+   "inicio_s": 227.4,
+   "fin_exclusivo_s": 230.9,
+   "cuadro_inicial": 13644,
+   "cuadro_final_exclusivo": 13854,
+   "cuadros": 210,
+   "frase": "Pero curiosamente, cuatro años antes, en esa",
+   "personajes": [],
+   "entorno": "Calendario",
+   "accion_principal": "De 2007 a 2003",
+   "accion_secundaria": "relojes invertidos",
+   "camara": "acercamiento",
+   "luz": "a ámbar",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "subida",
+    "clic/reloj"
+   ]
+  },
+  {
+   "id": "17b",
+   "secuencia": 17,
+   "inicio_s": 230.9,
+   "fin_exclusivo_s": 234.7,
+   "cuadro_inicial": 13854,
+   "cuadro_final_exclusivo": 14082,
+   "cuadros": 228,
+   "frase": "misma ciudad había ocurrido un robo muchísimo mayor.",
+   "personajes": [],
+   "entorno": "Mapa de Irak",
+   "accion_principal": "Misma ciudad, robo mayor",
+   "accion_secundaria": "",
+   "camara": "retroceso",
+   "luz": "ámbar",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "subida",
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "18a",
+   "secuencia": 18,
+   "inicio_s": 234.7,
+   "fin_exclusivo_s": 238.9,
+   "cuadro_inicial": 14082,
+   "cuadro_final_exclusivo": 14334,
+   "cuadros": 252,
+   "frase": "Número 1. El robo al Banco Central de Irak.",
+   "personajes": [],
+   "entorno": "Portadilla",
+   "accion_principal": "Número 1",
+   "accion_secundaria": "",
+   "camara": "fija",
+   "luz": "ámbar",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "aire",
+    "golpe grave",
+    "aparición"
+   ]
+  },
+  {
+   "id": "18b",
+   "secuencia": 18,
+   "inicio_s": 238.9,
+   "fin_exclusivo_s": 241.7,
+   "cuadro_inicial": 14334,
+   "cuadro_final_exclusivo": 14502,
+   "cuadros": 168,
+   "frase": "Marzo del año 2003. Irak",
+   "personajes": [],
+   "entorno": "Tigris",
+   "accion_principal": "Amanecer",
+   "accion_secundaria": "barca",
+   "camara": "paneo inverso",
+   "luz": "amanecer",
+   "transicion_entrada": "fundido, 0,80 s",
+   "sonidos": [
+    "ambiente"
+   ]
+  },
+  {
+   "id": "18c",
+   "secuencia": 18,
+   "inicio_s": 241.7,
+   "fin_exclusivo_s": 246.2,
+   "cuadro_inicial": 14502,
+   "cuadro_final_exclusivo": 14772,
+   "cuadros": 270,
+   "frase": "se encontraba a punto de enfrentar una invasión militar liderada por Estados Unidos.",
+   "personajes": [
+    "tariq",
+    "nour"
+   ],
+   "entorno": "Salón",
+   "accion_principal": "Miran las noticias",
+   "accion_secundaria": "luz del televisor",
+   "camara": "acercamiento",
+   "luz": "pantalla, derecha",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "ambiente",
+    "campana"
+   ]
+  },
+  {
+   "id": "18d",
+   "secuencia": 18,
+   "inicio_s": 246.2,
+   "fin_exclusivo_s": 250.5,
+   "cuadro_inicial": 14772,
+   "cuadro_final_exclusivo": 15030,
+   "cuadros": 258,
+   "frase": "La tensión era enorme y el futuro del país era completamente incierto.",
+   "personajes": [
+    "yus",
+    "drv"
+   ],
+   "entorno": "Calle de Bagdad",
+   "accion_principal": "Periódico e incertidumbre",
+   "accion_secundaria": "coche",
+   "camara": "paneo",
+   "luz": "amanecer",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "ambiente",
+    "papel",
+    "motor"
+   ]
+  },
+  {
+   "id": "19a",
+   "secuencia": 19,
+   "inicio_s": 250.5,
+   "fin_exclusivo_s": 254.1,
+   "cuadro_inicial": 15030,
+   "cuadro_final_exclusivo": 15246,
+   "cuadros": 216,
+   "frase": "En medio de aquel escenario, el entonces presidente de Irak,",
+   "personajes": [],
+   "entorno": "Cronología",
+   "accion_principal": "Tres fechas",
+   "accion_secundaria": "",
+   "camara": "fija",
+   "luz": "ámbar",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aparición"
+   ]
+  },
+  {
+   "id": "19b",
+   "secuencia": 19,
+   "inicio_s": 254.1,
+   "fin_exclusivo_s": 257.15,
+   "cuadro_inicial": 15246,
+   "cuadro_final_exclusivo": 15429,
+   "cuadros": 183,
+   "frase": "Saddam Hussein, dio una orden extraordinaria.",
+   "personajes": [],
+   "entorno": "Mesa cenital",
+   "accion_principal": "Documento de recreación",
+   "accion_secundaria": "mano anónima",
+   "camara": "acercamiento",
+   "luz": "lámpara",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "papel"
+   ]
+  },
+  {
+   "id": "19c",
+   "secuencia": 19,
+   "inicio_s": 257.15,
+   "fin_exclusivo_s": 260.4,
+   "cuadro_inicial": 15429,
+   "cuadro_final_exclusivo": 15624,
+   "cuadros": 195,
+   "frase": "Su hijo, Kusay Hussein, debía retirar una",
+   "personajes": [],
+   "entorno": "Cartelas",
+   "accion_principal": "Vínculo familiar",
+   "accion_secundaria": "",
+   "camara": "fija",
+   "luz": "ámbar",
+   "transicion_entrada": "empuje lateral, 0,40 s",
+   "sonidos": [
+    "aire",
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "19d",
+   "secuencia": 19,
+   "inicio_s": 260.4,
+   "fin_exclusivo_s": 263.2,
+   "cuadro_inicial": 15624,
+   "cuadro_final_exclusivo": 15792,
+   "cuadros": 168,
+   "frase": "gigantesca cantidad de dinero del Banco Central.",
+   "personajes": [],
+   "entorno": "Mesa cenital",
+   "accion_principal": "La carpeta se cierra",
+   "accion_secundaria": "",
+   "camara": "acercamiento",
+   "luz": "lámpara",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "papel",
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "20a",
+   "secuencia": 20,
+   "inicio_s": 263.2,
+   "fin_exclusivo_s": 265.75,
+   "cuadro_inicial": 15792,
+   "cuadro_final_exclusivo": 15945,
+   "cuadros": 153,
+   "frase": "Y así fue como los empleados del banco",
+   "personajes": [
+    "hass",
+    "nour"
+   ],
+   "entorno": "Banco Central",
+   "accion_principal": "Lee y cruza una mirada",
+   "accion_secundaria": "",
+   "camara": "acercamiento",
+   "luz": "ámbar, izquierda",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "papel"
+   ]
+  },
+  {
+   "id": "20b",
+   "secuencia": 20,
+   "inicio_s": 265.75,
+   "fin_exclusivo_s": 267.55,
+   "cuadro_inicial": 15945,
+   "cuadro_final_exclusivo": 16053,
+   "cuadros": 108,
+   "frase": "recibieron instrucciones de cargar tres",
+   "personajes": [
+    "yus",
+    "drv",
+    "hass"
+   ],
+   "entorno": "Banco Central",
+   "accion_principal": "Trasladan cajas",
+   "accion_secundaria": "toma de notas",
+   "camara": "travelling",
+   "luz": "ámbar",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "pasos"
+   ]
+  },
+  {
+   "id": "21a",
+   "secuencia": 21,
+   "inicio_s": 267.55,
+   "fin_exclusivo_s": 268.95,
+   "cuadro_inicial": 16053,
+   "cuadro_final_exclusivo": 16137,
+   "cuadros": 84,
+   "frase": "enormes camiones con dinero",
+   "personajes": [
+    "yus",
+    "drv"
+   ],
+   "entorno": "Patio",
+   "accion_principal": "Cargan el camión",
+   "accion_secundaria": "",
+   "camara": "general",
+   "luz": "amanecer",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "pasos",
+    "motor"
+   ]
+  },
+  {
+   "id": "21b",
+   "secuencia": 21,
+   "inicio_s": 268.95,
+   "fin_exclusivo_s": 270.4,
+   "cuadro_inicial": 16137,
+   "cuadro_final_exclusivo": 16224,
+   "cuadros": 87,
+   "frase": "en efectivo.",
+   "personajes": [],
+   "entorno": "Carretera",
+   "accion_principal": "Salen los tres camiones",
+   "accion_secundaria": "polvo",
+   "camara": "seguimiento",
+   "luz": "amanecer",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "motor"
+   ]
+  },
+  {
+   "id": "22a",
+   "secuencia": 22,
+   "inicio_s": 270.4,
+   "fin_exclusivo_s": 274.1,
+   "cuadro_inicial": 16224,
+   "cuadro_final_exclusivo": 16446,
+   "cuadros": 222,
+   "frase": "Entre aquel dinero se encontraban aproximadamente 900 millones de",
+   "personajes": [],
+   "entorno": "Bóveda",
+   "accion_principal": "De un billete a estantes",
+   "accion_secundaria": "",
+   "camara": "retroceso",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aire",
+    "papel",
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "22b",
+   "secuencia": 22,
+   "inicio_s": 274.1,
+   "fin_exclusivo_s": 276.4,
+   "cuadro_inicial": 16446,
+   "cuadro_final_exclusivo": 16584,
+   "cuadros": 138,
+   "frase": "dólares, solamente en billetes de 100",
+   "personajes": [],
+   "entorno": "Bóveda",
+   "accion_principal": "Fajos de cien",
+   "accion_secundaria": "",
+   "camara": "avance",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "22c",
+   "secuencia": 22,
+   "inicio_s": 276.4,
+   "fin_exclusivo_s": 282.6,
+   "cuadro_inicial": 16584,
+   "cuadro_final_exclusivo": 16956,
+   "cuadros": 372,
+   "frase": "En total, el botín alcanzó aproximadamente 1 .000 millones de dólares",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Nave de efectivo",
+   "accion_principal": "US$ 1.000.000.000",
+   "accion_secundaria": "billetes",
+   "camara": "gran retroceso",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "subida",
+    "contador",
+    "golpe grave",
+    "campana"
+   ]
+  },
+  {
+   "id": "22d",
+   "secuencia": 22,
+   "inicio_s": 282.6,
+   "fin_exclusivo_s": 286.2,
+   "cuadro_inicial": 16956,
+   "cuadro_final_exclusivo": 17172,
+   "cuadros": 216,
+   "frase": "Una cifra tan grande que resulta difícil imaginarla",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Nave de efectivo",
+   "accion_principal": "Intenta asimilarlo",
+   "accion_secundaria": "reflejo dorado",
+   "camara": "primer plano",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": []
+  },
+  {
+   "id": "23a",
+   "secuencia": 23,
+   "inicio_s": 286.2,
+   "fin_exclusivo_s": 289.5,
+   "cuadro_inicial": 17172,
+   "cuadro_final_exclusivo": 17370,
+   "cuadros": 198,
+   "frase": "Pero hagamos un pequeño experimento",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Color",
+   "accion_principal": "Presenta el experimento",
+   "accion_secundaria": "tarjeta",
+   "camara": "medio",
+   "luz": "canal",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "aire",
+    "campana"
+   ]
+  },
+  {
+   "id": "23b",
+   "secuencia": 23,
+   "inicio_s": 289.5,
+   "fin_exclusivo_s": 295.6,
+   "cuadro_inicial": 17370,
+   "cuadro_final_exclusivo": 17736,
+   "cuadros": 366,
+   "frase": "Supongamos que recibes todo ese dinero y decides gastar 10 .000 dólares cada día de tu vida",
+   "personajes": [],
+   "entorno": "Color",
+   "accion_principal": "Saldo y gasto diario",
+   "accion_secundaria": "billetes",
+   "camara": "fija",
+   "luz": "canal",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aparición",
+    "contador",
+    "papel"
+   ]
+  },
+  {
+   "id": "23c",
+   "secuencia": 23,
+   "inicio_s": 295.6,
+   "fin_exclusivo_s": 296.95,
+   "cuadro_inicial": 17736,
+   "cuadro_final_exclusivo": 17817,
+   "cuadros": 81,
+   "frase": "Podrías comprar ropa,",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Tienda",
+   "accion_principal": "Ropa",
+   "accion_secundaria": "cambia de color",
+   "camara": "fija",
+   "luz": "canal",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "trinquete",
+    "aparición"
+   ]
+  },
+  {
+   "id": "23d",
+   "secuencia": 23,
+   "inicio_s": 296.95,
+   "fin_exclusivo_s": 298.7,
+   "cuadro_inicial": 17817,
+   "cuadro_final_exclusivo": 17922,
+   "cuadros": 105,
+   "frase": "viajar por el mundo",
+   "personajes": [],
+   "entorno": "Cielo",
+   "accion_principal": "Avión",
+   "accion_secundaria": "nubes",
+   "camara": "seguimiento",
+   "luz": "día",
+   "transicion_entrada": "empuje lateral, 0,40 s",
+   "sonidos": [
+    "motor",
+    "aire"
+   ]
+  },
+  {
+   "id": "23e",
+   "secuencia": 23,
+   "inicio_s": 298.7,
+   "fin_exclusivo_s": 300.4,
+   "cuadro_inicial": 17922,
+   "cuadro_final_exclusivo": 18024,
+   "cuadros": 102,
+   "frase": "hospedarte en hoteles de lujo y",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Playa",
+   "accion_principal": "Hotel y descanso",
+   "accion_secundaria": "oleaje",
+   "camara": "paneo",
+   "luz": "sol",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "ambiente"
+   ]
+  },
+  {
+   "id": "23f",
+   "secuencia": 23,
+   "inicio_s": 300.4,
+   "fin_exclusivo_s": 303.1,
+   "cuadro_inicial": 18024,
+   "cuadro_final_exclusivo": 18186,
+   "cuadros": 162,
+   "frase": "comer en los restaurantes más exclusivos.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Restaurante",
+   "accion_principal": "Se levanta la campana",
+   "accion_secundaria": "cubiertos",
+   "camara": "acercamiento",
+   "luz": "cálida",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "campana",
+    "metal",
+    "clic/reloj"
+   ]
+  },
+  {
+   "id": "23g",
+   "secuencia": 23,
+   "inicio_s": 303.1,
+   "fin_exclusivo_s": 306.75,
+   "cuadro_inicial": 18186,
+   "cuadro_final_exclusivo": 18405,
+   "cuadros": 219,
+   "frase": "¿Sabes cuánto tiempo tardarías en quedarte sin dinero?",
+   "personajes": [
+    "pres",
+    "presmid",
+    "presold"
+   ],
+   "entorno": "Tiempo",
+   "accion_principal": "Envejece",
+   "accion_secundaria": "reloj",
+   "camara": "acercamiento",
+   "luz": "violeta",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "clic/reloj",
+    "aparición"
+   ]
+  },
+  {
+   "id": "23h",
+   "secuencia": 23,
+   "inicio_s": 306.75,
+   "fin_exclusivo_s": 310.35,
+   "cuadro_inicial": 18405,
+   "cuadro_final_exclusivo": 18621,
+   "cuadros": 216,
+   "frase": "Más de 270 años.",
+   "personajes": [],
+   "entorno": "Color",
+   "accion_principal": "≈ 274 años",
+   "accion_secundaria": "confeti",
+   "camara": "fija",
+   "luz": "canal",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "golpe grave",
+    "campana"
+   ]
+  },
+  {
+   "id": "23i",
+   "secuencia": 23,
+   "inicio_s": 310.35,
+   "fin_exclusivo_s": 315.7,
+   "cuadro_inicial": 18621,
+   "cuadro_final_exclusivo": 18942,
+   "cuadros": 321,
+   "frase": "Probablemente tendrías que dejarles esa complicada tarea a varias generaciones de tu familia.",
+   "personajes": [
+    "presold",
+    "dau",
+    "presmid",
+    "kid"
+   ],
+   "entorno": "Terraza",
+   "accion_principal": "El saco pasa de mano en mano",
+   "accion_secundaria": "",
+   "camara": "fija",
+   "luz": "violeta",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aire",
+    "papel"
+   ]
+  },
+  {
+   "id": "23j",
+   "secuencia": 23,
+   "inicio_s": 315.7,
+   "fin_exclusivo_s": 321.8,
+   "cuadro_inicial": 18942,
+   "cuadro_final_exclusivo": 19308,
+   "cuadros": 366,
+   "frase": "Y lo más increíble es que, detrás de semejante operación, se encontraba el propio presidente del país.",
+   "personajes": [],
+   "entorno": "Salón oficial",
+   "accion_principal": "Sillón presidencial vacío",
+   "accion_secundaria": "",
+   "camara": "acercamiento",
+   "luz": "cenital",
+   "transicion_entrada": "fundido, 0,80 s",
+   "sonidos": [
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "23k",
+   "secuencia": 23,
+   "inicio_s": 321.8,
+   "fin_exclusivo_s": 328.6,
+   "cuadro_inicial": 19308,
+   "cuadro_final_exclusivo": 19716,
+   "cuadros": 408,
+   "frase": "Un acontecimiento reconocido por Guinness World Records como el mayor robo bancario cometido por un gobernante.",
+   "personajes": [],
+   "entorno": "Cartel",
+   "accion_principal": "Récord según Guinness",
+   "accion_secundaria": "medalla",
+   "camara": "fija",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aire",
+    "campana"
+   ]
+  },
+  {
+   "id": "24a",
+   "secuencia": 24,
+   "inicio_s": 328.6,
+   "fin_exclusivo_s": 332.7,
+   "cuadro_inicial": 19716,
+   "cuadro_final_exclusivo": 19962,
+   "cuadros": 246,
+   "frase": "Ahora bien, si sumáramos el dinero de estas tres historias,",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Infografía",
+   "accion_principal": "Barras a escala lineal",
+   "accion_secundaria": "mirada",
+   "camara": "fija",
+   "luz": "violeta",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "aire",
+    "contador",
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "24b",
+   "secuencia": 24,
+   "inicio_s": 332.7,
+   "fin_exclusivo_s": 337.55,
+   "cuadro_inicial": 19962,
+   "cuadro_final_exclusivo": 20253,
+   "cuadros": 291,
+   "frase": "estaríamos hablando de más de 1 ,350 millones de dólares.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Bóveda",
+   "accion_principal": "Más de 1.350 millones",
+   "accion_secundaria": "",
+   "camara": "avance",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "contador",
+    "golpe grave",
+    "campana"
+   ]
+  },
+  {
+   "id": "24c",
+   "secuencia": 24,
+   "inicio_s": 337.55,
+   "fin_exclusivo_s": 342.45,
+   "cuadro_inicial": 20253,
+   "cuadro_final_exclusivo": 20547,
+   "cuadros": 294,
+   "frase": "Tres países en el mapa de estas historias, bueno, en realidad solamente dos,",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Mapamundi",
+   "accion_principal": "Broma de la tercera bandera",
+   "accion_secundaria": "banderas",
+   "camara": "fija",
+   "luz": "canal",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aparición",
+    "aire"
+   ]
+  },
+  {
+   "id": "24d",
+   "secuencia": 24,
+   "inicio_s": 342.45,
+   "fin_exclusivo_s": 345.7,
+   "cuadro_inicial": 20547,
+   "cuadro_final_exclusivo": 20742,
+   "cuadros": 195,
+   "frase": "tres robos completamente diferentes.",
+   "personajes": [],
+   "entorno": "Color",
+   "accion_principal": "3 robos, 2 países",
+   "accion_secundaria": "",
+   "camara": "fija",
+   "luz": "canal",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "golpe grave"
+   ]
+  },
+  {
+   "id": "24e",
+   "secuencia": 24,
+   "inicio_s": 345.7,
+   "fin_exclusivo_s": 351.9,
+   "cuadro_inicial": 20742,
+   "cuadro_final_exclusivo": 21114,
+   "cuadros": 372,
+   "frase": "Y una cantidad de dinero que la mayoría de nosotros jamás llegará a ver en toda su vida.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Nave de efectivo",
+   "accion_principal": "Sentado, pensativo",
+   "accion_secundaria": "billetes",
+   "camara": "retroceso",
+   "luz": "oro",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "ambiente"
+   ]
+  },
+  {
+   "id": "25a",
+   "secuencia": 25,
+   "inicio_s": 351.9,
+   "fin_exclusivo_s": 353.8,
+   "cuadro_inicial": 21114,
+   "cuadro_final_exclusivo": 21228,
+   "cuadros": 114,
+   "frase": "Pero ahora quiero preguntarte algo.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Terraza",
+   "accion_principal": "Gira hacia cámara",
+   "accion_secundaria": "guirnaldas",
+   "camara": "acercamiento",
+   "luz": "violeta",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "ambiente",
+    "aire"
+   ]
+  },
+  {
+   "id": "25b",
+   "secuencia": 25,
+   "inicio_s": 353.8,
+   "fin_exclusivo_s": 360.4,
+   "cuadro_inicial": 21228,
+   "cuadro_final_exclusivo": 21624,
+   "cuadros": 396,
+   "frase": "Si mañana despertaras y tuvieras mil millones de dólares completamente legales en tu cuenta bancaria,",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Dormitorio",
+   "accion_principal": "Despierta y ve el saldo",
+   "accion_secundaria": "",
+   "camara": "avance",
+   "luz": "mañana",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "crujido",
+    "campana"
+   ]
+  },
+  {
+   "id": "25c",
+   "secuencia": 25,
+   "inicio_s": 360.4,
+   "fin_exclusivo_s": 363.95,
+   "cuadro_inicial": 21624,
+   "cuadro_final_exclusivo": 21837,
+   "cuadros": 213,
+   "frase": "¿qué sería lo primero que comprarías?",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Terraza",
+   "accion_principal": "Casa, auto, avión, negocio y computadora",
+   "accion_secundaria": "",
+   "camara": "avance",
+   "luz": "violeta",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "aparición"
+   ]
+  },
+  {
+   "id": "25d",
+   "secuencia": 25,
+   "inicio_s": 363.95,
+   "fin_exclusivo_s": 365.7,
+   "cuadro_inicial": 21837,
+   "cuadro_final_exclusivo": 21942,
+   "cuadros": 105,
+   "frase": "Te leo en los comentarios.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Terraza",
+   "accion_principal": "Señala los comentarios",
+   "accion_secundaria": "",
+   "camara": "medio",
+   "luz": "violeta",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "clic/reloj"
+   ]
+  },
+  {
+   "id": "25e",
+   "secuencia": 25,
+   "inicio_s": 365.7,
+   "fin_exclusivo_s": 369.4,
+   "cuadro_inicial": 21942,
+   "cuadro_final_exclusivo": 22164,
+   "cuadros": 222,
+   "frase": "Y si te gustan las historias reales que parecen sacadas de una película,",
+   "personajes": [],
+   "entorno": "Proyector",
+   "accion_principal": "Los casos en cinta",
+   "accion_secundaria": "",
+   "camara": "fija",
+   "luz": "proyector",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "trinquete"
+   ]
+  },
+  {
+   "id": "25f",
+   "secuencia": 25,
+   "inicio_s": 369.4,
+   "fin_exclusivo_s": 375,
+   "cuadro_inicial": 22164,
+   "cuadro_final_exclusivo": 22500,
+   "cuadros": 336,
+   "frase": "suscríbete, porque todavía quedan muchas cosas increíbles por descubrir.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Terraza",
+   "accion_principal": "Suscripción",
+   "accion_secundaria": "tarjetas",
+   "camara": "medio",
+   "luz": "violeta",
+   "transicion_entrada": "corte",
+   "sonidos": [
+    "clic/reloj",
+    "campana"
+   ]
+  },
+  {
+   "id": "25g",
+   "secuencia": 25,
+   "inicio_s": 375,
+   "fin_exclusivo_s": 380.95,
+   "cuadro_inicial": 22500,
+   "cuadro_final_exclusivo": 22857,
+   "cuadros": 357,
+   "frase": "Esto fue Todo en 2D, el mundo explicado en dos dimensiones.",
+   "personajes": [
+    "pres"
+   ],
+   "entorno": "Terraza",
+   "accion_principal": "Cierre con la marca",
+   "accion_secundaria": "saludo",
+   "camara": "avance suave",
+   "luz": "violeta",
+   "transicion_entrada": "iris con aro dorado, 0,55 s",
+   "sonidos": [
+    "aire",
+    "campana"
+   ]
+  }
+ ]
+}

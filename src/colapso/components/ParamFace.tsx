@@ -51,7 +51,10 @@ export const faceAt = (t: number, keys: [number, string | FaceParams, Partial<Fa
   return get(keys[keys.length - 1]);
 };
 
-export const ParamFace: React.FC<{f: FaceParams; gx: number; gy: number; closed: number; talk: number; t: number}> = ({f, gx, gy, closed, talk, t}) => {
+/** Optional eye close-up detail (iris, pupil, lashes, reflections). Without it the eyes stay plain ink ovals. */
+export type EyeDetail = {iris: string; iris2: string; lashes?: number; dilate?: number; lightX?: number; reflect?: (side: number) => React.ReactNode};
+
+export const ParamFace: React.FC<{f: FaceParams; gx: number; gy: number; closed: number; talk: number; t: number; eye?: EyeDetail; uid?: string}> = ({f, gx, gy, closed, talk, t, eye, uid = 'pf'}) => {
   const ex = 42;
   const ey = -4;
   const lid = Math.min(1, Math.max(closed, f.lid * (1 - f.happy)));
@@ -70,7 +73,46 @@ export const ParamFace: React.FC<{f: FaceParams; gx: number; gy: number; closed:
     return (
       <g key={s}>
         <ellipse cx={px} cy={py + ry * lid * 0.5} rx={rx} ry={h} fill={INK} />
-        {lid < 0.6 && <circle cx={px + 4} cy={py - 5 + ry * lid * 0.5} r={3.4 + f.wide} fill="#fff" />}
+        {eye && lid < 0.8 && (() => {
+          const cy = py + ry * lid * 0.5;
+          const pr = rx * (0.4 + 0.12 * (eye.dilate ?? 0));
+          return (
+            <g>
+              <defs>
+                <radialGradient id={`${uid}-ir${s}`} cx="0.5" cy="0.62" r="0.6">
+                  <stop offset="0" stopColor={eye.iris2} />
+                  <stop offset="0.62" stopColor={eye.iris} />
+                  <stop offset="1" stopColor={INK} />
+                </radialGradient>
+                <clipPath id={`${uid}-ec${s}`}>
+                  <ellipse cx={px} cy={cy} rx={rx - 1.4} ry={Math.max(0.5, h - 1.4)} />
+                </clipPath>
+              </defs>
+              <g clipPath={`url(#${uid}-ec${s})`}>
+                <ellipse cx={px} cy={py + 0.5} rx={rx - 1.4} ry={ry - 1.4} fill={`url(#${uid}-ir${s})`} />
+                {Array.from({length: 22}).map((_, i) => {
+                  const a = (i / 22) * Math.PI * 2 + 0.13;
+                  const r1 = 0.82 + 0.1 * Math.sin(i * 2.7);
+                  return <path key={i} d={`M ${px + Math.cos(a) * pr * 1.12} ${py + Math.sin(a) * pr * 1.25} L ${px + Math.cos(a) * rx * r1 * 0.88} ${py + Math.sin(a) * ry * r1 * 0.88}`} stroke={i % 3 ? eye.iris2 : INK} strokeWidth={0.42} opacity={i % 3 ? 0.55 : 0.35} />;
+                })}
+                <ellipse cx={px} cy={py} rx={pr} ry={pr * 1.16} fill="#07060C" />
+                <g transform={`translate(${px} ${py})`}>{eye.reflect?.(s)}</g>
+                <ellipse cx={px} cy={py - ry * 1.02} rx={rx * 1.1} ry={ry * 0.62} fill={INK} opacity={0.45} />
+              </g>
+            </g>
+          );
+        })()}
+        {eye?.lashes && (
+          <g stroke={INK} strokeLinecap="round" fill="none" opacity={eye.lashes}>
+            <path d={`M ${px - rx - 1.5} ${py - ry * 0.35 + 2 * ry * lid * 0.8} Q ${px} ${py - ry - 4.5 + 2 * ry * lid} ${px + rx + 1.5} ${py - ry * 0.35 + 2 * ry * lid * 0.8}`} strokeWidth={3.6} />
+            {[0, 1, 2].map((i) => {
+              const bx = px + s * (rx * (0.55 + 0.25 * i));
+              const by = py - ry * (0.86 - 0.24 * i) + 2 * ry * lid * 0.85 - 1;
+              return <path key={i} d={`M ${bx} ${by} q ${s * 2.4} ${-1.4} ${s * (4.4 + i * 0.7)} ${-4.6 + i * 1.3}`} strokeWidth={2.4} />;
+            })}
+          </g>
+        )}
+        {lid < 0.6 && <circle cx={px + (eye?.lightX !== undefined ? eye.lightX * 4.2 : 4)} cy={py - 5 + ry * lid * 0.5} r={(3.4 + f.wide) * (eye ? 0.82 : 1)} fill="#fff" />}
         {f.wet > 0.2 && lid < 0.7 && <circle cx={px - 4} cy={py + 5} r={2 + f.wet * 1.6} fill="#fff" opacity={f.wet} />}
         {/* upper lid line when drooping */}
         {lid > 0.12 && <path d={`M ${px - rx - 3} ${py - ry + 2 * ry * lid} Q ${px} ${py - ry + 2 * ry * lid - 4} ${px + rx + 3} ${py - ry + 2 * ry * lid}`} stroke={INK} strokeWidth={5} strokeLinecap="round" fill="none" />}

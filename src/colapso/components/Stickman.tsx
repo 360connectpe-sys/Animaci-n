@@ -1,6 +1,6 @@
 import React from 'react';
-import {FaceParams, ParamFace} from './ParamFace';
-export type {FaceParams};
+import {EyeDetail, FaceParams, ParamFace} from './ParamFace';
+export type {FaceParams, EyeDetail};
 
 /**
  * «Colapso» stickman: big round pale head (near-white skin with soft side shading), thick uniform
@@ -29,6 +29,8 @@ export type Pose = {
   headX?: number;
   handL?: Hand;
   handR?: Hand;
+  footL?: Hand; // explicit foot positions (planted steps)
+  footR?: Hand;
 };
 
 export type Look = {skin: string; skinShade: string; top: string; topShade: string; trim: string; hair: string; long?: boolean; beanie?: string; hairStyle?: 'bob' | 'bun' | 'curly' | 'cap' | 'pony'; accent?: string; legs?: string; shoes?: string};
@@ -298,9 +300,12 @@ export type StickProps = {
   tears?: number; // 0..1 tears welling and rolling down
   face?: FaceParams; // continuous, interpolable face (overrides `expression` when given)
   jacket?: {k: number; color: string; shade: string}; // open jacket over the top (k 0..1 slides it on)
+  turn?: number; // -1..1 three-quarter view: features, fringe and clothes slide towards that side
+  eye?: EyeDetail; // iris, lashes and reflections (parametric face only)
+  wind?: number; // extra hair sway
 };
 
-export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, expression = 'neutral', gaze = {x: 0, y: 0}, pose = {}, talk = 0, closeEyes = 0, rim = 0, rimColor = '#FFB45E', lightSide = 1, shadow = true, wet = 0, outfit = 'hoodie', polo = 0, vapor = 0, overHead, back = false, blush = 1, tears = 0, face, jacket}) => {
+export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, expression = 'neutral', gaze = {x: 0, y: 0}, pose = {}, talk = 0, closeEyes = 0, rim = 0, rimColor = '#FFB45E', lightSide = 1, shadow = true, wet = 0, outfit = 'hoodie', polo = 0, vapor = 0, overHead, back = false, blush = 1, tears = 0, face, jacket, turn = 0, eye, wind = 0}) => {
   const breath = Math.sin(t * 1.6 + seed);
   const p = pose;
   const seat = p.seat ?? 0;
@@ -310,14 +315,21 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
   const tilt = (p.tilt ?? 0) + Math.sin(t * 0.7 + seed) * 1.4 + gaze.x * 2.5;
   const headY = sy - HEAD_R + 6;
   const closed = Math.min(1, blink(t, seed) + closeEyes);
-  const sway = Math.sin(t * 1.3 + seed) * 4;
+  const sway = Math.sin(t * 1.3 + seed) * 4 + wind * (14 + 9 * Math.sin(t * 2.3 + seed) + 5 * Math.sin(t * 4.1));
+  const at = Math.abs(turn);
   const lean = p.lean ?? 0;
-  const uid = `st${seed}`;
+  const uid = `st${seed}${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const legs = [-1, 1].map((side) => {
     const lift = side < 0 ? p.liftL ?? 0 : p.liftR ?? 0;
     const H = {x: side * 34, y: hy};
     const Fs = {x: side * 40 + side * 4 * lift, y: -42 * lift};
-    const Ks = {x: (H.x + Fs.x) / 2 + side * (4 + 8 * lift), y: (H.y + Fs.y) / 2 - 12 * lift};
+    const foot = side < 0 ? p.footL : p.footR;
+    if (foot) {
+      Fs.x = foot.x;
+      Fs.y = foot.y;
+      H.x *= 1 - 0.45 * at;
+    }
+    const Ks = {x: (H.x + Fs.x) / 2 + side * (4 + 8 * lift) * (foot ? 1 - at : 1) + (foot ? turn * (7 - foot.y * 0.55) : 0), y: (H.y + Fs.y) / 2 - 12 * lift + (foot ? foot.y * 0.3 : 0)};
     const Kd = {x: side * 54, y: hy + 24};
     const Fd = {x: side * 44, y: 0};
     const F = {x: Fs.x + (Fd.x - Fs.x) * seat, y: Fs.y + (Fd.y - Fs.y) * seat};
@@ -340,7 +352,7 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
     );
   });
   const arm = (side: -1 | 1) => {
-    const S = {x: side * 74, y: sy + 18};
+    const S = {x: side * 74 * (1 - 0.3 * at), y: sy + 18};
     const {E, H} = ik(S, side < 0 ? hands.handL : hands.handR, side);
     return (
       <g key={side}>
@@ -397,19 +409,28 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
               ))}
             </g>
           )}
+          {jacket && jacket.k > 0 && back && (
+            <g>
+              <path d={`M -98 ${sy + 12} Q -102 ${sy - 10} -64 ${sy - 12} L 64 ${sy - 12} Q 102 ${sy - 10} 98 ${sy + 12} L 96 ${hy + 14} L -96 ${hy + 14} Z`} fill={jacket.color} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d={`M ${lightSide > 0 ? -92 : 56} ${sy + 12} L ${lightSide > 0 ? -56 : 92} ${sy + 12} L ${lightSide > 0 ? -58 : 90} ${hy + 9} L ${lightSide > 0 ? -90 : 58} ${hy + 9} Z`} fill={jacket.shade} opacity={0.6} />
+              <path d={`M 0 ${sy + 40} L 0 ${hy + 10} M -78 ${sy + 62} Q 0 ${sy + 84} 78 ${sy + 62}`} stroke={jacket.shade} strokeWidth={5} fill="none" />
+              <path d={`M -62 ${sy - 12} Q 0 ${sy + 34} 62 ${sy - 12} L 54 ${sy + 18} Q 0 ${sy + 52} -54 ${sy + 18} Z`} fill={jacket.shade} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+              <rect x={lightSide > 0 ? 72 : -92} y={sy + 14} width={20} height={hy - sy - 8} fill={rimColor} opacity={0.35 * Math.min(1.6, rim)} />
+            </g>
+          )}
           {jacket && jacket.k > 0 && !back && (
             <g opacity={Math.min(1, jacket.k * 1.6)} transform={`translate(0 ${(1 - jacket.k) * -70})`}>
               {[-1, 1].map((sd) => (
                 <g key={sd}>
-                  <path d={`M ${sd * 98} ${sy + 10} Q ${sd * 104} ${sy - 10} ${sd * 70} ${sy - 12} L ${sd * 30} ${sy + 30} L ${sd * (26 + 10 * (1 - jacket.k))} ${hy + 14} L ${sd * 96} ${hy + 14} Z`} fill={jacket.color} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-                  <path d={`M ${sd * 70} ${sy - 12} L ${sd * 30} ${sy + 30} L ${sd * 52} ${sy + 70} L ${sd * 88} ${sy + 4} Z`} fill={jacket.shade} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+                  <path d={`M ${sd * 98} ${sy + 10} Q ${sd * 104} ${sy - 10} ${sd * 70} ${sy - 12} L ${sd * 30 + turn * 20} ${sy + 30} L ${sd * (26 + 10 * (1 - jacket.k)) + turn * 22} ${hy + 14} L ${sd * 96} ${hy + 14} Z`} fill={jacket.color} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+                  <path d={`M ${sd * 70} ${sy - 12} L ${sd * 30 + turn * 20} ${sy + 30} L ${sd * 52 + turn * 16} ${sy + 70} L ${sd * 88} ${sy + 4} Z`} fill={jacket.shade} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
                   <rect x={sd > 0 ? 52 : -82} y={hy - 70} width={30} height={8} rx={4} fill={jacket.shade} />
                 </g>
               ))}
             </g>
           )}
-          {outfit === 'tee' && <path d={`M -40 ${sy - 2} L 0 ${sy + 42} L 40 ${sy - 2}`} fill="none" stroke={INK} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />}
-          {outfit === 'sweater' && <path d={`M -50 ${sy + 2} Q 0 ${sy + 34} 50 ${sy + 2}`} fill="none" stroke={look.trim} strokeWidth={10} strokeLinecap="round" />}
+          {outfit === 'tee' && <path d={`M ${-40 + turn * 14} ${sy - 2} L ${turn * 18} ${sy + 42} L ${40 + turn * 14} ${sy - 2}`} fill="none" stroke={INK} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />}
+          {outfit === 'sweater' && <path d={`M ${-50 + turn * 12} ${sy + 2} Q ${turn * 14} ${sy + 34} ${50 + turn * 12} ${sy + 2}`} fill="none" stroke={look.trim} strokeWidth={10} strokeLinecap="round" />}
           {wet > 0 && [0, 1, 2].map((i) => {
             const k = (t * 0.6 + i * 0.37 + seed * 0.1) % 1;
             return <ellipse key={i} cx={-50 + i * 50} cy={sy + 40 + k * 160} rx={4} ry={6} fill="#CFE3FF" opacity={0.7 * wet * Math.sin(k * Math.PI)} />;
@@ -432,10 +453,25 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
               <circle cx={lightSide * 95} cy={0} r={HEAD_R} fill={rimColor} opacity={0.25 * rim} />
             </g>
           )}
+          {at > 0.02 && !back && (
+            <g clipPath={`url(#${uid}-head)`}>
+              <ellipse cx={-Math.sign(turn) * 132} cy={-14} rx={62 * at} ry={118} fill={look.beanie ? '#1E2134' : look.hair} stroke={INK} strokeWidth={6} />
+            </g>
+          )}
           <circle r={HEAD_R} fill="none" stroke={INK} strokeWidth={LW} />
+          <g transform={`translate(${turn * 7} 0)`}>
           {look.hairStyle === 'bob' ? <BobFront color={look.hair} accent={look.accent} /> : look.hairStyle === 'curly' ? <Curly color={look.hair} /> : look.hairStyle === 'bun' ? <Bun color={look.hair} /> : look.hairStyle === 'cap' ? <Cap color={look.accent ?? '#C8323C'} back={back} /> : look.beanie ? <Beanie color={look.beanie} back={back} /> : look.long ? <GirlHairFront color={look.hair} sway={sway} /> : back ? null : <BoyHair color={look.hair} wet={wet} />}
+          {eye && !back && !look.hairStyle && !look.beanie && (
+            <g stroke="#fff" fill="none" strokeLinecap="round">
+              <path d="M -96 -72 Q -60 -112 -8 -118" strokeWidth={5} opacity={0.16} />
+              <path d="M -78 -78 Q -46 -100 -14 -102" strokeWidth={3} opacity={0.14} />
+              <path d="M 28 -118 Q 78 -106 102 -58" strokeWidth={4} opacity={0.14} />
+              <path d="M 40 -98 Q 70 -88 88 -56" strokeWidth={3} opacity={0.12} />
+            </g>
+          )}
+          </g>
           {polo > 0 && <DrapedPolo k={polo} />}
-          {!back && (face ? <ParamFace f={face} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} t={t} /> : <Face expr={expression} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} blushK={blush} tears={tears} t={t} />)}
+          {!back && (face ? <g transform={`translate(${turn * 36} 0) scale(${1 - 0.13 * at} 1)`}><ParamFace f={face} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} t={t} eye={eye} uid={uid} /></g> : <Face expr={expression} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} blushK={blush} tears={tears} t={t} />)}
           {vapor > 0 &&
             [0, 1, 2].map((i) => {
               const k = (t * 0.8 + i / 3) % 1;

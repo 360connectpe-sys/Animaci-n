@@ -33,7 +33,7 @@ export type Pose = {
   footR?: Hand;
 };
 
-export type Look = {skin: string; skinShade: string; top: string; topShade: string; trim: string; hair: string; long?: boolean; beanie?: string; hairStyle?: 'bob' | 'bun' | 'curly' | 'cap' | 'pony'; accent?: string; legs?: string; shoes?: string};
+export type Look = {skin: string; skinShade: string; top: string; topShade: string; trim: string; hair: string; long?: boolean; beanie?: string; hairStyle?: 'bob' | 'bun' | 'curly' | 'cap' | 'pony' | 'fade'; chain?: string; watch?: string; bracelet?: string; streak?: string; accent?: string; legs?: string; shoes?: string};
 export const SKIN = '#FFF8EF';
 export const SKIN_SHADE = '#E9DCCB';
 export const LOOK_BOY_POLO: Look = {skin: SKIN, skinShade: SKIN_SHADE, top: '#2E3340', topShade: '#1F232D', trim: '#E9ECF2', hair: '#1D1E27'};
@@ -224,6 +224,16 @@ const Curly: React.FC<{color: string}> = ({color}) => (
     ))}
   </g>
 );
+/** Modern fade: textured top, short graded sides. */
+const Fade: React.FC<{color: string}> = ({color}) => (
+  <g>
+    <path d="M -127 8 Q -136 -70 -92 -104 L -80 -62 Q -106 -40 -108 14 Q -118 20 -127 8 Z" fill={color} opacity={0.55} />
+    <path d="M 127 8 Q 136 -70 92 -104 L 80 -62 Q 106 -40 108 14 Q 118 20 127 8 Z" fill={color} opacity={0.55} />
+    <path d="M -122 -34 Q -114 -72 -92 -92 M 122 -34 Q 114 -72 92 -92" stroke={color} strokeWidth={16} opacity={0.55} fill="none" />
+    <path d="M -106 -62 Q -122 -128 -66 -146 Q -40 -176 6 -160 Q 48 -178 78 -146 Q 124 -128 106 -60 Q 92 -84 70 -78 Q 52 -96 28 -80 Q 4 -98 -18 -80 Q -44 -96 -62 -78 Q -88 -86 -106 -62 Z" fill={color} stroke={INK} strokeWidth={LW} strokeLinejoin="round" />
+    <path d="M -70 -128 Q -48 -146 -22 -138 M -14 -120 Q 14 -146 40 -136 M 44 -118 Q 66 -132 84 -118 M -84 -100 Q -62 -116 -42 -108 M 2 -102 Q 24 -114 42 -104" stroke="#fff" strokeWidth={5} opacity={0.2} fill="none" strokeLinecap="round" />
+  </g>
+);
 const Bun: React.FC<{color: string}> = ({color}) => (
   <g>
     <circle cx={0} cy={-150} r={46} fill={color} stroke={INK} strokeWidth={LW} />
@@ -358,6 +368,13 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
       <g key={side}>
         <path d={`M ${S.x} ${S.y} Q ${E.x + (E.x - (S.x + H.x) / 2) * 0.4} ${E.y + (E.y - (S.y + H.y) / 2) * 0.4} ${H.x} ${H.y}`} stroke={INK} strokeWidth={12} fill="none" strokeLinecap="round" />
         <circle cx={H.x} cy={H.y} r={11} fill={INK} />
+        {(side > 0 ? look.watch : look.bracelet) && (() => {
+          const d = Math.hypot(E.x - H.x, E.y - H.y) || 1;
+          const wx = H.x + ((E.x - H.x) / d) * 24;
+          const wy = H.y + ((E.y - H.y) / d) * 24;
+          const c = (side > 0 ? look.watch : look.bracelet) as string;
+          return side > 0 ? <g><circle cx={wx} cy={wy} r={13} fill={c} stroke={INK} strokeWidth={4} /><circle cx={wx} cy={wy} r={7} fill="#FFF8E6" /></g> : <circle cx={wx} cy={wy} r={9} fill="none" stroke={c} strokeWidth={6} />;
+        })()}
       </g>
     );
   };
@@ -436,6 +453,13 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
             return <ellipse key={i} cx={-50 + i * 50} cy={sy + 40 + k * 160} rx={4} ry={6} fill="#CFE3FF" opacity={0.7 * wet * Math.sin(k * Math.PI)} />;
           })}
         </g>
+        {look.chain && !back && (
+          <g fill="none" strokeLinecap="round">
+            <path d={`M ${-46 + turn * 12} ${sy + 4} Q ${turn * 16} ${sy + 92} ${46 + turn * 12} ${sy + 4}`} stroke={INK} strokeWidth={11} />
+            <path d={`M ${-46 + turn * 12} ${sy + 4} Q ${turn * 16} ${sy + 92} ${46 + turn * 12} ${sy + 4}`} stroke={look.chain} strokeWidth={6} strokeDasharray="7 5" />
+            <circle cx={turn * 15 + Math.sin(t * 2) * 1.5} cy={sy + 56} r={9} fill={look.chain} stroke={INK} strokeWidth={4} />
+          </g>
+        )}
         {!back && arm(-1)}
         {!back && arm(1)}
         {/* head */}
@@ -460,7 +484,7 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
           )}
           <circle r={HEAD_R} fill="none" stroke={INK} strokeWidth={LW} />
           <g transform={`translate(${turn * 7} 0)`}>
-          {look.hairStyle === 'bob' ? <BobFront color={look.hair} accent={look.accent} /> : look.hairStyle === 'curly' ? <Curly color={look.hair} /> : look.hairStyle === 'bun' ? <Bun color={look.hair} /> : look.hairStyle === 'cap' ? <Cap color={look.accent ?? '#C8323C'} back={back} /> : look.beanie ? <Beanie color={look.beanie} back={back} /> : look.long ? <GirlHairFront color={look.hair} sway={sway} /> : back ? null : <BoyHair color={look.hair} wet={wet} />}
+          {look.hairStyle === 'bob' ? <BobFront color={look.hair} accent={look.accent} /> : look.hairStyle === 'curly' ? <Curly color={look.hair} /> : look.hairStyle === 'bun' ? <Bun color={look.hair} /> : look.hairStyle === 'fade' ? (back ? <g><ellipse cx={0} cy={-96} rx={110} ry={56} fill={look.hair} stroke={INK} strokeWidth={LW} /></g> : <Fade color={look.hair} />) : look.hairStyle === 'cap' ? <Cap color={look.accent ?? '#C8323C'} back={back} /> : look.beanie ? <Beanie color={look.beanie} back={back} /> : look.long ? <GirlHairFront color={look.hair} sway={sway} /> : back ? null : <BoyHair color={look.hair} wet={wet} />}
           {eye && !back && !look.hairStyle && !look.beanie && (
             <g stroke="#fff" fill="none" strokeLinecap="round">
               <path d="M -96 -72 Q -60 -112 -8 -118" strokeWidth={5} opacity={0.16} />

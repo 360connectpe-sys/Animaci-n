@@ -109,7 +109,7 @@ export const S01: React.FC<{t: number}> = ({t}) => {
     <Stage cam={cam} focus={hz} ap={shot === 0 ? 10 : 12} light={light}>
       <AveNight t={t} clear={shot === 0 ? 250 : 300} treeFrom={hz + 250} actors={[[hz, hero]]} skip={shot === 0 ? [] : [0, 1, 2, 3, 4]} />
       {/* somebody crosses right in front of the lens and wipes to the shop window */}
-      {t > 7.55 && <At x={lerp(-1000, 900, (t - 7.55) / 0.8)} y={140} z={cam.z + 330} tint={false} sharp pad={900}><rect x={-240} y={-1100} width={480} height={1300} rx={200} fill="#0D0B20" style={{filter: 'blur(9px)'}} /></At>}
+      {t > 7.55 && <At x={lerp(-1000, 900, (t - 7.55) / 0.8)} y={140} z={cam.z + 330} tint={false} sharp pad={900}><defs><linearGradient id="passer" x1="0" x2="1"><stop offset="0" stopColor="#3A2F86" /><stop offset="0.45" stopColor="#6651B8" /><stop offset="0.8" stopColor="#A04FA8" /><stop offset="1" stopColor="#FF9CCB" /></linearGradient></defs><rect x={-240} y={-1100} width={480} height={1300} rx={200} fill="url(#passer)" style={{filter: 'blur(9px)'}} /></At>}
     </Stage>
   );
 };

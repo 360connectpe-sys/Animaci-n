@@ -17,9 +17,9 @@
     "en2d:studio": "remotion studio src/en2d/index.ts",
     "en2d:test": "remotion render src/en2d/index.ts EP01 out/en2d-prueba.mp4 --frames=0-1259 --muted --color-space bt709 --pixel-format yuv420p",
     "en2d:bundle": "remotion bundle src/en2d/index.ts --out-dir out/en2d-bundle",
-    "en2d:render": "tools/en2d/render.sh out/en2d-bundle out/en2d-seg",
+    "en2d:render": "bash tools/en2d/render.sh out/en2d-bundle out/en2d-seg",
     "en2d:audio": "mkdir -p out/en2d-audio && python3 src/en2d/soundtrack/mix.py out/en2d-audio",
-    "en2d:master": "tools/en2d/master.sh out/en2d-seg out/en2d-audio/mezcla.wav out"
+    "en2d:master": "bash tools/en2d/master.sh out/en2d-seg out/en2d-audio/mezcla.wav out"
   },
   "repository": {
     "type": "git",

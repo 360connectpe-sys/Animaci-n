@@ -1,4 +1,4 @@
 import {registerRoot} from 'remotion';
-import {BaileRoot} from './Root';
+import {RootBaile} from './Root';
 
-registerRoot(BaileRoot);
+registerRoot(RootBaile);

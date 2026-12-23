@@ -18,7 +18,8 @@ lev = np.array([np.sqrt((a[max(0, i * hop - 1200):i * hop + 1200] ** 2).mean()) 
 raw = np.log1p(F[:, (fr > 30) & (fr < 160)] * 4).sum(1) + .5 * np.log1p(F[:, (fr > 1500) & (fr < 6000)]).sum(1) / 10
 on = np.maximum(0, np.diff(raw, prepend=raw[0])); on /= np.percentile(on, 99)
 best = (0, 0, 0)
-for bpm in np.arange(80, 125, .1):
+lo, hi = (float(x) for x in sys.argv[4:6]) if len(sys.argv) > 5 else (80, 125)
+for bpm in np.arange(lo, hi, .1):
     T = 60 / bpm * FPS
     for ph in np.arange(0, T, 1):
         idx = np.round(np.arange(ph, n - 2, T)).astype(int); s = np.maximum(np.maximum(on[idx], on[np.maximum(idx - 1, 0)]), on[idx + 1]).mean()

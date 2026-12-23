@@ -79,7 +79,7 @@ export const Lugares: React.FC<{t: number}> = ({t}) => {
           </AbsoluteFill>
         );
       })}
-      <Flat cam={C(0, -440, 1.12)} bg="transparent" light={SETS[Math.min(3, Math.floor((t - t0) / step))][1]}>
+      <Flat cam={C(0, -440, 1.12)} bg="transparent" light={SETS[Math.max(0, Math.min(3, Math.floor((t - t0) / step)))][1]}>
         <Fig who="he" x={-170} y={40} s={1.08} t={t} rose="L" roseRot={150} turn={0.62} gaze={{x: 0.8, y: 0}} pose={{...walkSide(x, 1), handL: {x: -92, y: -272}, handR: {x: 100 + 60 * Math.abs(Math.sin(((t - t0) / step) * Math.PI)), y: -290 - 110 * Math.abs(Math.sin(((t - t0) / step) * Math.PI))}}} face={faceAt(t, [0, 1, 2, 3].flatMap((i) => [[t0 + i * step + 0.05, 'hope', {smile: 0.35 - i * 0.06}], [t0 + (i + 0.95) * step, 'wistful', {smile: -0.05 * i, lid: 0.3}]] as [number, string, object][]))} />
       </Flat>
       <Petals t={t} n={14} o={0.8} wind={-420} />
@@ -194,7 +194,7 @@ export const Golpe: React.FC<{t: number}> = ({t}) => {
     return (
       <AbsoluteFill>
         <Raise t={t} w={0} mem={false} a={0} look={sm(t, 30.0, 30.7)} down={sm(t, 30.35, 31)} cam={C(12, -806, 1.3)} />
-        <AbsoluteFill style={{clipPath: `polygon(0 0, 100% 0, 100% ${lerp(1920, 880, k)}px, 0 ${lerp(1920, 980, k)}px)`}}><AbsoluteFill style={{transform: 'translateY(-420px)'}}><Raise t={t} w={1} mem a={a} cam={C(12, -452, 1.3)} /></AbsoluteFill></AbsoluteFill>
+        <AbsoluteFill style={{clipPath: `polygon(0 0, 100% 0, 100% ${lerp(1920, 880, k)}px, 0 ${lerp(1920, 980, k)}px)`}}><AbsoluteFill style={{transform: `translateY(${-420 * k}px)`}}><Raise t={t} w={1} mem a={a} cam={C(12, -452, 1.3)} /></AbsoluteFill></AbsoluteFill>
         <svg width={1080} height={1920} style={{position: 'absolute'}}><path d={`M -10 ${lerp(1920, 980, k)} L 1090 ${lerp(1920, 880, k)}`} stroke={PAL.gold} strokeWidth={8} /></svg>
       </AbsoluteFill>
     );

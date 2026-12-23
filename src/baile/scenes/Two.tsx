@@ -55,7 +55,7 @@ export const Calle: React.FC<{t: number}> = ({t}) => {
           <Conga x={150} y={1380} s={0.95} t={t} c={P.red} /><Conga x={940} y={1390} s={0.86} t={t + 0.166} c={P.blue} /><Trumpet x={190} y={760 + 14 * Math.sin(t * 3)} s={0.66} t={t} r={-24} /><g transform="translate(1080 0) scale(-1 1)"><Trumpet x={180} y={820 + 14 * Math.sin(t * 3 + 1)} s={0.6} t={t} r={-18} /></g>
           <Word text="BAILAR" y={y + size * 0.75 + 4} size={size} fill={P.ivory} stroke={INK} sw={16} each={(i, l) => { const p = feet.reduce((a, f) => a + Math.max(0, 1 - Math.abs(f - (540 + l.x)) / (l.w * 0.8)), 0) * knock(t); const q = pop(t, t0 + 0.12 + i * 0.05, 0.42); return {y: 36 * p + 760 * (1 - q), sy: 1 - 0.1 * p, r: (i % 2 ? 2 : -2) * p, fill: p > 0.4 ? P.yellow : [P.ivory, '#FFE9C8'][i % 2]}; }} />
           <Couple t={t} x={x} y={y} s={1.16} turns={[[S(66), S(67.6)], [S(69.6), S(71.2)]]} rim={1.6} rimColor={P.yellow} dir={1} shadow={0.35} talk />
-          <Burst x={540} y={840} a={(t - t0) * 0.9} n={34} c={[P.red, P.yellow, P.ivory, P.green, P.orange]} pow={1.1} s={2} />
+          <Burst x={540} y={840} a={(t - t0) * 0.9} n={30} c={[P.red, P.yellow, P.ivory, P.green, P.orange]} pow={1.5} s={1.7} seed={5} />
         </g>
       </Sc>
     </AbsoluteFill>
@@ -131,7 +131,7 @@ export const Ventanas: React.FC<{t: number}> = ({t}) => {
       <Sc><g transform={`translate(540 960) scale(${1 + 0.05 * knock(t, 2) * (1 - zoomK) + 9 * zoomK ** 3}) translate(${-lerp(540, 540, zoomK)} ${-lerp(960, 1290, zoomK)})`}>
         {rows.map((r, ri) => lay(r, 'A', size[ri], 14).l.map((l) => {
           const i = ri * 3 + l.i;
-          const q = pop(t, S(89.4 + i * 0.62), 0.42);
+          const q = pop(t, S(88.7 + i * 0.7), 0.42);
           if (q <= 0) return null;
           const base = ri ? 1650 : 890;
           const id = `win${i}`;

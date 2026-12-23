@@ -79,7 +79,7 @@ export const Olvidar: React.FC<{t: number}> = ({t}) => {
   const ink = sm(t, S(14.4), S(16.6));
   const hx = lerp(330, 640, bell(t, S(15.3), S(17.9), 0.4));
   // the pupil swallows the page: straight into QUERER
-  const z = 1 + 0.05 * sm(t, S(8), S(20)) + 26 * head ** 4;
+  const z = 1 + 0.05 * sm(t, S(8), S(20)) + 20 * head ** 4;
   const eye = {x: hx + 0, y: 1500 - 563 * 1.32};
   const size = fit('OLVIDAR', 'A', 1010, 6);
   const borrar = t >= HIT.borrar1 - 0.06;
@@ -106,7 +106,7 @@ export const Olvidar: React.FC<{t: number}> = ({t}) => {
         {/* the word he pushed out is back, inside his head */}
         {t > S(21.4) && <g opacity={1 - sm(head, 0.3, 0.7)} transform={`translate(${hx} ${eye.y - 215}) scale(${pop(t, S(21.4), 0.35)})`}><path d="M -230 40 Q -270 -70 -150 -92 Q -90 -190 30 -150 Q 160 -190 200 -84 Q 290 -20 210 52 Q 110 110 0 78 Q -140 112 -230 40 Z" fill="#FFFDF8" stroke={INK} strokeWidth={8} filter="url(#boil)" /><Word text="OLVIDAR" f="A" x={0} y={24} w={330} track={2} fill={P.black} each={(i) => ({y: 5 * Math.sin(t * 16 + i)})} /></g>}
       </g></Sc>
-      <AbsoluteFill style={{background: P.black, opacity: sm(head, 0.95, 1)}} />
+      <AbsoluteFill style={{background: P.black, opacity: sm(head, 0.985, 1) * 0.6}} />
     </AbsoluteFill>
   );
 };

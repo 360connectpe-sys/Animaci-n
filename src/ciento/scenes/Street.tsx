@@ -24,10 +24,10 @@ export const Leave: React.FC<{t: number}> = ({t}) => {
       <rect x={-900} y={120} width={1080} height={G - 120} fill="#0C3658" stroke={INK} strokeWidth={9} /><rect x={-900} y={120} width={1080} height={70} fill="#1579B8" stroke={INK} strokeWidth={8} />{N(14).map((i) => <path key={i} d={`M ${-880 + i * 76} 330 h 76 v 60 q -38 40 -76 0 Z`} fill={i % 2 ? P.ivory : '#1579B8'} stroke={INK} strokeWidth={6} />)}
       <rect x={-820} y={430} width={640} height={560} rx={8} fill="#CDEFFF" stroke={INK} strokeWidth={10} /><path d="M -500 430 V 990" stroke={INK} strokeWidth={14} /><path d="M -760 960 L -620 450 M -420 960 L -300 450" stroke="#fff" strokeWidth={26} opacity={0.5} /><path d="M -480 860 H -210" stroke={INK} strokeWidth={14} /><path d="M -345 860 V 990" stroke={INK} strokeWidth={12} /><path d="M -330 430 v 90" stroke={INK} strokeWidth={6} /><path d="M -374 566 q 4 -46 44 -46 q 40 0 44 46 Z" fill="#0F5E86" stroke={INK} strokeWidth={6} />
       <rect x={-130} y={430} width={230} height={G - 430} fill="#DDF5FF" stroke={INK} strokeWidth={10} /><ellipse cx={-15} cy={G + 20} rx={260} ry={34} fill={P.ivory} opacity={0.22} />
+      {LAMPS.map((l) => <Lamp key={l} x={l} t={t} />)}
       <Fig who="him" t={t} x={x} y={G + 2} s={S} shadow turn={0.75} gaze={{x: 0.5, y: 0.7}} wind={1.1} pose={{...walk(x, 1), tilt: 7, handR: {x: 104, y: -330}, handL: {x: -84 + 26 * Math.sin((x / 168) * Math.PI), y: -262}}} face={faceAt(t, [[24.4, 'wistful', {smile: -0.15}], [25.6, 'wistful', {smile: -0.05, lid: 0.35}]])} />
       <Phone x={x + 122} y={G - 392} r={12} s={0.8} />
       <g transform={`translate(-130 430) scale(${1 - 0.72 * door} 1)`}><rect width={230} height={G - 430} fill="#1579B8" stroke={INK} strokeWidth={10} /><rect x={34} y={40} width={162} height={390} fill="#BFE6F7" stroke={INK} strokeWidth={8} /><circle cx={204} cy={500} r={11} fill={P.ivory} stroke={INK} strokeWidth={5} /></g>
-      {LAMPS.map((l) => <Lamp key={l} x={l} t={t} />)}
     </g>
   );
 };

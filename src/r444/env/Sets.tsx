@@ -129,7 +129,7 @@ export const Avenue: React.FC<{t: number; cars?: number}> = ({t, cars = 4}) => {
 
 /* ================================================================== interiors. `w` 1 = warm memory, 0 = cold present */
 const wall = (w: number, cold: string, warm: string) => mixc(cold, warm, w);
-const Window: React.FC<{x: number; y: number; w: number; h: number; t: number; warm: number; panes?: number}> = ({x, y, w, h, t, warm, panes = 2}) => {
+export const Window: React.FC<{x: number; y: number; w: number; h: number; t: number; warm: number; panes?: number}> = ({x, y, w, h, t, warm, panes = 2}) => {
   const id = `wn${Math.round(x)}${Math.round(warm * 100)}`;
   return (
     <g transform={`translate(${x} ${y})`}>
@@ -146,7 +146,7 @@ const Window: React.FC<{x: number; y: number; w: number; h: number; t: number; w
     </g>
   );
 };
-const Boards: React.FC<{c: string; y?: number}> = ({c, y = -70}) => (
+export const Boards: React.FC<{c: string; y?: number}> = ({c, y = -70}) => (
   <><rect x={-2000} y={y} width={4000} height={1400} fill={c} />{[y + 60, y + 150, y + 270, y + 430].map((q, r) => <g key={q}><rect x={-2000} y={q} width={4000} height={4} fill={INK} opacity={0.25} />{N.map((i) => <rect key={i} x={-1700 + i * 230 + (r % 2) * 120} y={[y, y + 60, y + 150, y + 270][r]} width={4} height={[60, 90, 120, 160][r]} fill={INK} opacity={0.22} />)}</g>)}<rect x={-2000} y={y} width={4000} height={70} fill={INK} opacity={0.14} /></>
 );
 export const PlantPot: React.FC<{x: number; y?: number; s?: number; t: number; c?: string}> = ({x, y = 0, s = 1, t, c = '#2F8068'}) => (

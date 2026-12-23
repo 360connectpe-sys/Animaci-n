@@ -33,7 +33,7 @@ export type Pose = {
   footR?: Hand;
 };
 
-export type Look = {skin: string; skinShade: string; top: string; topShade: string; trim: string; hair: string; long?: boolean; beanie?: string; hairStyle?: 'bob' | 'bun' | 'curly' | 'cap' | 'pony' | 'fade'; chain?: string; watch?: string; bracelet?: string; streak?: string; accent?: string; legs?: string; shoes?: string};
+export type Look = {skin: string; skinShade: string; top: string; topShade: string; trim: string; hair: string; long?: boolean; beanie?: string; hairStyle?: 'bob' | 'bun' | 'curly' | 'cap' | 'pony' | 'fade'; chain?: string; watch?: string; bracelet?: string; streak?: string; skirt?: string; skirtShade?: string; messy?: boolean; earring?: string; accent?: string; legs?: string; shoes?: string};
 export const SKIN = '#FFF8EF';
 export const SKIN_SHADE = '#E9DCCB';
 export const LOOK_BOY_POLO: Look = {skin: SKIN, skinShade: SKIN_SHADE, top: '#2E3340', topShade: '#1F232D', trim: '#E9ECF2', hair: '#1D1E27'};
@@ -309,7 +309,7 @@ export type StickProps = {
   blush?: number; // cheek blush multiplier (default 1)
   tears?: number; // 0..1 tears welling and rolling down
   face?: FaceParams; // continuous, interpolable face (overrides `expression` when given)
-  jacket?: {k: number; color: string; shade: string}; // open jacket over the top (k 0..1 slides it on)
+  jacket?: {k: number; color: string; shade: string; trim?: string}; // open jacket over the top (k 0..1 slides it on)
   turn?: number; // -1..1 three-quarter view: features, fringe and clothes slide towards that side
   eye?: EyeDetail; // iris, lashes and reflections (parametric face only)
   wind?: number; // extra hair sway
@@ -441,7 +441,8 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
                 <g key={sd}>
                   <path d={`M ${sd * 98} ${sy + 10} Q ${sd * 104} ${sy - 10} ${sd * 70} ${sy - 12} L ${sd * 30 + turn * 20} ${sy + 30} L ${sd * (26 + 10 * (1 - jacket.k)) + turn * 22} ${hy + 14} L ${sd * 96} ${hy + 14} Z`} fill={jacket.color} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
                   <path d={`M ${sd * 70} ${sy - 12} L ${sd * 30 + turn * 20} ${sy + 30} L ${sd * 52 + turn * 16} ${sy + 70} L ${sd * 88} ${sy + 4} Z`} fill={jacket.shade} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-                  <rect x={sd > 0 ? 52 : -82} y={hy - 70} width={30} height={8} rx={4} fill={jacket.shade} />
+                  <rect x={sd > 0 ? 52 : -82} y={hy - 70} width={30} height={8} rx={4} fill={jacket.trim ?? jacket.shade} />
+                  {jacket.trim && <path d={`M ${sd * 52 + turn * 16} ${sy + 72} L ${sd * 33 + turn * 21} ${hy + 6} M ${sd * 90} ${hy + 5} L ${sd * 40 + turn * 20} ${hy + 5} M ${sd * 80} ${sy} L ${sd * 50 + turn * 16} ${sy + 58}`} stroke={jacket.trim} strokeWidth={5} fill="none" strokeLinecap="round" />}
                 </g>
               ))}
             </g>
@@ -453,6 +454,19 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
             return <ellipse key={i} cx={-50 + i * 50} cy={sy + 40 + k * 160} rx={4} ry={6} fill="#CFE3FF" opacity={0.7 * wet * Math.sin(k * Math.PI)} />;
           })}
         </g>
+        {look.skirt && (() => {
+          const w = 126 + 10 * Math.min(1, at);
+          const f = seat > 0.5 ? 66 : 112;
+          const a = sway * 1.5;
+          return (
+            <g>
+              <path d={`M -84 ${hy - 46} Q 0 ${hy - 30} 84 ${hy - 46} L ${w + a} ${hy + f - 8} Q ${70 + a} ${hy + f + 16} ${36 + a} ${hy + f - 2} Q ${a} ${hy + f + 18} ${-36 + a} ${hy + f - 2} Q ${-70 + a} ${hy + f + 16} ${-w + a} ${hy + f - 8} Z`} fill={look.skirt} stroke={INK} strokeWidth={LW} strokeLinejoin="round" />
+              <path d={`M -40 ${hy - 20} Q ${-54 + a * 0.6} ${hy + 40} ${-60 + a} ${hy + f - 6} M 4 ${hy - 18} L ${2 + a} ${hy + f - 4} M 44 ${hy - 20} Q ${58 + a * 0.6} ${hy + 40} ${64 + a} ${hy + f - 6}`} stroke={look.skirtShade ?? '#000'} strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.75} />
+              <path d={`M ${lightSide * 80} ${hy - 40} L ${lightSide * (w - 8) + a} ${hy + f - 14}`} stroke={rimColor} strokeWidth={9} opacity={0.4 * Math.min(1.5, rim)} strokeLinecap="round" />
+              <path d={`M -86 ${hy - 48} Q 0 ${hy - 30} 86 ${hy - 48}`} stroke={INK} strokeWidth={17} fill="none" strokeLinecap="round" /><path d={`M -84 ${hy - 48} Q 0 ${hy - 30} 84 ${hy - 48}`} stroke={look.trim} strokeWidth={7} fill="none" strokeLinecap="round" />
+            </g>
+          );
+        })()}
         {look.chain && !back && (
           <g fill="none" strokeLinecap="round">
             <path d={`M ${-46 + turn * 12} ${sy + 4} Q ${turn * 16} ${sy + 92} ${46 + turn * 12} ${sy + 4}`} stroke={INK} strokeWidth={11} />
@@ -494,6 +508,8 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
             </g>
           )}
           </g>
+          {look.messy && !back && <path d={`M -58 -122 Q -76 -168 -34 -150 Q -30 -184 4 -152 Q 26 -186 42 -146 Q 84 -162 74 -116 Q 8 -134 -58 -122 Z M -34 -78 Q -26 -44 -6 -50 Q -12 -66 -4 -82 M 22 -76 Q 30 -50 48 -54 Q 42 -66 50 -78`} fill={look.hair} stroke={INK} strokeWidth={7} strokeLinejoin="round" />}
+          {look.earring && !back && [-1, 1].map((q) => <circle key={q} cx={q * 112 + turn * 10} cy={58 + Math.sin(t * 3 + q) * 2} r={8} fill={look.earring} stroke={INK} strokeWidth={4} />)}
           {polo > 0 && <DrapedPolo k={polo} />}
           {!back && (face ? <g transform={`translate(${turn * 36} 0) scale(${1 - 0.13 * at} 1)`}><ParamFace f={face} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} t={t} eye={eye} uid={uid} /></g> : <Face expr={expression} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} blushK={blush} tears={tears} t={t} />)}
           {vapor > 0 &&

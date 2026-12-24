@@ -26,13 +26,13 @@ export {HimBench};
 export const Hook: React.FC<{t: number}> = ({t}) => {
   const pan = sm(t, 0.68, 1.25);
   const cam = camAt(t, [[1.1, {x: 500, y: 885, z: 1.26}], [4.6, {x: 470, y: 890, z: 1.32}]]);
-  const wide = camAt(t, [[T.wide, {x: 520, y: 930, z: 1.0}], [8.5, {x: 540, y: 930, z: 0.93}]]);
+  const wide = camAt(t, [[T.wide, {x: 640, y: 925, z: 0.93}], [8.5, {x: 640, y: 930, z: 0.89}]]);
   const cx = coupleX(t);
   const reach = sm(t, 1.75, 2.15);
   const k = sm(t, 2.15, 2.75);
   const gx = t < 3.2 ? lerp(0, -0.9, sm(t, 1.0, 1.3)) : lerp(-0.9, 0.9, sm(t, 3.0, 4.2));
   const him = <><Lift t={t} k={k} /><HimBench t={t} k={k} reach={reach} face={hookFace(t)} gx={gx} gy={-0.1} turn={lerp(lerp(0, -0.5, sm(t, 1.25, 1.7)), 0.55, sm(t, 3.2, 4.4))} /></>;
-  if (t < T.hands || t >= T.wide) return <g>{pan < 1 && <g transform={`translate(0 ${1920 * pan})`}><PuddleIn t={t} /></g>}{pan > 0 && <g transform={`translate(0 ${-1920 * (1 - pan)})`}><Shot cam={t < T.wide ? cam : wide}><Yard t={t} cam={t < T.wide ? cam : wide} m={0} mid={<><Crowd t={t} seed={1} n={2} />{<Couple x={t < T.wide ? cx : 842 + 26 * (t - 6.9)} t={t} laugh={sm(t, 6.5, 7.4)} />}</>} front={him} /></Shot></g>}</g>;
+  if (t < T.hands || t >= T.wide) return <g>{pan < 1 && <g transform={`translate(0 ${1920 * pan})`}><PuddleIn t={t} /></g>}{pan > 0 && <g transform={`translate(0 ${-1920 * (1 - pan)})`}><Shot cam={t < T.wide ? cam : wide}><Yard t={t} cam={t < T.wide ? cam : wide} m={0} mid={<>{t < T.wide && <Crowd t={t} seed={1} n={2} />}{t < T.wide && <Couple x={cx} t={t} />}</>} front={<>{t >= T.wide && <Couple x={982 + 12 * (t - 6.9)} y={WY + 22} t={t} laugh={sm(t, 6.5, 7.4)} />}{him}</>} /></Shot></g>}</g>;
   // the hand she is holding; he and the raised bag stay behind, out of focus
   const u = t - T.hands;
   const c = {x: 500, y: 930, z: 1.55};

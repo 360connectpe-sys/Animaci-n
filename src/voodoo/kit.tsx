@@ -77,7 +77,7 @@ export const Defs: React.FC = () => <svg width={0} height={0} style={{position: 
   <linearGradient id="bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={P.deep} stopOpacity={0} /><stop offset="0.5" stopColor={P.deep} stopOpacity={0.42} /><stop offset="1" stopColor={P.deep} stopOpacity={0.75} /></linearGradient>
   <radialGradient id="vig" cx="0.5" cy="0.45" r="0.8"><stop offset="0.55" stopColor={P.deep} stopOpacity={0} /><stop offset="1" stopColor={P.deep} stopOpacity={0.6} /></radialGradient>
   <filter id="b8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={8} /></filter><filter id="b3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={3} /></filter>
-  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix values="0 0 0 0 0.07  0 0 0 0 0.09  0 0 0 0 0.2  0 0 0 1 0" /></filter><filter id="night" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.1  0 0 0 0 0.26  0 0 0 0.85 0" /></filter>
+  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix values="0 0 0 0 0.07  0 0 0 0 0.09  0 0 0 0 0.2  0 0 0 1 0" /></filter><filter id="night" colorInterpolationFilters="sRGB" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.1  0 0 0 0 0.26  0 0 0 0.85 0" /></filter>
 </defs></svg>;
 export {FACE, INK, beat, bell, faceAt, lerp, mixc, pulse, rnd, sm, smooth};
 export type {FaceParams, Pose};

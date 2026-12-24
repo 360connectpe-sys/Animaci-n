@@ -33,7 +33,7 @@ export const Glass: React.FC<{t: number}> = ({t}) => {
   const sx = lerp(1180, 60, Math.min(1, Math.max(0, (t - 16.62) / 0.85)));
   return <Cam c={c}><Club t={t} lv={2.4} crowd={0} /><rect x={-300} y={-300} width={1700} height={2600} fill="#122050" opacity={0.42} />
     <g stroke={INK} strokeWidth={9}><rect x={-60} y={250} width={1200} height={1180} fill="#6FB6E8" fillOpacity={0.16} />{[330, 760].map((x) => <path key={x} d={`M ${x} 250 V 1430`} strokeWidth={14} />)}</g>
-    <g opacity={0.95}><circle cx={sx} cy={800} r={430} fill="url(#gO)" opacity={0.95} stroke="none" /><Fig who="her" t={t} x={sx} y={1400} s={1.0} sx={-1} pose={stride((1180 - sx) * 1.0)} turn={0.5} filter="url(#ink)" /></g>
+    <g opacity={0.95}><circle cx={sx} cy={800} r={430} fill="url(#gO)" opacity={0.95} stroke="none" /><Fig who="her" t={t} x={sx} y={1400} s={1.0} sx={-1} pose={stride((1180 - sx) * 1.0)} turn={0.5} filter="url(#night)" /></g>
     {N(5).map((i) => <path key={i} d={`M ${-100 + i * 270} 1430 L ${120 + i * 270} 250 h 60 L ${-20 + i * 270} 1430 Z`} fill="#fff" opacity={0.08} />)}
     <Fig who="him" t={t} x={540} y={820 + 563 * 1.6} s={1.6} shades={1 - sm(t, 16.92, 17.2)} rimColor={P.mag} dir={1} turn={0} gaze={{x: lerp(0.9, 0, sm(t, 16.7, 17.35)), y: 0}} pose={{handR: mixPt({x: 86, y: -262}, {x: 118, y: -520}, bell(t, 16.85, 17.3, 0.12)), tilt: 2}} face={faceAt(t, [[16.6, 'smile', {smile: 0.4}], [16.95, 'neutral', {wide: 0.6, browUp: 0.7}], [17.3, 'surprise', {mouthO: 0, wide: 1, browUp: 0.6}]])} /></Cam>;
 };

@@ -41,7 +41,7 @@ export const Door: React.FC<{t: number}> = ({t}) => {
   const jing = Math.sin(t * 22) * Math.exp(-Math.max(0, t - 7.3) * 3);
   const hand = t < 8.0 ? hb(lerp(KN.x, KN.x + 120, open), KN.y + 6, x, y, s) : mixPt(hb(KN.x + 120, KN.y, x, y, s), {x: 88, y: -262}, sm(t, 8.0, 8.2));
   const beyond = <g transform="translate(560 420) scale(0.52)"><Club t={t} lv={3} crowd={1} /></g>;
-  return <Cam c={c}><Flat t={t} open={open} beyond={beyond} knob={t >= 7.02} light={0.85}>
+  return <Cam c={c}><Flat t={t} open={open} beyond={beyond} knob={t >= 6.995} light={0.85}>
     {open > 0 && <path d="M 660 1426 L 1000 1426 L 760 1900 L 120 1900 Z" fill={P.mag} stroke="none" opacity={0.28 * open} />}
     <Fig who="her" t={t} x={168} y={1490} s={1.06} shadow rimColor="#FFB860" turn={0.45} gaze={{x: 0.85, y: 0}} pose={{handR: mixPt({x: 86, y: -262}, {x: 116, y: -330}, bell(t, 7.35, 8.7, 0.3)), handL: {x: -84, y: -258}, tilt: 3}} face={faceAt(t, [[7.0, 'hope', {smile: 0.4}], [7.9, 'hope', {smile: 0.25}], [8.6, 'wistful', {smile: -0.05}]])} />
     {(() => { const h = mixPt({x: 86, y: -262}, {x: 116, y: -330}, bell(t, 7.35, 8.7, 0.3)); return <g><Ticket x={168 + h.x * 1.06 + 12} y={1490 + h.y * 1.06 - 28} r={-28} s={0.92} c={P.cyan} /><Ticket x={168 + h.x * 1.06 + 22} y={1490 + h.y * 1.06 - 18} r={-6} s={0.92} /></g>; })()}

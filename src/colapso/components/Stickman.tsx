@@ -33,7 +33,7 @@ export type Pose = {
   footR?: Hand;
 };
 
-export type Look = {skin: string; skinShade: string; top: string; topShade: string; trim: string; hair: string; long?: boolean; beanie?: string; hairStyle?: 'bob' | 'bun' | 'curly' | 'cap' | 'pony' | 'fade'; chain?: string; watch?: string; bracelet?: string; streak?: string; skirt?: string; skirtShade?: string; messy?: boolean; earring?: string; hoop?: string; starEar?: string; clip?: string; tuftBack?: boolean; accent?: string; legs?: string; shoes?: string};
+export type Look = {skin: string; skinShade: string; top: string; topShade: string; trim: string; hair: string; long?: boolean; beanie?: string; hairStyle?: 'bob' | 'bun' | 'curly' | 'cap' | 'pony' | 'fade' | 'afro'; stitch?: string; chain?: string; watch?: string; bracelet?: string; streak?: string; skirt?: string; skirtShade?: string; messy?: boolean; earring?: string; hoop?: string; starEar?: string; clip?: string; tuftBack?: boolean; accent?: string; legs?: string; shoes?: string};
 export const SKIN = '#FFF8EF';
 export const SKIN_SHADE = '#E9DCCB';
 export const LOOK_BOY_POLO: Look = {skin: SKIN, skinShade: SKIN_SHADE, top: '#2E3340', topShade: '#1F232D', trim: '#E9ECF2', hair: '#1D1E27'};
@@ -214,6 +214,25 @@ const BobFront: React.FC<{color: string; accent?: string}> = ({color, accent}) =
     {accent && <rect x={58} y={-92} width={40} height={14} rx={7} fill={accent} stroke={INK} strokeWidth={5} transform="rotate(-28 78 -85)" />}
   </g>
 );
+/** Big loose curls: one mass behind the head and shoulders, a second row over the forehead. */
+const AFRO_B = [[-150, 70, 52], [-172, 6, 56], [-164, -66, 58], [-124, -132, 60], [-62, -176, 60], [10, -190, 62], [80, -170, 60], [136, -122, 60], [168, -56, 58], [172, 14, 56], [148, 78, 50], [-118, 118, 40], [116, 122, 40]];
+const curl = (x: number, y: number, r: number) => `M ${x - r * 0.45} ${y + r * 0.2} a ${r * 0.5} ${r * 0.5} 0 1 1 ${r * 0.62} ${r * 0.34} a ${r * 0.27} ${r * 0.27} 0 1 1 ${-r * 0.1} ${-r * 0.44}`;
+const AfroBack: React.FC<{color: string; sway: number}> = ({color, sway}) => (
+  <g transform={`translate(${sway * 0.7} ${Math.abs(sway) * 0.25})`}>
+    {AFRO_B.map(([x, y, r], i) => <circle key={i} cx={x + sway * 0.05 * (i % 3)} cy={y} r={r} fill={color} stroke={INK} strokeWidth={LW} />)}
+    <circle cy={-30} r={160} fill={color} />{AFRO_B.map(([x, y, r], i) => <path key={i} d={curl(x + sway * 0.05 * (i % 3), y, r)} stroke="#FFD9A0" strokeWidth={6} fill="none" opacity={0.42} strokeLinecap="round" />)}
+  </g>
+);
+const AFRO_F = [[-112, -44, 34], [-88, -88, 38], [-40, -112, 40], [14, -116, 40], [66, -100, 38], [104, -60, 34]];
+const AfroFront: React.FC<{color: string; sway: number; back: boolean}> = ({color, sway, back}) => (
+  <g>
+    {back && N14.map((i) => <circle key={`b${i}`} cx={-96 + (i % 4) * 64} cy={-60 + Math.floor(i / 4) * 62} r={52} fill={color} stroke={INK} strokeWidth={6} />)}
+    {AFRO_F.map(([x, y, r], i) => <circle key={i} cx={x + sway * 0.3} cy={y} r={r} fill={color} stroke={INK} strokeWidth={LW} />)}
+    {!back && <path d="M -112 -52 Q -60 -128 0 -132 Q 70 -128 106 -66 Q 60 -100 12 -106 Q -60 -104 -112 -52 Z" fill={color} />}
+    {(back ? N14.map((i) => [-96 + (i % 4) * 64, -60 + Math.floor(i / 4) * 62, 50]) : AFRO_F).map(([x, y, r], i) => <path key={`h${i}`} d={curl(x + sway * 0.3, y, r)} stroke="#FFD9A0" strokeWidth={5} fill="none" opacity={0.45} strokeLinecap="round" />)}
+  </g>
+);
+const N14 = Array.from({length: 14}).map((_, i) => i);
 const Curly: React.FC<{color: string}> = ({color}) => (
   <g>
     {[[-104, -40, 46], [-80, -96, 50], [-26, -128, 52], [34, -128, 52], [86, -98, 50], [110, -42, 46], [-50, -70, 40], [10, -84, 40], [60, -62, 38]].map(([x, y, r], i) => (
@@ -313,9 +332,10 @@ export type StickProps = {
   turn?: number; // -1..1 three-quarter view: features, fringe and clothes slide towards that side
   eye?: EyeDetail; // iris, lashes and reflections (parametric face only)
   wind?: number; // extra hair sway
+  shades?: {k: number; lens: string}; // glasses: k 1 on the eyes … 0 up on the hair
 };
 
-export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, expression = 'neutral', gaze = {x: 0, y: 0}, pose = {}, talk = 0, closeEyes = 0, rim = 0, rimColor = '#FFB45E', lightSide = 1, shadow = true, wet = 0, outfit = 'hoodie', polo = 0, vapor = 0, overHead, back = false, blush = 1, tears = 0, face, jacket, turn = 0, eye, wind = 0}) => {
+export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, expression = 'neutral', gaze = {x: 0, y: 0}, pose = {}, talk = 0, closeEyes = 0, rim = 0, rimColor = '#FFB45E', lightSide = 1, shadow = true, wet = 0, outfit = 'hoodie', polo = 0, vapor = 0, overHead, back = false, blush = 1, tears = 0, face, jacket, turn = 0, eye, wind = 0, shades}) => {
   const breath = Math.sin(t * 1.6 + seed);
   const p = pose;
   const seat = p.seat ?? 0;
@@ -396,9 +416,9 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
       {shadow && <ellipse cx={0} cy={4} rx={seat > 0.5 ? 110 : 96} ry={15} fill="#000" opacity={0.3} />}
       {legs}
       <g transform={`rotate(${lean} 0 ${hy})`}>
-        {(look.long || look.hairStyle === 'bob' || look.hairStyle === 'pony') && (
+        {(look.long || look.hairStyle === 'bob' || look.hairStyle === 'pony' || look.hairStyle === 'afro') && (
           <g transform={`translate(${p.headX ?? 0} ${headY}) rotate(${tilt * 0.6} 0 ${HEAD_R})`}>
-            {look.hairStyle === 'bob' ? <BobBack color={look.hair} sway={sway} /> : look.hairStyle === 'pony' ? <PonyBack color={look.hair} sway={sway} /> : <GirlHairBack color={look.hair} sway={sway} />}
+            {look.hairStyle === 'afro' ? <AfroBack color={look.hair} sway={sway} /> : look.hairStyle === 'bob' ? <BobBack color={look.hair} sway={sway} /> : look.hairStyle === 'pony' ? <PonyBack color={look.hair} sway={sway} /> : <GirlHairBack color={look.hair} sway={sway} />}
           </g>
         )}
         {back && arm(-1)}
@@ -413,6 +433,7 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
             {outfit === 'sweater' && [0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M -90 ${sy + 40 + i * 34} Q 0 ${sy + 52 + i * 34} 90 ${sy + 40 + i * 34}`} stroke={look.topShade} strokeWidth={4} fill="none" opacity={0.55} />)}
             {wet > 0 && [[-62, 30, 34], [62, 26, 30]].map(([cx, cy, r], i) => <ellipse key={i} cx={cx} cy={sy + cy} rx={r} ry={r * 1.3} fill={look.topShade} opacity={0.45 * wet} />)}
           </g>
+          {look.stitch && <g stroke={look.stitch} strokeWidth={4.5} strokeLinecap="round" fill="none" opacity={0.9}><path d={`M ${70 * (lightSide > 0 ? 1 : -1)} ${sy + 60} V ${hy - 14}`} strokeDasharray="11 10" /><path d={`M ${-58 * lightSide - 9} ${hy - 58} l 18 18 m 0 -18 l -18 18`} /><path d={`M -56 ${hy - 20} Q 0 ${hy - 8} 56 ${hy - 20}`} strokeDasharray="9 9" /></g>}
           {outfit === 'hoodie' && back && <path d={`M -70 ${sy + 4} Q -80 ${sy + 80} 0 ${sy + 96} Q 80 ${sy + 80} 70 ${sy + 4}`} fill={look.topShade} stroke={INK} strokeWidth={7} strokeLinejoin="round" />}
           {outfit === 'hoodie' && !back && (
             <g>
@@ -498,7 +519,7 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
           )}
           <circle r={HEAD_R} fill="none" stroke={INK} strokeWidth={LW} />
           <g transform={`translate(${turn * 7} 0)`}>
-          {look.hairStyle === 'bob' ? <BobFront color={look.hair} accent={look.accent} /> : look.hairStyle === 'curly' ? <Curly color={look.hair} /> : look.hairStyle === 'bun' ? <Bun color={look.hair} /> : look.hairStyle === 'fade' ? (back ? <g><ellipse cx={0} cy={-96} rx={110} ry={56} fill={look.hair} stroke={INK} strokeWidth={LW} /></g> : <Fade color={look.hair} />) : look.hairStyle === 'cap' ? <Cap color={look.accent ?? '#C8323C'} back={back} /> : look.beanie ? <Beanie color={look.beanie} back={back} /> : look.long ? <GirlHairFront color={look.hair} sway={sway} /> : back ? null : <BoyHair color={look.hair} wet={wet} />}
+          {look.hairStyle === 'afro' ? <AfroFront color={look.hair} sway={sway} back={back} /> : look.hairStyle === 'bob' ? <BobFront color={look.hair} accent={look.accent} /> : look.hairStyle === 'curly' ? <Curly color={look.hair} /> : look.hairStyle === 'bun' ? <Bun color={look.hair} /> : look.hairStyle === 'fade' ? (back ? <g><ellipse cx={0} cy={-96} rx={110} ry={56} fill={look.hair} stroke={INK} strokeWidth={LW} /></g> : <Fade color={look.hair} />) : look.hairStyle === 'cap' ? <Cap color={look.accent ?? '#C8323C'} back={back} /> : look.beanie ? <Beanie color={look.beanie} back={back} /> : look.long ? <GirlHairFront color={look.hair} sway={sway} /> : back ? null : <BoyHair color={look.hair} wet={wet} />}
           {eye && !back && !look.hairStyle && !look.beanie && (
             <g stroke="#fff" fill="none" strokeLinecap="round">
               <path d="M -96 -72 Q -60 -112 -8 -118" strokeWidth={5} opacity={0.16} />
@@ -517,6 +538,10 @@ export const Stickman: React.FC<StickProps> = ({look, x, y, s = 1, t, seed = 1, 
           {look.hoop && !back && [-1, 1].map((q) => <g key={q} transform={`translate(${q * 116 + turn * 10} ${50}) rotate(${10 * Math.sin(t * 5 + q) + wind * 8})`}><circle cy={24} r={25} fill="none" stroke={INK} strokeWidth={13} /><circle cy={24} r={25} fill="none" stroke={look.hoop} strokeWidth={6} /></g>)}
           {polo > 0 && <DrapedPolo k={polo} />}
           {!back && (face ? <g transform={`translate(${turn * 36} 0) scale(${1 - 0.13 * at} 1)`}><ParamFace f={face} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} t={t} eye={eye} uid={uid} /></g> : <Face expr={expression} gx={gaze.x} gy={gaze.y} closed={closed} talk={talk} blushK={blush} tears={tears} t={t} />)}
+          {shades && !back && <g transform={`translate(${turn * 36} ${-4 - 92 * (1 - shades.k)}) scale(${1 - 0.13 * at} 1)`}>
+            <path d="M -76 -6 L -122 -16 M 76 -6 L 122 -16 M -14 -6 Q 0 -14 14 -6" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+            {[-1, 1].map((q) => <g key={q}><rect x={q * 45 - 33} y={-27} width={66} height={52} rx={18} fill={shades.lens} fillOpacity={0.62} stroke={INK} strokeWidth={8} /><path d={`M ${q * 45 - 18} 10 L ${q * 45 + 2} -18`} stroke="#fff" strokeWidth={6} opacity={0.75} strokeLinecap="round" /></g>)}
+          </g>}
           {vapor > 0 &&
             [0, 1, 2].map((i) => {
               const k = (t * 0.8 + i / 3) % 1;

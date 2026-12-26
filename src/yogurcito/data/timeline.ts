@@ -1,15 +1,11 @@
-/** «Yogurcito (Remix)» · La foto que faltaba. One master timeline (34.70 s); the status version jumps from 12.80 to 29.00. */
+/** «Yogurcito (Remix)» · La foto que faltaba. 34.70 s, 2082 frames. */
 export const FPS = 60;
 export const W = 1080;
 export const H = 1920;
-export type Version = 'completa' | 'estado';
-export const DUR: Record<Version, number> = {completa: 34.7, estado: 18.5};
-export const FRAMES: Record<Version, number> = {completa: 2082, estado: 1110};
-export const SONG: Record<Version, string> = {completa: 'yogurcito/audio/remix.wav', estado: 'yogurcito/audio/estado.wav'};
-export const CUT = 12.8;
-export const JOIN = 29;
-/** Real time of the file → time on the master timeline. */
-export const master = (v: Version, t: number) => (v === 'estado' && t >= CUT - 1e-4 ? t + JOIN - CUT : t);
+export type Version = 'completa';
+export const DUR: Record<Version, number> = {completa: 34.7};
+export const FRAMES: Record<Version, number> = {completa: 2082};
+export const SONG: Record<Version, string> = {completa: 'yogurcito/audio/remix.wav'};
 export const TITLE = 'YOGURCITO REMIX';
 export const CREDITS = 'Blessd · ROA · Yan Block';
 export const P = {coal: '#101116', ivory: '#FFF4E4', silver: '#A3AEC2', red: '#FF335B', redD: '#8E1735', blue: '#264FAD', amber: '#FFBC6C'};

@@ -1,0 +1,15 @@
+import React from 'react';
+import {Look, Pose, SKIN, SKIN_SHADE, Stickman} from '../colapso/components/Stickman';
+import {FACE, FaceParams, INK, N, Pt, air, bell, faceAt, hb, kf, lerp, mix, mixc, rnd, sm, useUid} from '../s666/kit';
+import {P} from './data/timeline';
+export * from '../s666/kit';
+export {P as V} from './data/timeline';
+const base = {skin: SKIN, skinShade: SKIN_SHADE};
+const HER: Look = {...base, top: '#FFF0E0', topShade: '#D8BFB2', trim: '#FFFFFF', hair: '#3A1E1A', long: true, clip: P.yellow, hoop: P.gold, legs: '#2B3560', shoes: '#FFF3DC'};
+const HIM: Look = {...base, top: P.ivory, topShade: '#D6C6A8', trim: '#FFFFFF', hair: '#17141D', legs: '#23283A', shoes: '#F4EEE2'};
+const JK = {her: {k: 1, color: P.cherry, shade: '#8C1734', trim: '#FF8FA6', len: 6}, he: {k: 1, color: P.petrol, shade: '#0C424B', trim: '#4FB3BA', len: 26}};
+export type FP = {who: 'her' | 'he'; t: number; x: number; y: number; s?: number; face?: FaceParams; gaze?: Pt; turn?: number; pose?: Pose; back?: boolean; wind?: number; rim?: number; rimColor?: string; dir?: -1 | 1; o?: number; close?: number; r?: number; filter?: string; still?: boolean};
+export const Fig: React.FC<FP> = ({who, t, x, y, s = 1, face = FACE.neutral, gaze = {x: 0, y: 0}, turn = 0, pose = {}, back, wind = 0.15, rim = 0.9, rimColor = P.turq, dir = 1, o = 1, close = 0, r = 0, filter, still}) => (o <= 0.004 ? null : <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} opacity={o} filter={filter}><Stickman look={who === 'her' ? HER : HIM} outfit="tee" seed={who === 'her' ? 7 : 4} t={still ? 1.1 : t} x={0} y={0} face={face} gaze={gaze} turn={turn} pose={pose} back={back} closeEyes={close} wind={wind} rim={rim} rimColor={rimColor} lightSide={dir} shadow={false} jacket={JK[who]} eye={who === 'her' ? {iris: '#33180F', iris2: '#B8713C', lashes: 1, lightX: dir} : {iris: '#241812', iris2: '#8A5A3C', lightX: dir}} /></g>);
+export const Ph: React.FC<{x: number; y: number; r?: number; s?: number; lit?: number; back?: boolean}> = ({x, y, r = 0, s = 1, lit = 1, back}) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}><circle r={190} fill="url(#gT)" opacity={0.6 * lit} /><rect x={-46} y={-84} width={92} height={168} rx={20} fill="#10192B" stroke={INK} strokeWidth={8} />{back ? <circle cx={-20} cy={-56} r={12} fill="#2B3B58" stroke="#5F7FA8" strokeWidth={4} /> : <rect x={-35} y={-72} width={70} height={144} rx={12} fill={mixc('#142036', '#BFF6F0', lit)} />}</g>;
+export const Dot: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 19}) => <circle cx={x} cy={y} r={r} fill={INK} />;
+export {FACE, INK, N, air, bell, faceAt, hb, kf, lerp, mix, mixc, rnd, sm, useUid};

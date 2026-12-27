@@ -1,0 +1,10 @@
+{
+  "name": "maestro-shifu", "version": "1.0.0", "private": true,
+  "scripts": {
+    "preview": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts MaestroShifu out/imagen.mp4 --muted --codec h264 --pixel-format yuv420p --color-space bt709 --crf 16 --concurrency 4 --log error && ffmpeg -y -v error -i out/imagen.mp4 -i public/Shifu.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ac 2 -t 25 -movflags +faststart out/MaestroShifu.mp4",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {"@remotion/bundler": "4.0.543", "@remotion/cli": "4.0.543", "@remotion/renderer": "4.0.543", "react": "18.3.1", "react-dom": "18.3.1", "remotion": "4.0.543"},
+  "devDependencies": {"@types/react": "^18.3.0", "typescript": "^5.6.0"}
+}
